@@ -142,6 +142,18 @@ export default function Projects() {
                     <X size={20} />
                   </button>
                 </div>
+
+                {/* Banner image preview inside modal if available */}
+                {(selected.image || selected.previewImage) && (
+                  <div className="mb-5 rounded-xl overflow-hidden border border-white/10 max-h-56 bg-black/40">
+                    <img
+                      src={selected.previewImage || selected.image}
+                      alt={selected.title}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                )}
+
                 <p className="text-gray-400 text-sm leading-relaxed mb-5">{selected.description}</p>
 
                 <h4 className="text-white font-semibold text-xs uppercase tracking-wider mb-2.5">Key Features</h4>

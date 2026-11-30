@@ -20,7 +20,8 @@ const projects = [
     tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST API', 'Tailwind CSS'],
     liveUrl: 'https://jodo-tau.vercel.app',
     githubUrl: null, // set a real URL or leave null
-    image: null,     // path to screenshot or null for fallback
+    image: '/images/jodo-banner.png',     // real frontend banner from Jodo
+    previewImage: '/images/jodo-home.png',
     featured: true,
   },
   {
