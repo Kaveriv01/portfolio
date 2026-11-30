@@ -2,20 +2,62 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  ExternalLink,
-  Globe,
-  Sparkles,
-  ArrowUpRight,
-  Layers,
-  CheckCircle2,
-  X,
-  Code2,
-  Briefcase,
-  Monitor,
-  Smartphone,
-  ShieldCheck,
-} from 'lucide-react';
+  FiExternalLink,
+  FiGlobe,
+  FiLayers,
+  FiCheckCircle,
+  FiX,
+  FiCode,
+  FiBriefcase,
+  FiMonitor,
+  FiSmartphone,
+  FiShield,
+  FiArrowUpRight,
+  FiShoppingBag,
+  FiHome,
+  FiMusic,
+  FiTruck,
+} from 'react-icons/fi';
+import {
+  IoSparklesOutline,
+  IoDiamondOutline,
+  IoNewspaperOutline,
+  IoNutritionOutline,
+  IoFastFoodOutline,
+  IoBusinessOutline,
+  IoLockClosedOutline,
+  IoAirplaneOutline,
+} from 'react-icons/io5';
+import { FaGraduationCap } from 'react-icons/fa';
 import websites from '../data/websites';
+
+// Helper component to render authentic React Icons per domain
+function WebsiteReactIcon({ type, className = 'w-6 h-6' }) {
+  switch (type) {
+    case 'shopping-bag':
+      return <FiShoppingBag className={className} />;
+    case 'utensils':
+      return <IoFastFoodOutline className={className} />;
+    case 'leaf':
+      return <IoNutritionOutline className={className} />;
+    case 'home':
+      return <FiHome className={className} />;
+    case 'gem':
+      return <IoDiamondOutline className={className} />;
+    case 'newspaper':
+      return <IoNewspaperOutline className={className} />;
+    case 'factory':
+      return <IoBusinessOutline className={className} />;
+    case 'shield':
+      return <IoLockClosedOutline className={className} />;
+    case 'music':
+      return <FiMusic className={className} />;
+    case 'plane':
+      return <IoAirplaneOutline className={className} />;
+    default:
+      return <FiGlobe className={className} />;
+  }
+}
 
 export default function CommercialWebsites() {
   const [selectedSite, setSelectedSite] = useState(null);
@@ -36,7 +78,7 @@ export default function CommercialWebsites() {
           className="text-center max-w-3xl mx-auto mb-14"
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-black uppercase tracking-widest text-[#ea580c] bg-[#ea580c]/10 border border-[#ea580c]/25 mb-4 shadow-sm">
-            <Sparkles size={14} />
+            <IoSparklesOutline size={14} />
             <span>REAL-WORLD PROJECTS &amp; COMMERCIAL WEBSITES</span>
           </div>
 
@@ -61,11 +103,11 @@ export default function CommercialWebsites() {
               <span>10 Live Website Deployments</span>
             </div>
             <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-[#1f150f] border border-black/10 dark:border-white/10 shadow-sm text-xs font-bold text-[#1e130c] dark:text-white">
-              <Briefcase size={14} className="text-[#ea580c]" />
+              <FiBriefcase size={14} className="text-[#ea580c]" />
               <span>Multiple Business Domains</span>
             </div>
             <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-white dark:bg-[#1f150f] border border-black/10 dark:border-white/10 shadow-sm text-xs font-bold text-[#1e130c] dark:text-white">
-              <ShieldCheck size={14} className="text-[#ea580c]" />
+              <FiShield size={14} className="text-[#ea580c]" />
               <span>Real-World Development Experience</span>
             </div>
           </div>
@@ -95,7 +137,7 @@ export default function CommercialWebsites() {
                 <div className="text-[11px] font-mono text-[#a8988d] bg-white/5 px-3 py-0.5 rounded-full border border-white/5 truncate max-w-[200px]">
                   https://www.connectsuidhaga.com
                 </div>
-                <Monitor size={14} className="text-[#ea580c]" />
+                <FiMonitor size={14} className="text-[#ea580c]" />
               </div>
               <div className="h-44 sm:h-56 bg-gradient-to-br from-amber-900/40 via-[#1e130c] to-orange-950/40 p-6 flex flex-col justify-between relative">
                 <div className="flex items-center justify-between">
@@ -109,7 +151,7 @@ export default function CommercialWebsites() {
                 <div>
                   <h3 className="text-xl sm:text-2xl font-black text-white">Connect Sui Dhaga</h3>
                   <p className="text-xs text-[#d1c4b9] mt-1 max-w-md">
-                    Global artisan marketplace connecting rural handicraft creators with sustainable shoppers.
+                    Global artisan marketplace connecting rural handicraft creators with sustainable shoppers worldwide.
                   </p>
                 </div>
               </div>
@@ -132,7 +174,7 @@ export default function CommercialWebsites() {
               <div className="rounded-2xl overflow-hidden bg-[#1e130c] text-white p-4 shadow-xl border border-black/10 dark:border-white/10 flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-[#ea580c]/20 text-[#ea580c] flex items-center justify-center shrink-0">
-                    <Smartphone size={20} />
+                    <FiSmartphone size={20} />
                   </div>
                   <div>
                     <h5 className="font-bold text-xs text-white">Multi-Device Optimized</h5>
@@ -174,7 +216,7 @@ export default function CommercialWebsites() {
               onClick={() => setSelectedSite(site)}
               className="group cursor-pointer rounded-2xl overflow-hidden bg-white dark:bg-[#1f150f] border border-black/10 dark:border-white/10 hover:border-[#ea580c] hover:shadow-2xl transition-all duration-300 flex flex-col justify-between"
             >
-              {/* Card Top: Browser Window Header & Preview */}
+              {/* Card Top: Browser Window Header & React Icon Thumbnail */}
               <div>
                 {/* Browser address header */}
                 <div className="bg-[#140d08] text-white px-4 py-2 border-b border-white/5 flex items-center justify-between">
@@ -186,21 +228,21 @@ export default function CommercialWebsites() {
                   <span className="text-[10px] text-[#a8988d] font-mono truncate max-w-[170px]">
                     {site.domain}
                   </span>
-                  <Globe size={11} className="text-[#ea580c]" />
+                  <FiGlobe size={11} className="text-[#ea580c]" />
                 </div>
 
-                {/* Website Visual Banner / Thumbnail Placeholder */}
+                {/* Website Visual Banner with Authentic React Icon */}
                 <div
                   className={`h-40 bg-gradient-to-br ${site.gradient} flex flex-col items-center justify-center p-6 relative overflow-hidden border-b border-black/5 dark:border-white/5`}
                 >
                   <div className="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:12px_12px]" />
 
-                  {/* Brand Monogram Avatar */}
-                  <div className="w-16 h-16 rounded-2xl bg-[#1e130c]/80 dark:bg-black/60 backdrop-blur-md border border-white/15 flex items-center justify-center text-2xl font-black text-[#ea580c] shadow-lg group-hover:scale-110 group-hover:border-[#ea580c] transition-all duration-300">
-                    {site.name.charAt(0)}
+                  {/* Brand React Icon Emblem */}
+                  <div className="w-16 h-16 rounded-2xl bg-[#1e130c]/90 dark:bg-black/75 backdrop-blur-md border border-white/15 flex items-center justify-center text-[#ea580c] shadow-xl group-hover:scale-110 group-hover:border-[#ea580c] transition-all duration-300">
+                    <WebsiteReactIcon type={site.iconType} className="w-7 h-7 text-[#ea580c]" />
                   </div>
 
-                  <span className="absolute bottom-2.5 text-[10px] font-mono text-[#6b5c52] dark:text-[#a8988d] bg-black/40 px-2.5 py-0.5 rounded-full backdrop-blur-sm border border-white/5">
+                  <span className="absolute bottom-2.5 text-[10px] font-mono text-[#6b5c52] dark:text-[#a8988d] bg-black/50 px-2.5 py-0.5 rounded-full backdrop-blur-sm border border-white/5">
                     {site.domain}
                   </span>
                 </div>
@@ -247,7 +289,7 @@ export default function CommercialWebsites() {
                   className="btn-accent text-[11px] py-2 px-3.5 rounded-full font-bold flex items-center gap-1.5 shadow-sm group/btn"
                 >
                   <span>Visit Live</span>
-                  <ArrowUpRight size={13} className="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
+                  <FiArrowUpRight size={13} className="group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
                 </a>
               </div>
             </motion.div>
@@ -285,18 +327,18 @@ export default function CommercialWebsites() {
                   className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
                   aria-label="Close"
                 >
-                  <X size={20} />
+                  <FiX size={20} />
                 </button>
               </div>
 
               {/* Modal Body */}
               <div className="p-6 md:p-8 space-y-6">
-                {/* Large Preview Banner */}
+                {/* Large Preview Banner with React Icon */}
                 <div
                   className={`rounded-2xl h-44 bg-gradient-to-br ${selectedSite.gradient} flex flex-col items-center justify-center p-6 border border-black/10 dark:border-white/10 relative overflow-hidden`}
                 >
-                  <div className="w-16 h-16 rounded-2xl bg-[#1e130c] text-white flex items-center justify-center text-3xl font-black text-[#ea580c] shadow-xl mb-2">
-                    {selectedSite.name.charAt(0)}
+                  <div className="w-16 h-16 rounded-2xl bg-[#1e130c] text-[#ea580c] flex items-center justify-center shadow-xl mb-2">
+                    <WebsiteReactIcon type={selectedSite.iconType} className="w-8 h-8 text-[#ea580c]" />
                   </div>
                   <h4 className="font-extrabold text-base text-white">{selectedSite.name}</h4>
                   <span className="text-xs font-mono text-[#a8988d]">{selectedSite.domain}</span>
@@ -315,7 +357,7 @@ export default function CommercialWebsites() {
                 {/* Key Website Features */}
                 <div>
                   <h5 className="text-xs font-extrabold uppercase tracking-wider text-[#1e130c] dark:text-white mb-3 flex items-center gap-2">
-                    <Layers size={14} className="text-[#ea580c]" /> Key Website Capabilities
+                    <FiLayers size={14} className="text-[#ea580c]" /> Key Website Capabilities
                   </h5>
                   <div className="space-y-2">
                     {selectedSite.features.map((feature, i) => (
@@ -323,7 +365,7 @@ export default function CommercialWebsites() {
                         key={i}
                         className="p-3 rounded-xl bg-white dark:bg-[#251710] border border-black/5 dark:border-white/5 flex items-start gap-2.5 text-xs text-[#6b5c52] dark:text-[#d1c4b9]"
                       >
-                        <CheckCircle2 size={15} className="text-[#ea580c] shrink-0 mt-0.5" />
+                        <FiCheckCircle size={15} className="text-[#ea580c] shrink-0 mt-0.5" />
                         <span>{feature}</span>
                       </div>
                     ))}
@@ -333,7 +375,7 @@ export default function CommercialWebsites() {
                 {/* My Role & Development Work */}
                 <div>
                   <h5 className="text-xs font-extrabold uppercase tracking-wider text-[#1e130c] dark:text-white mb-2 flex items-center gap-2">
-                    <Code2 size={14} className="text-[#ea580c]" /> My Role &amp; Development Work
+                    <FiCode size={14} className="text-[#ea580c]" /> My Role &amp; Development Work
                   </h5>
                   <p className="text-xs text-[#6b5c52] dark:text-[#d1c4b9] leading-relaxed bg-white dark:bg-[#251710] p-4 rounded-2xl border border-black/5 dark:border-white/5">
                     {selectedSite.contribution}
@@ -366,7 +408,7 @@ export default function CommercialWebsites() {
                     className="btn-accent text-xs py-2.5 px-6 font-bold flex items-center gap-2"
                   >
                     <span>Visit Live Website</span>
-                    <ExternalLink size={14} />
+                    <FiExternalLink size={14} />
                   </a>
                 </div>
               </div>

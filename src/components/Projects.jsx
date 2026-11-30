@@ -2,16 +2,15 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  ExternalLink,
-  Github,
-  ArrowUpRight,
-  X,
-  CheckCircle2,
-  AlertTriangle,
-  Lightbulb,
-  Sparkles,
-  Layers,
-} from 'lucide-react';
+  FiExternalLink,
+  FiGithub,
+  FiArrowUpRight,
+  FiX,
+  FiCheckCircle,
+  FiAlertTriangle,
+  FiLayers,
+} from 'react-icons/fi';
+import { IoSparklesOutline, IoBulbOutline, IoBusinessOutline } from 'react-icons/io5';
 import projects from '../data/projects';
 import websites from '../data/websites';
 
@@ -43,7 +42,7 @@ export default function Projects() {
           className="btn-outline-warm text-xs uppercase tracking-wider font-bold self-start md:self-auto"
         >
           <span>View Commercial Sites</span>
-          <ArrowUpRight size={15} />
+          <FiArrowUpRight size={15} />
         </a>
       </div>
 
@@ -68,8 +67,8 @@ export default function Projects() {
                   className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                 />
               ) : (
-                <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center">
-                  <span className="text-3xl mb-1">🏢</span>
+                <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-[#ea580c]">
+                  <IoBusinessOutline className="w-12 h-12 mb-2" />
                   <p className="font-bold text-xs text-[#1e130c] dark:text-white">{project.company || 'Enterprise'}</p>
                 </div>
               )}
@@ -87,7 +86,7 @@ export default function Projects() {
               </div>
 
               <div className="w-9 h-9 rounded-full bg-[#1e130c] text-white dark:bg-white dark:text-[#1e130c] group-hover:bg-[#ea580c] group-hover:text-white transition-colors flex items-center justify-center shrink-0">
-                <ArrowUpRight size={15} />
+                <FiArrowUpRight size={15} />
               </div>
             </div>
           </motion.div>
@@ -122,7 +121,7 @@ export default function Projects() {
                   <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#ea580c]/10 text-[#ea580c]">
                     {site.tag || 'Live'}
                   </span>
-                  <ArrowUpRight size={14} className="text-[#6b5c52] group-hover:text-[#ea580c] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                  <FiArrowUpRight size={14} className="text-[#6b5c52] group-hover:text-[#ea580c] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                 </div>
                 <h4 className="font-bold text-xs text-[#1e130c] dark:text-white group-hover:text-[#ea580c] transition-colors mb-1">
                   {site.name}
@@ -168,7 +167,7 @@ export default function Projects() {
                   className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
                   aria-label="Close"
                 >
-                  <X size={20} />
+                  <FiX size={20} />
                 </button>
               </div>
 
@@ -186,7 +185,7 @@ export default function Projects() {
                 <div className="grid md:grid-cols-2 gap-4">
                   <div className="p-4 rounded-2xl bg-[#ea580c]/10 border border-[#ea580c]/20">
                     <div className="flex items-center gap-2 text-[#ea580c] font-bold text-xs uppercase mb-1">
-                      <AlertTriangle size={15} /> Problem Statement
+                      <FiAlertTriangle size={15} /> Problem Statement
                     </div>
                     <p className="text-xs text-[#6b5c52] dark:text-[#d1c4b9] leading-relaxed">
                       {selectedProject.problemSolved}
@@ -195,7 +194,7 @@ export default function Projects() {
 
                   <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/20">
                     <div className="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold text-xs uppercase mb-1">
-                      <Lightbulb size={15} /> Solution Implemented
+                      <IoBulbOutline size={15} /> Solution Implemented
                     </div>
                     <p className="text-xs text-[#6b5c52] dark:text-[#d1c4b9] leading-relaxed">
                       {selectedProject.solution}
@@ -205,12 +204,12 @@ export default function Projects() {
 
                 <div>
                   <h4 className="text-xs font-bold uppercase tracking-wider text-[#ea580c] mb-3 flex items-center gap-2">
-                    <Layers size={14} /> Key Features
+                    <FiLayers size={14} /> Key Features
                   </h4>
                   <div className="grid sm:grid-cols-2 gap-2">
                     {selectedProject.features.map(f => (
                       <div key={f} className="p-2.5 rounded-xl bg-white dark:bg-[#251710] border border-black/5 dark:border-white/5 flex items-start gap-2 text-xs">
-                        <CheckCircle2 size={14} className="text-[#ea580c] shrink-0 mt-0.5" />
+                        <FiCheckCircle size={14} className="text-[#ea580c] shrink-0 mt-0.5" />
                         <span>{f}</span>
                       </div>
                     ))}
@@ -243,7 +242,7 @@ export default function Projects() {
                       rel="noreferrer"
                       className="btn-accent text-xs py-2.5 px-5"
                     >
-                      <ExternalLink size={14} /> Open Live Site
+                      <FiExternalLink size={14} /> Open Live Site
                     </a>
                   )}
                   {selectedProject.githubUrl && (
@@ -253,7 +252,7 @@ export default function Projects() {
                       rel="noreferrer"
                       className="btn-dark text-xs py-2.5 px-5"
                     >
-                      <Github size={14} /> GitHub Repository
+                      <FiGithub size={14} /> GitHub Repository
                     </a>
                   )}
                 </div>
