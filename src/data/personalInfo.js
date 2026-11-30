@@ -5,6 +5,7 @@ const personalInfo = {
   email: 'kaverivalve51@gmail.com',
   phone: '+91 97639 90170',
   location: 'India',
+  profilePhoto: '/images/kaveri-profile.jpg',
   github: 'https://github.com/Kaveriv01',      // update if needed
   linkedin: 'https://linkedin.com/in/kaveri-valve', // update if needed
   resumeUrl: '/resume/kaveri_valve_resume.pdf',  // place PDF in public/resume/

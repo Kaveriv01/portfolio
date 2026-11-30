@@ -96,7 +96,7 @@ export default function Hero() {
             </div>
           </motion.div>
 
-          {/* Right: Profile placeholder */}
+          {/* Right: Profile photo */}
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -104,27 +104,28 @@ export default function Hero() {
             className="flex justify-center"
           >
             <div className="relative w-72 h-72 md:w-80 md:h-80">
-              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-purple-500 via-blue-500 to-cyan-500 p-0.5">
-                <div className="w-full h-full rounded-full bg-gray-950 flex items-center justify-center">
-                  <div className="text-center">
-                    <div className="text-6xl mb-2">👩‍💻</div>
-                    <p className="text-xs text-gray-500">Profile Photo</p>
-                    <p className="text-xs text-gray-600">(add your image)</p>
-                  </div>
+              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-purple-500 via-blue-500 to-cyan-500 p-1 shadow-[0_0_50px_rgba(139,92,246,0.3)]">
+                <div className="w-full h-full rounded-full bg-gray-950 overflow-hidden relative group">
+                  <img
+                    src={personalInfo.profilePhoto}
+                    alt={personalInfo.name}
+                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
                 </div>
               </div>
               {/* Orbiting badge */}
               <motion.div
-                className="absolute -top-2 -right-2 glass px-3 py-1 rounded-full text-xs font-semibold text-purple-400 border border-purple-500/30"
-                animate={{ rotate: [0, 5, -5, 0] }}
-                transition={{ duration: 3, repeat: Infinity }}
+                className="absolute -top-2 -right-2 glass px-3.5 py-1.5 rounded-full text-xs font-semibold text-purple-400 border border-purple-500/30 shadow-lg"
+                animate={{ y: [-4, 4, -4] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               >
                 MERN Stack
               </motion.div>
               <motion.div
-                className="absolute -bottom-2 -left-2 glass px-3 py-1 rounded-full text-xs font-semibold text-cyan-400 border border-cyan-500/30"
-                animate={{ rotate: [0, -5, 5, 0] }}
-                transition={{ duration: 3, repeat: Infinity, delay: 1 }}
+                className="absolute -bottom-2 -left-2 glass px-3.5 py-1.5 rounded-full text-xs font-semibold text-cyan-400 border border-cyan-500/30 shadow-lg"
+                animate={{ y: [4, -4, 4] }}
+                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 1 }}
               >
                 Full Stack
               </motion.div>
