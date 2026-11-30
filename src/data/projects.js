@@ -43,7 +43,8 @@ const projects = [
     tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST API'],
     liveUrl: 'https://tarini.vercel.app',
     githubUrl: null,
-    image: null,
+    image: '/images/tarini-banner.png',
+    previewImage: '/images/tarini-hero.png',
     featured: true,
   },
   {

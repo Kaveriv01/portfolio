@@ -87,26 +87,56 @@ export default function Projects() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.04, duration: 0.4 }}
-                  className="glass rounded-xl p-4 group hover:border-cyan-500/40 transition-all block relative"
+                  className="glass rounded-xl overflow-hidden group hover:border-cyan-500/40 transition-all flex flex-col justify-between"
                 >
-                  <div className="h-20 rounded-lg bg-gradient-to-br from-purple-900/20 to-cyan-900/20 mb-3 flex items-center justify-between px-4 overflow-hidden relative border border-white/5">
-                    <span className="text-2xl font-black text-white/10 group-hover:text-cyan-400/30 transition-colors select-none">
-                      {site.name.charAt(0)}
-                    </span>
-                    <Globe size={18} className="text-gray-600 group-hover:text-cyan-400 transition-colors" />
-                    <span className="absolute bottom-1.5 left-4 text-[10px] text-gray-500 font-mono truncate max-w-[80%]">
-                      {new URL(site.url).hostname}
-                    </span>
+                  {/* Browser Mockup Banner Header */}
+                  <div className="relative">
+                    {/* Browser top-bar */}
+                    <div className="bg-black/60 px-3 py-1.5 border-b border-white/5 flex items-center justify-between">
+                      <div className="flex items-center gap-1.5">
+                        <span className="w-2 h-2 rounded-full bg-red-500/60 inline-block"></span>
+                        <span className="w-2 h-2 rounded-full bg-amber-500/60 inline-block"></span>
+                        <span className="w-2 h-2 rounded-full bg-emerald-500/60 inline-block"></span>
+                      </div>
+                      <div className="text-[10px] text-gray-400 font-mono bg-white/5 px-2 py-0.5 rounded-full max-w-[130px] truncate border border-white/5">
+                        {new URL(site.url).hostname}
+                      </div>
+                      <ExternalLink size={10} className="text-gray-500 group-hover:text-cyan-400 transition-colors" />
+                    </div>
+
+                    {/* Banner Image or Premium Graphical Placeholder */}
+                    <div className={`h-24 bg-gradient-to-br ${site.gradient || 'from-purple-900/30 to-cyan-900/30'} flex flex-col items-center justify-center relative overflow-hidden border-b border-white/5`}>
+                      {site.image ? (
+                        <img src={site.image} alt={site.name} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                      ) : (
+                        <>
+                          <div className="absolute inset-0 bg-[radial-gradient(#ffffff0a_1px,transparent_1px)] [background-size:10px_10px]" />
+                          <div className="text-2xl font-black text-white/20 group-hover:text-white/40 group-hover:scale-110 transition-all select-none">
+                            {site.name.charAt(0)}
+                          </div>
+                          <span className="text-[10px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded bg-black/40 text-gray-300 border border-white/10 mt-1">
+                            {site.tag}
+                          </span>
+                        </>
+                      )}
+                    </div>
                   </div>
 
-                  <div className="flex items-start justify-between gap-2">
+                  <div className="p-4 flex-1 flex flex-col justify-between">
                     <div>
-                      <h4 className="text-white font-semibold text-xs group-hover:text-cyan-400 transition-colors mb-0.5">
-                        {site.name}
-                      </h4>
-                      <p className="text-gray-400 text-[11px] leading-relaxed line-clamp-2">{site.description}</p>
+                      <div className="flex items-center justify-between gap-1 mb-1">
+                        <h4 className="text-white font-semibold text-xs group-hover:text-cyan-400 transition-colors line-clamp-1">
+                          {site.name}
+                        </h4>
+                        <span className="text-[9px] text-cyan-400/80 font-mono">Live ↗</span>
+                      </div>
+                      <p className="text-gray-400 text-[11px] leading-relaxed line-clamp-2 mb-2">{site.description}</p>
                     </div>
-                    <ExternalLink size={12} className="text-gray-500 group-hover:text-cyan-400 transition-colors shrink-0 mt-0.5" />
+
+                    <div className="pt-2 border-t border-white/5 flex items-center justify-between text-[10px] text-gray-500">
+                      <span>{site.category}</span>
+                      <span className="text-purple-400 group-hover:translate-x-0.5 transition-transform">Visit →</span>
+                    </div>
                   </div>
                 </motion.a>
               ))}
