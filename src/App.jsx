@@ -1,5 +1,5 @@
 // src/App.jsx
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -11,11 +11,28 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 
 export default function App() {
-  const [theme, setTheme] = useState('dark');
-  const toggleTheme = () => setTheme(t => t === 'dark' ? 'light' : 'dark');
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('theme') || 'dark';
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'light') {
+      root.classList.add('light');
+      root.classList.remove('dark');
+    } else {
+      root.classList.add('dark');
+      root.classList.remove('light');
+    }
+    localStorage.setItem('theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   return (
-    <div className={theme === 'light' ? 'bg-slate-50 text-slate-900' : 'bg-[#0a0a0f] text-white'}>
+    <div className={`min-h-screen transition-colors duration-500 ${theme === 'light' ? 'bg-slate-50 text-slate-900' : 'bg-[#0a0a0f] text-white'}`}>
       <Navbar theme={theme} toggleTheme={toggleTheme} />
       <main className="space-y-0">
         <Hero />
