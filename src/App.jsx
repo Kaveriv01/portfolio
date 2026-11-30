@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Services from './components/Services';
 import Projects from './components/Projects';
+import CommercialWebsites from './components/CommercialWebsites';
 import About from './components/About';
 import Experience from './components/Experience';
 import Education from './components/Education';
@@ -39,6 +40,7 @@ export default function App() {
         <Services />
         <About />
         <Projects />
+        <CommercialWebsites />
         <Experience />
         <Education />
         <Contact />

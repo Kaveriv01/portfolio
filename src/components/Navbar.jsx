@@ -6,8 +6,9 @@ import personalInfo from '../data/personalInfo';
 const links = [
   { name: 'Home', id: 'home' },
   { name: 'Services', id: 'services' },
-  { name: 'Projects', id: 'projects' },
   { name: 'About Me', id: 'about' },
+  { name: 'Featured Work', id: 'projects' },
+  { name: 'Websites', id: 'commercial-websites' },
   { name: 'Experience', id: 'experience' },
   { name: 'Contact', id: 'contact' },
 ];

@@ -35,14 +35,14 @@ export default function Projects() {
         </div>
 
         <a
-          href="#websites"
+          href="#commercial-websites"
           onClick={(e) => {
             e.preventDefault();
-            document.getElementById('bento-grid')?.scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('commercial-websites')?.scrollIntoView({ behavior: 'smooth' });
           }}
           className="btn-outline-warm text-xs uppercase tracking-wider font-bold self-start md:self-auto"
         >
-          <span>View All Projects</span>
+          <span>View Commercial Sites</span>
           <ArrowUpRight size={15} />
         </a>
       </div>
