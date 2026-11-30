@@ -51,7 +51,7 @@ export default function CommercialWebsites() {
           </h2>
 
           <p className="text-sm sm:text-base text-[#6b5c52] dark:text-[#a8988d] leading-relaxed">
-            From e-commerce platforms and premium brand websites to enterprise portals, I've contributed to building and delivering digital experiences for businesses across different industries.
+            From e-commerce platforms and premium brand websites to enterprise portals, explore live commercial digital experiences built for businesses across different industries.
           </p>
 
           {/* Quick Metrics Badges */}
@@ -154,7 +154,7 @@ export default function CommercialWebsites() {
           <div>
             <span className="text-xs uppercase font-extrabold tracking-widest text-[#ea580c]">Commercial Deployments</span>
             <h3 className="text-2xl sm:text-3xl font-extrabold text-[#1e130c] dark:text-white mt-0.5">
-              Explore Selected Websites I've Contributed To
+              Explore Live Commercial Websites &amp; Client Projects
             </h3>
           </div>
           <span className="text-xs font-mono font-bold text-[#6b5c52] dark:text-[#a8988d] px-3 py-1 rounded-full bg-black/5 dark:bg-white/5 w-fit">
@@ -330,10 +330,10 @@ export default function CommercialWebsites() {
                   </div>
                 </div>
 
-                {/* My Contribution */}
+                {/* My Role & Development Work */}
                 <div>
                   <h5 className="text-xs font-extrabold uppercase tracking-wider text-[#1e130c] dark:text-white mb-2 flex items-center gap-2">
-                    <Code2 size={14} className="text-[#ea580c]" /> My Contribution
+                    <Code2 size={14} className="text-[#ea580c]" /> My Role &amp; Development Work
                   </h5>
                   <p className="text-xs text-[#6b5c52] dark:text-[#d1c4b9] leading-relaxed bg-white dark:bg-[#251710] p-4 rounded-2xl border border-black/5 dark:border-white/5">
                     {selectedSite.contribution}

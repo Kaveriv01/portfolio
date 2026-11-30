@@ -99,7 +99,7 @@ export default function Projects() {
         <div className="flex items-center justify-between mb-8">
           <div>
             <span className="text-xs font-bold uppercase tracking-widest text-[#ea580c]">Live Web Platforms</span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#1e130c] dark:text-white">Commercial Sites I've Contributed To</h3>
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#1e130c] dark:text-white">Commercial Websites &amp; Client Projects</h3>
           </div>
           <span className="text-xs font-bold text-[#6b5c52] dark:text-[#a8988d]">10 Live Deployments</span>
         </div>
