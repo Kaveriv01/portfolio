@@ -12,7 +12,6 @@ import {
 } from 'react-icons/fi';
 import { IoSparklesOutline, IoBulbOutline, IoBusinessOutline } from 'react-icons/io5';
 import projects from '../data/projects';
-import websites from '../data/websites';
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState(null);
@@ -91,53 +90,6 @@ export default function Projects() {
             </div>
           </motion.div>
         ))}
-      </div>
-
-      {/* Client Websites Showcase (Bento Style) */}
-      <div id="bento-grid" className="pt-10">
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <span className="text-xs font-bold uppercase tracking-widest text-[#ea580c]">Live Web Platforms</span>
-            <h3 className="text-2xl sm:text-3xl font-extrabold text-[#1e130c] dark:text-white">Commercial Websites &amp; Client Projects</h3>
-          </div>
-          <span className="text-xs font-bold text-[#6b5c52] dark:text-[#a8988d]">10 Live Deployments</span>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {websites.map((site, i) => (
-            <motion.a
-              key={site.id}
-              href={site.url}
-              target="_blank"
-              rel="noreferrer"
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.04 }}
-              className="p-5 rounded-2xl bg-white dark:bg-[#1f150f] border border-black/10 dark:border-white/10 hover:border-[#ea580c] transition-all group flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-3">
-                  <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#ea580c]/10 text-[#ea580c]">
-                    {site.tag || 'Live'}
-                  </span>
-                  <FiArrowUpRight size={14} className="text-[#6b5c52] group-hover:text-[#ea580c] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                </div>
-                <h4 className="font-bold text-xs text-[#1e130c] dark:text-white group-hover:text-[#ea580c] transition-colors mb-1">
-                  {site.name}
-                </h4>
-                <p className="text-[11px] text-[#6b5c52] dark:text-[#a8988d] line-clamp-2 leading-relaxed">
-                  {site.description}
-                </p>
-              </div>
-
-              <div className="mt-4 pt-3 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-[10px] font-mono text-[#6b5c52] dark:text-[#a8988d]">
-                <span className="truncate max-w-[140px]">{new URL(site.url).hostname}</span>
-                <span className="text-[#ea580c] font-sans font-bold">Visit ↗</span>
-              </div>
-            </motion.a>
-          ))}
-        </div>
       </div>
 
       {/* Case Study Modal */}
