@@ -4,62 +4,65 @@ import experience from '../data/experience';
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-16 max-w-7xl mx-auto px-6">
-      <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-        <p className="text-purple-400 uppercase text-sm tracking-widest mb-2">Career journey</p>
-        <h2 className="section-heading gradient-text">Professional Experience</h2>
-        <p className="section-subheading">My professional timeline in software development.</p>
-
-        <div className="relative">
-          {/* Vertical line */}
-          <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-purple-500 via-cyan-500 to-transparent" />
-
-          <div className="space-y-12">
-            {experience.map((exp, i) => (
-              <motion.div
-                key={exp.id}
-                initial={{ opacity: 0, x: i % 2 === 0 ? -30 : 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1, duration: 0.6 }}
-                className={`relative flex ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} items-start gap-8 pl-14 md:pl-0`}
-              >
-                {/* Dot */}
-                <div className="absolute left-2 md:left-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-gradient-to-br from-purple-500 to-cyan-500 border-4 border-gray-950 mt-1" />
-
-                {/* Content card */}
-                <div className={`w-full md:w-5/12 ${i % 2 === 0 ? 'md:pr-8 md:text-right' : 'md:pl-8'}`}>
-                  <div className="glass p-6 rounded-2xl hover:border-purple-500/30 transition-all">
-                    <div className="flex items-center gap-2 mb-1 md:justify-end" style={i % 2 !== 0 ? { justifyContent: 'flex-start' } : {}}>
-                      {exp.current && (
-                        <span className="px-2 py-0.5 rounded text-xs font-semibold text-green-400 bg-green-500/10 border border-green-500/20">Current</span>
-                      )}
-                    </div>
-                    <h3 className="text-white font-bold text-lg">{exp.role}</h3>
-                    <p className="text-purple-400 font-medium text-sm mb-1">{exp.company}</p>
-                    <p className="text-gray-500 text-xs mb-4">{exp.duration}</p>
-                    <ul className={`space-y-1.5 mb-4 text-left ${i % 2 === 0 ? 'md:text-right' : ''}`}>
-                      {exp.responsibilities.map((r, ri) => (
-                        <li key={ri} className="text-gray-400 text-sm flex items-start gap-2 md:justify-start">
-                          <span className="text-cyan-500 mt-0.5 shrink-0">▸</span> {r}
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="flex flex-wrap gap-1.5">
-                      {exp.tech.map(t => (
-                        <span key={t} className="px-2 py-0.5 rounded text-xs text-purple-300 bg-purple-500/10 border border-purple-500/20">{t}</span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Spacer on the other side */}
-                <div className="hidden md:block md:w-5/12" />
-              </motion.div>
-            ))}
-          </div>
+    <section id="experience" className="py-20 max-w-7xl mx-auto px-6">
+      <div className="mb-12">
+        <div className="inline-flex items-center gap-2 mb-2">
+          <span className="w-2.5 h-2.5 rounded-full bg-[#ea580c]"></span>
+          <span className="text-xs uppercase font-extrabold tracking-widest text-[#6b5c52] dark:text-[#a8988d]">
+            Career Journey
+          </span>
         </div>
-      </motion.div>
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#1e130c] dark:text-white">
+          Professional <span className="text-[#ea580c]">Experience</span>
+        </h2>
+      </div>
+
+      <div className="space-y-6">
+        {experience.map((exp, i) => (
+          <motion.div
+            key={exp.id}
+            initial={{ opacity: 0, y: 15 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: i * 0.1 }}
+            className="p-6 md:p-8 rounded-3xl bg-white dark:bg-[#1f150f] border border-black/10 dark:border-white/10 hover:border-[#ea580c] transition-all shadow-sm hover:shadow-md"
+          >
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+              <div>
+                <div className="flex items-center gap-2 mb-1">
+                  <h3 className="text-lg md:text-xl font-extrabold text-[#1e130c] dark:text-white">{exp.role}</h3>
+                  {exp.current && (
+                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#ea580c]/15 text-[#ea580c]">
+                      Current Role
+                    </span>
+                  )}
+                </div>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#ea580c]">{exp.company}</p>
+              </div>
+              <span className="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-[#f7f3ec] dark:bg-[#140d08] text-[#6b5c52] dark:text-[#a8988d] border border-black/5 dark:border-white/5 w-fit">
+                {exp.duration}
+              </span>
+            </div>
+
+            <ul className="space-y-2 mb-5">
+              {exp.responsibilities.map((r, ri) => (
+                <li key={ri} className="text-xs sm:text-sm text-[#6b5c52] dark:text-[#d1c4b9] flex items-start gap-2.5">
+                  <span className="text-[#ea580c] font-bold mt-0.5">✦</span>
+                  <span>{r}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div className="flex flex-wrap gap-1.5 pt-4 border-t border-black/5 dark:border-white/5">
+              {exp.tech.map(t => (
+                <span key={t} className="badge-warm">
+                  {t}
+                </span>
+              ))}
+            </div>
+          </motion.div>
+        ))}
+      </div>
     </section>
   );
 }

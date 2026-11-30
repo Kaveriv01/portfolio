@@ -2,9 +2,9 @@
 import { useState, useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
-import Skills from './components/Skills';
+import Services from './components/Services';
 import Projects from './components/Projects';
+import About from './components/About';
 import Experience from './components/Experience';
 import Education from './components/Education';
 import Contact from './components/Contact';
@@ -12,17 +12,17 @@ import Footer from './components/Footer';
 
 export default function App() {
   const [theme, setTheme] = useState(() => {
-    return localStorage.getItem('theme') || 'dark';
+    return localStorage.getItem('theme') || 'light';
   });
 
   useEffect(() => {
     const root = document.documentElement;
-    if (theme === 'light') {
-      root.classList.add('light');
-      root.classList.remove('dark');
-    } else {
+    if (theme === 'dark') {
       root.classList.add('dark');
       root.classList.remove('light');
+    } else {
+      root.classList.add('light');
+      root.classList.remove('dark');
     }
     localStorage.setItem('theme', theme);
   }, [theme]);
@@ -32,12 +32,12 @@ export default function App() {
   };
 
   return (
-    <div className={`min-h-screen transition-colors duration-500 ${theme === 'light' ? 'bg-slate-50 text-slate-900' : 'bg-[#0a0a0f] text-white'}`}>
+    <div className={`min-h-screen transition-colors duration-400 ${theme === 'dark' ? 'bg-[#140d08] text-[#fbf7f2]' : 'bg-[#f7f3ec] text-[#1e130c]'}`}>
       <Navbar theme={theme} toggleTheme={toggleTheme} />
       <main className="space-y-0">
         <Hero />
+        <Services />
         <About />
-        <Skills />
         <Projects />
         <Experience />
         <Education />
