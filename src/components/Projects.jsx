@@ -1,25 +1,118 @@
 // src/components/Projects.jsx
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ExternalLink, Github } from 'lucide-react';
+import { X, ExternalLink, Github, Globe } from 'lucide-react';
 import ProjectCard from './ProjectCard';
 import projects from '../data/projects';
+import websites from '../data/websites';
 
 export default function Projects() {
   const [selected, setSelected] = useState(null);
+  const [activeTab, setActiveTab] = useState('all'); // 'all' | 'featured' | 'websites'
+
+  const filteredProjects = activeTab === 'all' || activeTab === 'featured' ? projects : [];
+  const showWebsites = activeTab === 'all' || activeTab === 'websites';
 
   return (
-    <section id="projects" className="py-24 max-w-7xl mx-auto px-6">
-      <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
-        <p className="text-purple-400 uppercase text-sm tracking-widest mb-2">What I've built</p>
-        <h2 className="section-heading gradient-text">Featured Projects</h2>
-        <p className="section-subheading">Real projects, real contributions.</p>
+    <section id="projects" className="py-16 max-w-7xl mx-auto px-6">
+      <motion.div initial={{ opacity: 0, y: 25 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5 }}>
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+          <div>
+            <p className="text-purple-400 uppercase text-xs tracking-widest mb-1.5 font-semibold">Portfolio Showcase</p>
+            <h2 className="text-3xl md:text-4xl font-bold gradient-text">Projects & Work I've Done</h2>
+            <p className="text-gray-400 text-sm mt-1">Full-stack applications, enterprise solutions, and live production websites.</p>
+          </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i} onClick={setSelected} />
-          ))}
+          {/* Filter Tabs */}
+          <div className="flex items-center gap-2 p-1 bg-white/5 border border-white/10 rounded-xl w-fit">
+            <button
+              onClick={() => setActiveTab('all')}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                activeTab === 'all' ? 'bg-purple-600 text-white shadow-md' : 'text-gray-400 hover:text-white'
+              }`}
+            >
+              All Work ({projects.length + websites.length})
+            </button>
+            <button
+              onClick={() => setActiveTab('featured')}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                activeTab === 'featured' ? 'bg-purple-600 text-white shadow-md' : 'text-gray-400 hover:text-white'
+              }`}
+            >
+              Major Projects ({projects.length})
+            </button>
+            <button
+              onClick={() => setActiveTab('websites')}
+              className={`px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                activeTab === 'websites' ? 'bg-purple-600 text-white shadow-md' : 'text-gray-400 hover:text-white'
+              }`}
+            >
+              Websites Worked On ({websites.length})
+            </button>
+          </div>
         </div>
+
+        {/* Featured Full Stack / Enterprise Applications */}
+        {filteredProjects.length > 0 && (
+          <div className="mb-12">
+            {activeTab === 'all' && (
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-400 mb-4 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-purple-500"></span> Major Applications & Systems
+              </h3>
+            )}
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+              {filteredProjects.map((p, i) => (
+                <ProjectCard key={p.id} project={p} index={i} onClick={setSelected} />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Websites Worked On Grid */}
+        {showWebsites && (
+          <div>
+            {activeTab === 'all' && (
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-gray-400 mb-4 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-cyan-400"></span> Live Websites I've Contributed To ({websites.length})
+              </h3>
+            )}
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              {websites.map((site, i) => (
+                <motion.a
+                  key={site.id}
+                  href={site.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  initial={{ opacity: 0, y: 15 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.04, duration: 0.4 }}
+                  className="glass rounded-xl p-4 group hover:border-cyan-500/40 transition-all block relative"
+                >
+                  <div className="h-20 rounded-lg bg-gradient-to-br from-purple-900/20 to-cyan-900/20 mb-3 flex items-center justify-between px-4 overflow-hidden relative border border-white/5">
+                    <span className="text-2xl font-black text-white/10 group-hover:text-cyan-400/30 transition-colors select-none">
+                      {site.name.charAt(0)}
+                    </span>
+                    <Globe size={18} className="text-gray-600 group-hover:text-cyan-400 transition-colors" />
+                    <span className="absolute bottom-1.5 left-4 text-[10px] text-gray-500 font-mono truncate max-w-[80%]">
+                      {new URL(site.url).hostname}
+                    </span>
+                  </div>
+
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <h4 className="text-white font-semibold text-xs group-hover:text-cyan-400 transition-colors mb-0.5">
+                        {site.name}
+                      </h4>
+                      <p className="text-gray-400 text-[11px] leading-relaxed line-clamp-2">{site.description}</p>
+                    </div>
+                    <ExternalLink size={12} className="text-gray-500 group-hover:text-cyan-400 transition-colors shrink-0 mt-0.5" />
+                  </div>
+                </motion.a>
+              ))}
+            </div>
+          </div>
+        )}
       </motion.div>
 
       {/* Modal */}
@@ -39,29 +132,31 @@ export default function Projects() {
               exit={{ scale: 0.9, y: 20 }}
               onClick={e => e.stopPropagation()}
             >
-              <div className="p-8">
-                <div className="flex items-start justify-between mb-6">
+              <div className="p-6 md:p-8">
+                <div className="flex items-start justify-between mb-4">
                   <div>
-                    {selected.company && <p className="text-cyan-400 text-sm mb-1">{selected.company}</p>}
-                    <h3 className="text-white font-bold text-2xl">{selected.title}</h3>
+                    {selected.company && <p className="text-cyan-400 text-xs font-semibold mb-1">{selected.company}</p>}
+                    <h3 className="text-white font-bold text-xl md:text-2xl">{selected.title}</h3>
                   </div>
                   <button onClick={() => setSelected(null)} className="p-2 rounded-lg text-gray-500 hover:text-white transition-colors">
                     <X size={20} />
                   </button>
                 </div>
-                <p className="text-gray-400 leading-relaxed mb-6">{selected.description}</p>
+                <p className="text-gray-400 text-sm leading-relaxed mb-5">{selected.description}</p>
 
-                <h4 className="text-white font-semibold mb-3">Key Features</h4>
-                <ul className="space-y-1.5 mb-6">
+                <h4 className="text-white font-semibold text-xs uppercase tracking-wider mb-2.5">Key Features</h4>
+                <ul className="grid sm:grid-cols-2 gap-2 mb-5">
                   {selected.features.map(f => (
-                    <li key={f} className="flex items-start gap-2 text-gray-400 text-sm">
+                    <li key={f} className="flex items-start gap-2 text-gray-300 text-xs">
                       <span className="text-purple-400 mt-0.5">▸</span> {f}
                     </li>
                   ))}
                 </ul>
 
-                <h4 className="text-white font-semibold mb-3">My Contribution</h4>
-                <p className="text-gray-400 text-sm leading-relaxed mb-6">{selected.contribution}</p>
+                <h4 className="text-white font-semibold text-xs uppercase tracking-wider mb-2">My Contribution</h4>
+                <p className="text-gray-300 text-xs leading-relaxed mb-5 bg-white/5 p-3 rounded-xl border border-white/5">
+                  {selected.contribution}
+                </p>
 
                 <div className="flex flex-wrap gap-1.5 mb-6">
                   {selected.tech.map(t => (
@@ -71,17 +166,17 @@ export default function Projects() {
 
                 <div className="flex gap-3">
                   {selected.liveUrl && (
-                    <a href={selected.liveUrl} target="_blank" rel="noreferrer" className="btn-primary flex items-center gap-2 text-sm">
+                    <a href={selected.liveUrl} target="_blank" rel="noreferrer" className="btn-primary flex items-center gap-2 text-xs py-2 px-4">
                       <ExternalLink size={14} /> Live Demo
                     </a>
                   )}
                   {selected.githubUrl && (
-                    <a href={selected.githubUrl} target="_blank" rel="noreferrer" className="btn-outline flex items-center gap-2 text-sm">
+                    <a href={selected.githubUrl} target="_blank" rel="noreferrer" className="btn-outline flex items-center gap-2 text-xs py-2 px-4">
                       <Github size={14} /> GitHub
                     </a>
                   )}
                   {!selected.liveUrl && !selected.githubUrl && (
-                    <span className="text-gray-600 text-sm italic">Enterprise project — no public demo available.</span>
+                    <span className="text-gray-500 text-xs italic">Enterprise project — confidential internal application.</span>
                   )}
                 </div>
               </div>

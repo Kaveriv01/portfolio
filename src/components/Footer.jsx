@@ -2,7 +2,7 @@
 import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
 import personalInfo from '../data/personalInfo';
 
-const links = ['Home','About','Skills','Projects','Websites','Experience','Education','Contact'];
+const links = ['Home','About','Skills','Projects','Experience','Education','Contact'];
 
 export default function Footer() {
   const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });

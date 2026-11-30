@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react';
 import { Menu, X, Download, Sun, Moon } from 'lucide-react';
 import personalInfo from '../data/personalInfo';
 
-const links = ['Home','About','Skills','Projects','Websites','Experience','Education','Contact'];
+const links = ['Home','About','Skills','Projects','Experience','Education','Contact'];
 
 export default function Navbar({ theme, toggleTheme }) {
   const [scrolled, setScrolled] = useState(false);

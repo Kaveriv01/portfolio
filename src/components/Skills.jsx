@@ -4,7 +4,7 @@ import skills from '../data/skills';
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-24 bg-black/20">
+    <section id="skills" className="py-16 bg-black/20">
       <div className="max-w-7xl mx-auto px-6">
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
           <p className="text-purple-400 uppercase text-sm tracking-widest mb-2">What I work with</p>

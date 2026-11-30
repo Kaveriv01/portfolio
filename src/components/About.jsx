@@ -11,7 +11,7 @@ const cards = [
 
 export default function About() {
   return (
-    <section id="about" className="py-24 max-w-7xl mx-auto px-6">
+    <section id="about" className="py-16 max-w-7xl mx-auto px-6">
       <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}>
         <p className="text-purple-400 uppercase text-sm tracking-widest mb-2">Get to know me</p>
         <h2 className="section-heading gradient-text">About Me</h2>
