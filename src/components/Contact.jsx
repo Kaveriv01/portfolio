@@ -2,17 +2,18 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import {
-  Send,
-  Mail,
-  Phone,
-  MapPin,
-  CheckCircle2,
-  AlertCircle,
-  Loader2,
-  ArrowUpRight,
-  MessageCircle,
-} from 'lucide-react';
-import { FiGithub, FiLinkedin } from 'react-icons/fi';
+  FiSend,
+  FiMail,
+  FiPhone,
+  FiMapPin,
+  FiCheckCircle,
+  FiAlertCircle,
+  FiLoader,
+  FiArrowUpRight,
+  FiGithub,
+  FiLinkedin,
+} from 'react-icons/fi';
+import { FaWhatsapp } from 'react-icons/fa';
 import personalInfo from '../data/personalInfo';
 import MagneticButton from './MagneticButton';
 
@@ -34,7 +35,7 @@ export default function Contact({ selectedProjectType }) {
   });
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [status, setStatus] = useState(null); // 'success' | 'error' | null
+  const [status, setStatus] = useState(null);
 
   useEffect(() => {
     if (selectedProjectType && projectTypes.includes(selectedProjectType)) {
@@ -108,31 +109,30 @@ export default function Contact({ selectedProjectType }) {
   };
 
   return (
-    <section id="contact" className="py-20 sm:py-28 bg-[#21140E] text-[#F5F0E8] relative overflow-hidden">
+    <section id="contact" className="py-14 sm:py-18 bg-[#21140E] text-[#F5F0E8] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-5 sm:px-6">
-        {/* Top Headline Row */}
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between pb-12 border-b border-white/10 gap-8"
+          className="flex flex-col lg:flex-row lg:items-end justify-between pb-8 border-b border-white/10 gap-6"
         >
           <div>
-            <div className="inline-flex items-center gap-2 mb-3">
+            <div className="inline-flex items-center gap-2 mb-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#F05A16]" />
               <span className="text-xs font-mono uppercase font-bold tracking-[0.16em] text-[#F05A16]">
                 Let's Work Together
               </span>
             </div>
-            <h2 className="font-display text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.06]">
+            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08]">
               Have an Idea? <br className="hidden sm:inline" />
               <span className="text-[#F05A16]">Let's Make It Real.</span>
             </h2>
           </div>
 
-          <div className="max-w-md space-y-4">
-            <p className="text-sm sm:text-base text-[#E8DED1]/80 leading-relaxed">
+          <div className="max-w-md space-y-3">
+            <p className="text-sm text-[#E8DED1]/80 leading-relaxed">
               Available for freelance web builds, MERN Stack engineering, e-commerce storefronts, and AI-powered automation projects.
             </p>
             <div className="flex flex-wrap gap-3">
@@ -141,9 +141,9 @@ export default function Contact({ selectedProjectType }) {
                 href={personalInfo.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-accent text-xs uppercase tracking-wider px-6 py-3"
+                className="btn-accent text-xs uppercase tracking-wider px-5 py-3"
               >
-                <MessageCircle size={15} />
+                <FaWhatsapp size={15} />
                 <span>Chat on WhatsApp</span>
               </MagneticButton>
               <a
@@ -151,16 +151,14 @@ export default function Contact({ selectedProjectType }) {
                 className="px-5 py-3 rounded-full text-xs uppercase tracking-wider font-semibold border border-[#F5F0E8]/25 text-[#F5F0E8] hover:border-[#F05A16] hover:text-[#F05A16] transition-colors inline-flex items-center gap-2"
               >
                 <span>Email Directly</span>
-                <ArrowUpRight size={14} />
+                <FiArrowUpRight size={14} />
               </a>
             </div>
           </div>
         </motion.div>
 
-        {/* Form & Direct Channels */}
-        <div className="grid lg:grid-cols-12 gap-10 pt-12 items-start">
-          {/* Left: Direct Channels & Socials */}
-          <div className="lg:col-span-5 space-y-4">
+        <div className="grid lg:grid-cols-12 gap-8 pt-8 items-start">
+          <div className="lg:col-span-5 space-y-3.5">
             <h3 className="font-display text-xl font-bold text-white">Direct Contact</h3>
             <p className="text-xs sm:text-sm text-[#C2B5AC]">
               Reach out through email, phone, WhatsApp, or social links.
@@ -168,19 +166,19 @@ export default function Contact({ selectedProjectType }) {
 
             {[
               {
-                icon: Mail,
+                icon: FiMail,
                 label: 'Email',
                 value: personalInfo.email,
                 href: `mailto:${personalInfo.email}`,
               },
               {
-                icon: Phone,
+                icon: FiPhone,
                 label: 'Phone / WhatsApp',
                 value: personalInfo.phone,
                 href: `tel:${personalInfo.phone.replace(/\s+/g, '')}`,
               },
               {
-                icon: MapPin,
+                icon: FiMapPin,
                 label: 'Location',
                 value: personalInfo.location,
                 href: null,
@@ -188,10 +186,10 @@ export default function Contact({ selectedProjectType }) {
             ].map(({ icon: Icon, label, value, href }) => (
               <div
                 key={label}
-                className="p-4 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center gap-4"
+                className="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center gap-3.5"
               >
-                <div className="w-11 h-11 rounded-xl bg-[#F05A16]/15 text-[#F05A16] flex items-center justify-center shrink-0">
-                  <Icon size={18} />
+                <div className="w-10 h-10 rounded-xl bg-[#F05A16]/15 text-[#F05A16] flex items-center justify-center shrink-0">
+                  <Icon size={17} />
                 </div>
                 <div className="min-w-0">
                   <p className="text-[11px] font-mono uppercase tracking-wider text-[#C2B5AC]">
@@ -211,8 +209,7 @@ export default function Contact({ selectedProjectType }) {
               </div>
             ))}
 
-            {/* LinkedIn & GitHub */}
-            <div className="pt-3 flex flex-wrap gap-3">
+            <div className="pt-2 flex flex-wrap gap-3">
               <a
                 href={personalInfo.linkedin}
                 target="_blank"
@@ -223,7 +220,7 @@ export default function Contact({ selectedProjectType }) {
                   <FiLinkedin size={16} className="text-[#F05A16]" />
                   LinkedIn
                 </span>
-                <ArrowUpRight size={14} className="text-[#C2B5AC]" />
+                <FiArrowUpRight size={14} className="text-[#C2B5AC]" />
               </a>
 
               <a
@@ -236,20 +233,19 @@ export default function Contact({ selectedProjectType }) {
                   <FiGithub size={16} className="text-[#F05A16]" />
                   GitHub
                 </span>
-                <ArrowUpRight size={14} className="text-[#C2B5AC]" />
+                <FiArrowUpRight size={14} className="text-[#C2B5AC]" />
               </a>
             </div>
           </div>
 
-          {/* Right: Inquiry Form */}
           <div className="lg:col-span-7">
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="p-6 sm:p-8 rounded-3xl bg-white/[0.04] border border-white/12 space-y-6"
+              className="p-6 sm:p-7 rounded-3xl bg-white/[0.04] border border-white/12 space-y-5"
             >
               <div>
-                <h3 className="font-display text-xl font-bold text-white mb-1">
+                <h3 className="font-display text-xl font-bold text-white mb-0.5">
                   Start a Project Inquiry
                 </h3>
                 <p className="text-xs text-[#C2B5AC]">
@@ -257,9 +253,8 @@ export default function Contact({ selectedProjectType }) {
                 </p>
               </div>
 
-              {/* Project Type Pills */}
               <div>
-                <span className="text-[11px] font-mono text-[#C2B5AC] font-bold uppercase tracking-wider block mb-2.5">
+                <span className="text-[11px] font-mono text-[#C2B5AC] font-bold uppercase tracking-wider block mb-2">
                   Project Type
                 </span>
                 <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Project Type">
@@ -272,7 +267,7 @@ export default function Contact({ selectedProjectType }) {
                         role="radio"
                         aria-checked={selected}
                         onClick={() => setForm((prev) => ({ ...prev, projectType: type }))}
-                        className={`px-3.5 py-2 rounded-full text-xs font-semibold transition-all border ${
+                        className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border ${
                           selected
                             ? 'bg-[#F05A16] text-white border-[#F05A16] shadow-sm'
                             : 'bg-white/[0.04] text-[#E8DED1] border-white/12 hover:border-[#F05A16]/60'
@@ -285,7 +280,6 @@ export default function Contact({ selectedProjectType }) {
                 </div>
               </div>
 
-              {/* Name & Email */}
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
                   <label
@@ -301,9 +295,9 @@ export default function Contact({ selectedProjectType }) {
                     placeholder="Your full name"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="w-full bg-[#180E0A] border border-white/15 rounded-xl px-4 py-3 text-[#F5F0E8] text-sm outline-none focus:border-[#F05A16] transition-colors"
+                    className="w-full bg-[#180E0A] border border-white/15 rounded-xl px-4 py-2.5 text-[#F5F0E8] text-sm outline-none focus:border-[#F05A16] transition-colors"
                   />
-                  {errors.name && <p className="text-red-400 text-xs mt-1.5">{errors.name}</p>}
+                  {errors.name && <p className="text-red-400 text-xs mt-1">{errors.name}</p>}
                 </div>
 
                 <div>
@@ -320,13 +314,12 @@ export default function Contact({ selectedProjectType }) {
                     placeholder="you@company.com"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    className="w-full bg-[#180E0A] border border-white/15 rounded-xl px-4 py-3 text-[#F5F0E8] text-sm outline-none focus:border-[#F05A16] transition-colors"
+                    className="w-full bg-[#180E0A] border border-white/15 rounded-xl px-4 py-2.5 text-[#F5F0E8] text-sm outline-none focus:border-[#F05A16] transition-colors"
                   />
-                  {errors.email && <p className="text-red-400 text-xs mt-1.5">{errors.email}</p>}
+                  {errors.email && <p className="text-red-400 text-xs mt-1">{errors.email}</p>}
                 </div>
               </div>
 
-              {/* Message */}
               <div>
                 <label
                   htmlFor="contact-message"
@@ -336,19 +329,19 @@ export default function Contact({ selectedProjectType }) {
                 </label>
                 <textarea
                   id="contact-message"
-                  rows={4}
+                  rows={3}
                   required
                   placeholder="Tell me about your goals, timeline, or features..."
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  className="w-full bg-[#180E0A] border border-white/15 rounded-xl px-4 py-3 text-[#F5F0E8] text-sm outline-none focus:border-[#F05A16] transition-colors resize-none"
+                  className="w-full bg-[#180E0A] border border-white/15 rounded-xl px-4 py-2.5 text-[#F5F0E8] text-sm outline-none focus:border-[#F05A16] transition-colors resize-none"
                 />
-                {errors.message && <p className="text-red-400 text-xs mt-1.5">{errors.message}</p>}
+                {errors.message && <p className="text-red-400 text-xs mt-1">{errors.message}</p>}
               </div>
 
               {status === 'success' && (
                 <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm flex items-center gap-2.5">
-                  <CheckCircle2 size={17} className="shrink-0" />
+                  <FiCheckCircle size={17} className="shrink-0" />
                   <span>Your inquiry was delivered via FormSubmit. Thank you — I'll reply shortly.</span>
                 </div>
               )}
@@ -356,7 +349,7 @@ export default function Contact({ selectedProjectType }) {
               {status === 'error' && (
                 <div className="p-4 rounded-xl bg-[#F05A16]/15 border border-[#F05A16]/40 text-[#F5F0E8] text-xs sm:text-sm space-y-2.5">
                   <div className="flex items-start gap-2.5">
-                    <AlertCircle size={17} className="text-[#F05A16] shrink-0 mt-0.5" />
+                    <FiAlertCircle size={17} className="text-[#F05A16] shrink-0 mt-0.5" />
                     <span>
                       The automated FormSubmit endpoint could not confirm delivery right now (first-time FormSubmit activation or network block). Please send directly via Email or WhatsApp:
                     </span>
@@ -383,16 +376,16 @@ export default function Contact({ selectedProjectType }) {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="btn-accent w-full text-xs sm:text-sm uppercase tracking-wider py-4 disabled:opacity-70"
+                className="btn-accent w-full text-xs sm:text-sm uppercase tracking-wider py-3.5 disabled:opacity-70"
               >
                 {isSubmitting ? (
                   <>
-                    <Loader2 size={16} className="animate-spin" />
+                    <FiLoader size={16} className="animate-spin" />
                     <span>Sending Inquiry...</span>
                   </>
                 ) : (
                   <>
-                    <Send size={15} />
+                    <FiSend size={15} />
                     <span>Send Inquiry</span>
                   </>
                 )}

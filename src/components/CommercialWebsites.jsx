@@ -14,40 +14,37 @@ import {
   FiMusic,
   FiChevronLeft,
   FiChevronRight,
+  FiShield,
+  FiCoffee,
+  FiBookOpen,
+  FiBriefcase,
+  FiCompass,
 } from 'react-icons/fi';
-import {
-  IoDiamondOutline,
-  IoNewspaperOutline,
-  IoNutritionOutline,
-  IoFastFoodOutline,
-  IoBusinessOutline,
-  IoLockClosedOutline,
-  IoAirplaneOutline,
-} from 'react-icons/io5';
+import { FaGem, FaSeedling } from 'react-icons/fa';
 import websites from '../data/websites';
 
-function WebsiteReactIcon({ type, className = 'w-6 h-6' }) {
+function WebsiteReactIcon({ type, className = 'w-5 h-5' }) {
   switch (type) {
     case 'shopping-bag':
       return <FiShoppingBag className={className} />;
     case 'utensils':
-      return <IoFastFoodOutline className={className} />;
+      return <FiCoffee className={className} />;
     case 'leaf':
-      return <IoNutritionOutline className={className} />;
+      return <FaSeedling className={className} />;
     case 'home':
       return <FiHome className={className} />;
     case 'gem':
-      return <IoDiamondOutline className={className} />;
+      return <FaGem className={className} />;
     case 'newspaper':
-      return <IoNewspaperOutline className={className} />;
+      return <FiBookOpen className={className} />;
     case 'factory':
-      return <IoBusinessOutline className={className} />;
+      return <FiBriefcase className={className} />;
     case 'shield':
-      return <IoLockClosedOutline className={className} />;
+      return <FiShield className={className} />;
     case 'music':
       return <FiMusic className={className} />;
     case 'plane':
-      return <IoAirplaneOutline className={className} />;
+      return <FiCompass className={className} />;
     default:
       return <FiGlobe className={className} />;
   }
@@ -71,45 +68,43 @@ export default function CommercialWebsites() {
   return (
     <section
       id="commercial-websites"
-      className="py-20 sm:py-24 bg-[#E8DED1]/60 dark:bg-[#21140E]/45 border-y border-[#21140E]/10 dark:border-[#F5F0E8]/10"
+      className="py-12 sm:py-16 bg-[#E8DED1]/60 dark:bg-[#21140E]/45 border-y border-[#21140E]/10 dark:border-[#F5F0E8]/10"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-6">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 mb-3">
+            <div className="inline-flex items-center gap-2 mb-2">
               <span className="w-2.5 h-2.5 rounded-full bg-[#F05A16]" />
               <span className="text-xs font-mono uppercase font-bold tracking-[0.16em] text-[#5E4E45] dark:text-[#C2B5AC]">
                 Commercial Websites
               </span>
             </div>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#21140E] dark:text-[#F5F0E8]">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-[2.75rem] font-bold tracking-tight text-[#21140E] dark:text-[#F5F0E8]">
               Live Client <span className="text-[#F05A16]">Deployments.</span>
             </h2>
-            <p className="text-sm sm:text-base text-[#5E4E45] dark:text-[#C2B5AC] max-w-2xl mt-3 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#5E4E45] dark:text-[#C2B5AC] max-w-2xl mt-2 leading-relaxed">
               Production websites and storefronts across D2C food, retail, jewellery, manufacturing, education, and travel.
             </p>
           </div>
 
-          <span className="text-xs font-mono font-bold px-4 py-2 rounded-full bg-white dark:bg-[#21140E] text-[#21140E] dark:text-[#F5F0E8] border border-[#21140E]/12 dark:border-[#F5F0E8]/15 w-fit">
+          <span className="text-xs font-mono font-bold px-4 py-1.5 rounded-full bg-white dark:bg-[#21140E] text-[#21140E] dark:text-[#F5F0E8] border border-[#21140E]/12 dark:border-[#F5F0E8]/15 w-fit">
             {websites.length} Live Websites
           </span>
         </div>
 
-        {/* 3-Column Clean Browser Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {websites.map((site, index) => (
             <motion.article
               key={site.id}
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-30px' }}
-              transition={{ delay: Math.min(index * 0.04, 0.25), duration: 0.4 }}
+              transition={{ delay: Math.min(index * 0.03, 0.2), duration: 0.38 }}
               onClick={() => setSelectedIndex(index)}
               className="group cursor-pointer rounded-2xl overflow-hidden bg-white dark:bg-[#281912] border border-[#21140E]/10 dark:border-[#F5F0E8]/12 hover:border-[#F05A16] hover:shadow-editorial transition-all duration-300 flex flex-col justify-between"
             >
               <div>
-                {/* Browser Top Bar */}
-                <div className="bg-[#21140E] text-[#F5F0E8] px-4 py-2.5 border-b border-white/10 flex items-center justify-between">
+                <div className="bg-[#21140E] text-[#F5F0E8] px-4 py-2 border-b border-white/10 flex items-center justify-between">
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-[#F05A16]" />
                     <span className="w-2 h-2 rounded-full bg-white/25" />
@@ -121,10 +116,9 @@ export default function CommercialWebsites() {
                   <FiGlobe size={12} className="text-[#F05A16]" />
                 </div>
 
-                {/* Editorial Preview Header */}
-                <div className="px-5 pt-5 pb-4 flex items-center gap-4 border-b border-[#21140E]/8 dark:border-white/8 bg-[#F5F0E8]/55 dark:bg-[#21140E]/55">
-                  <div className="w-12 h-12 rounded-2xl bg-[#21140E] dark:bg-[#180E0A] text-[#F05A16] border border-[#21140E]/15 dark:border-[#F5F0E8]/15 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
-                    <WebsiteReactIcon type={site.iconType} className="w-5 h-5" />
+                <div className="px-4 py-3.5 flex items-center gap-3.5 border-b border-[#21140E]/8 dark:border-white/8 bg-[#F5F0E8]/55 dark:bg-[#21140E]/55">
+                  <div className="w-10 h-10 rounded-xl bg-[#21140E] dark:bg-[#180E0A] text-[#F05A16] border border-[#21140E]/15 dark:border-[#F5F0E8]/15 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+                    <WebsiteReactIcon type={site.iconType} className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
                     <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#F05A16]">
@@ -136,9 +130,8 @@ export default function CommercialWebsites() {
                   </div>
                 </div>
 
-                {/* Body */}
-                <div className="p-5">
-                  <p className="text-xs sm:text-sm text-[#5E4E45] dark:text-[#C2B5AC] leading-relaxed line-clamp-2 mb-4">
+                <div className="p-4">
+                  <p className="text-xs sm:text-sm text-[#5E4E45] dark:text-[#C2B5AC] leading-relaxed line-clamp-2 mb-3">
                     {site.description}
                   </p>
                   <div className="flex flex-wrap gap-1.5">
@@ -151,8 +144,7 @@ export default function CommercialWebsites() {
                 </div>
               </div>
 
-              {/* Footer */}
-              <div className="px-5 py-3.5 border-t border-[#21140E]/8 dark:border-white/8 flex items-center justify-between gap-3">
+              <div className="px-4 py-3 border-t border-[#21140E]/8 dark:border-white/8 flex items-center justify-between gap-3">
                 <button
                   type="button"
                   onClick={(e) => {
@@ -180,7 +172,6 @@ export default function CommercialWebsites() {
         </div>
       </div>
 
-      {/* Site Case Study Modal */}
       <AnimatePresence>
         {selectedSite && (
           <motion.div
@@ -237,10 +228,10 @@ export default function CommercialWebsites() {
                 </div>
               </div>
 
-              <div className="p-6 md:p-8 space-y-6">
-                <div className="rounded-2xl bg-[#21140E] text-[#F5F0E8] p-6 flex items-center gap-4 border border-white/10">
-                  <div className="w-14 h-14 rounded-2xl bg-[#F05A16]/15 text-[#F05A16] border border-[#F05A16]/30 flex items-center justify-center shrink-0">
-                    <WebsiteReactIcon type={selectedSite.iconType} className="w-7 h-7" />
+              <div className="p-6 md:p-7 space-y-5">
+                <div className="rounded-2xl bg-[#21140E] text-[#F5F0E8] p-5 flex items-center gap-4 border border-white/10">
+                  <div className="w-12 h-12 rounded-2xl bg-[#F05A16]/15 text-[#F05A16] border border-[#F05A16]/30 flex items-center justify-center shrink-0">
+                    <WebsiteReactIcon type={selectedSite.iconType} className="w-6 h-6" />
                   </div>
                   <div className="min-w-0">
                     <h4 className="font-display font-bold text-lg truncate">{selectedSite.name}</h4>
@@ -258,7 +249,7 @@ export default function CommercialWebsites() {
                 </div>
 
                 <div>
-                  <h5 className="text-xs font-mono font-bold uppercase tracking-wider text-[#21140E] dark:text-[#F5F0E8] mb-3 flex items-center gap-2">
+                  <h5 className="text-xs font-mono font-bold uppercase tracking-wider text-[#21140E] dark:text-[#F5F0E8] mb-2.5 flex items-center gap-2">
                     <FiLayers size={14} className="text-[#F05A16]" /> Key Website Capabilities
                   </h5>
                   <div className="space-y-2">

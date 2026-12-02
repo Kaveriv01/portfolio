@@ -1,7 +1,7 @@
 // src/components/ResumeModal.jsx
 import { useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Printer, Mail, Phone, MapPin } from 'lucide-react';
+import { FiX, FiPrinter, FiMail, FiPhone, FiMapPin } from 'react-icons/fi';
 import personalInfo from '../data/personalInfo';
 import experience from '../data/experience';
 import education from '../data/education';
@@ -41,7 +41,6 @@ export default function ResumeModal({ open, onClose }) {
             onClick={(e) => e.stopPropagation()}
             className="bg-[#F5F0E8] text-[#21140E] rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto border border-[#21140E]/15 shadow-2xl print:max-h-none print:shadow-none print:border-none print:rounded-none"
           >
-            {/* Action Bar */}
             <div className="sticky top-0 bg-[#F5F0E8]/95 backdrop-blur-md px-6 py-4 border-b border-[#21140E]/10 flex items-center justify-between gap-4 z-10 print:hidden">
               <div>
                 <span className="text-[11px] font-mono uppercase font-bold text-[#F05A16] tracking-wider">
@@ -58,7 +57,7 @@ export default function ResumeModal({ open, onClose }) {
                   onClick={handlePrint}
                   className="btn-accent text-xs py-2 px-4"
                 >
-                  <Printer size={14} />
+                  <FiPrinter size={14} />
                   <span>Print / Save as PDF</span>
                 </button>
                 <button
@@ -67,12 +66,11 @@ export default function ResumeModal({ open, onClose }) {
                   className="p-2 rounded-full hover:bg-[#21140E]/10 transition-colors"
                   aria-label="Close resume preview"
                 >
-                  <X size={20} />
+                  <FiX size={20} />
                 </button>
               </div>
             </div>
 
-            {/* Printable Resume Body */}
             <div className="p-6 sm:p-8 space-y-6 bg-white m-4 sm:m-6 rounded-2xl border border-[#21140E]/10 print:m-0 print:border-none">
               <header className="border-b border-[#21140E]/15 pb-5">
                 <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#21140E]">
@@ -83,13 +81,13 @@ export default function ResumeModal({ open, onClose }) {
                 </p>
                 <div className="flex flex-wrap gap-4 text-xs text-[#5E4E45] mt-3">
                   <span className="inline-flex items-center gap-1.5">
-                    <Mail size={13} className="text-[#F05A16]" /> {personalInfo.email}
+                    <FiMail size={13} className="text-[#F05A16]" /> {personalInfo.email}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Phone size={13} className="text-[#F05A16]" /> {personalInfo.phone}
+                    <FiPhone size={13} className="text-[#F05A16]" /> {personalInfo.phone}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <MapPin size={13} className="text-[#F05A16]" /> {personalInfo.location}
+                    <FiMapPin size={13} className="text-[#F05A16]" /> {personalInfo.location}
                   </span>
                 </div>
               </header>

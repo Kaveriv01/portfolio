@@ -1,80 +1,77 @@
 // src/components/ProjectCard.jsx
-import { ExternalLink, Github, Building2 } from 'lucide-react';
+import { FiExternalLink, FiGithub, FiBriefcase } from 'react-icons/fi';
 import { motion } from 'framer-motion';
 
 export default function ProjectCard({ project, index, onClick }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.15, duration: 0.5 }}
-      className="glass rounded-2xl overflow-hidden hover:border-purple-500/40 transition-all group cursor-pointer"
+      transition={{ delay: index * 0.1, duration: 0.45 }}
+      className="rounded-2xl overflow-hidden bg-white dark:bg-[#281912] border border-[#21140E]/10 dark:border-[#F5F0E8]/12 hover:border-[#F05A16] transition-all group cursor-pointer"
       onClick={() => onClick(project)}
     >
-      {/* Preview */}
-      <div className="relative h-48 bg-gradient-to-br from-purple-900/30 to-cyan-900/30 overflow-hidden">
+      <div className="relative h-48 bg-[#E8DED1] dark:bg-[#21140E] overflow-hidden">
         {project.image ? (
           <img src={project.image} alt={project.title} className="w-full h-full object-cover" loading="lazy" />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center gap-2">
             {project.isEnterprise ? (
               <>
-                <Building2 size={40} className="text-purple-400/40" />
-                <span className="text-gray-600 text-sm">Enterprise Project</span>
+                <FiBriefcase size={34} className="text-[#F05A16]/70" />
+                <span className="text-[#5E4E45] dark:text-[#C2B5AC] text-xs font-mono">Enterprise Project</span>
               </>
             ) : (
               <>
-                <span className="text-5xl font-black text-purple-400/20">{project.title.charAt(0)}</span>
-                <span className="text-gray-500 text-xs">Live preview available →</span>
+                <span className="text-4xl font-black text-[#F05A16]/30">{project.title.charAt(0)}</span>
+                <span className="text-[#5E4E45] dark:text-[#C2B5AC] text-xs">View case study</span>
               </>
             )}
           </div>
         )}
-        {project.isEnterprise && (
-          <span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-xs font-semibold bg-orange-500/20 text-orange-400 border border-orange-500/20">
-            Enterprise
-          </span>
-        )}
       </div>
 
-      {/* Content */}
-      <div className="p-6">
+      <div className="p-5">
         {project.company && (
-          <p className="text-xs text-cyan-400 mb-1 font-medium">{project.company}</p>
+          <p className="text-xs text-[#F05A16] mb-1 font-mono font-semibold">{project.company}</p>
         )}
-        <h3 className="text-white font-bold text-lg mb-2 group-hover:text-purple-300 transition-colors">{project.title}</h3>
-        <p className="text-gray-400 text-sm leading-relaxed mb-4 line-clamp-3">{project.description}</p>
+        <h3 className="font-display font-bold text-lg mb-2 text-[#21140E] dark:text-[#F5F0E8] group-hover:text-[#F05A16] transition-colors">
+          {project.title}
+        </h3>
+        <p className="text-[#5E4E45] dark:text-[#C2B5AC] text-sm leading-relaxed mb-4 line-clamp-3">
+          {project.description}
+        </p>
 
-        {/* Tech badges */}
         <div className="flex flex-wrap gap-1.5 mb-4">
-          {project.tech.map(t => (
-            <span key={t} className="px-2 py-0.5 rounded text-xs text-cyan-400 bg-cyan-500/10 border border-cyan-500/20">{t}</span>
+          {project.tech.map((t) => (
+            <span key={t} className="badge-warm text-[11px]">
+              {t}
+            </span>
           ))}
         </div>
 
-        {/* Actions */}
         <div className="flex gap-2">
           {project.liveUrl && (
             <a
               href={project.liveUrl}
               target="_blank"
-              rel="noreferrer"
-              onClick={e => e.stopPropagation()}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-purple-600 hover:bg-purple-500 transition-colors"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold text-white bg-[#F05A16] hover:bg-[#D94B0B] transition-colors"
             >
-              <ExternalLink size={12} /> Live Demo
+              <FiExternalLink size={12} /> Live Demo
             </a>
           )}
           {project.githubUrl && (
             <a
               href={project.githubUrl}
               target="_blank"
-              rel="noreferrer"
-              onClick={e => e.stopPropagation()}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-300 border border-white/10 hover:border-white/30 transition-colors"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border border-[#21140E]/20 dark:border-white/20 hover:border-[#F05A16] transition-colors"
             >
-              <Github size={12} /> GitHub
+              <FiGithub size={12} /> GitHub
             </a>
           )}
         </div>

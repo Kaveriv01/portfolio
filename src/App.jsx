@@ -1,5 +1,5 @@
 // src/App.jsx
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { MotionConfig, motion } from 'framer-motion';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
@@ -16,37 +16,79 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import CustomCursor from './components/CustomCursor';
 import ResumeModal from './components/ResumeModal';
+import IntroLoader from './components/IntroLoader';
+import ScrollProgressRail from './components/ScrollProgressRail';
+import SectionReveal from './components/SectionReveal';
 
 function PortfolioHome({ theme, toggleTheme }) {
   const [selectedProjectType, setSelectedProjectType] = useState('MERN Web App');
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [introVisible, setIntroVisible] = useState(true);
+
+  const handleIntroComplete = useCallback(() => {
+    setIntroVisible(false);
+  }, []);
+
+  useEffect(() => {
+    if (introVisible) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [introVisible]);
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.35 }}
-      className={`min-h-screen transition-colors duration-300 ${
-        theme === 'dark' ? 'bg-[#180E0A] text-[#F5F0E8]' : 'bg-[#F5F0E8] text-[#21140E]'
-      }`}
-    >
-      <CustomCursor />
-      <Navbar theme={theme} toggleTheme={toggleTheme} />
-      <main>
-        <Hero />
-        <TechMarquee />
-        <Projects />
-        <CommercialWebsites />
-        <Services onSelectProjectType={setSelectedProjectType} />
-        <About onOpenResume={() => setResumeOpen(true)} />
-        <Skills />
-        <Experience />
-        <Education />
-        <Contact selectedProjectType={selectedProjectType} />
-      </main>
-      <Footer />
-      <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
-    </motion.div>
+    <>
+      <IntroLoader isVisible={introVisible} onComplete={handleIntroComplete} />
+
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.4 }}
+        className={`min-h-screen transition-colors duration-300 ${
+          theme === 'dark' ? 'bg-[#180E0A] text-[#F5F0E8]' : 'bg-[#F5F0E8] text-[#21140E]'
+        }`}
+      >
+        <ScrollProgressRail />
+        <CustomCursor />
+        <Navbar theme={theme} toggleTheme={toggleTheme} />
+        <main>
+          <Hero />
+          <SectionReveal>
+            <TechMarquee />
+          </SectionReveal>
+          <SectionReveal showTopRule>
+            <Projects />
+          </SectionReveal>
+          <SectionReveal showTopRule>
+            <CommercialWebsites />
+          </SectionReveal>
+          <SectionReveal showTopRule>
+            <Services onSelectProjectType={setSelectedProjectType} />
+          </SectionReveal>
+          <SectionReveal showTopRule>
+            <About onOpenResume={() => setResumeOpen(true)} />
+          </SectionReveal>
+          <SectionReveal showTopRule>
+            <Skills />
+          </SectionReveal>
+          <SectionReveal showTopRule>
+            <Experience />
+          </SectionReveal>
+          <SectionReveal showTopRule>
+            <Education />
+          </SectionReveal>
+          <SectionReveal showTopRule>
+            <Contact selectedProjectType={selectedProjectType} />
+          </SectionReveal>
+        </main>
+        <Footer />
+        <ResumeModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+      </motion.div>
+    </>
   );
 }
 

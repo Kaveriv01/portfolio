@@ -12,13 +12,78 @@ import {
   FiChevronLeft,
   FiChevronRight,
   FiLock,
+  FiShield,
+  FiDatabase,
+  FiServer,
+  FiFilter,
+  FiTrendingUp,
+  FiGlobe,
+  FiCode,
+  FiGrid,
 } from 'react-icons/fi';
-import { IoBulbOutline, IoShieldCheckmarkOutline, IoSchoolOutline, IoGlobeOutline } from 'react-icons/io5';
+import { FaGraduationCap } from 'react-icons/fa';
 import projects from '../data/projects';
 
 const filters = ['All', 'Full Stack', 'E-commerce', 'Enterprise'];
 
+function getDynamicSpan(index, total, isAllView) {
+  if (isAllView) {
+    if (index === 0) return 'lg:col-span-7';
+    if (index === 1) return 'lg:col-span-5';
+    return 'lg:col-span-6';
+  }
+  if (total === 1) return 'lg:col-span-12';
+  if (total === 3) return 'lg:col-span-4';
+  return 'lg:col-span-6';
+}
+
 function MockupPreview({ project }) {
+  if (project.slug === 'venzowood-crm') {
+    return (
+      <div className="w-full h-full bg-[#21140E] text-[#F5F0E8] p-5 flex flex-col justify-between relative overflow-hidden">
+        <div className="flex items-center justify-between gap-3">
+          <div className="bg-white rounded-xl px-3.5 py-2 shadow-sm flex items-center justify-center">
+            <img
+              src="/images/venzo-banner.png"
+              alt="Venzo Wood CRM"
+              loading="lazy"
+              decoding="async"
+              className="h-9 w-auto object-contain"
+            />
+          </div>
+          <span className="px-2.5 py-1 rounded-full bg-[#F05A16]/15 border border-[#F05A16]/35 text-[#F05A16] text-[10px] font-mono font-bold uppercase tracking-wider">
+            Production CRM
+          </span>
+        </div>
+
+        <div className="grid grid-cols-2 gap-2.5 my-3">
+          {[
+            { icon: FiLayers, label: 'Order Pipeline', sub: 'Live Kanban Status' },
+            { icon: FiGrid, label: 'QR Certificates', sub: 'Automated PDF & Labels' },
+            { icon: FiDatabase, label: 'MongoDB + Supabase', sub: 'Cloud Data Sync' },
+            { icon: FiTrendingUp, label: 'Client Analytics', sub: 'Quotations & Tracking' },
+          ].map(({ icon: Icon, label, sub }) => (
+            <div
+              key={label}
+              className="rounded-xl bg-white/[0.06] border border-white/10 px-3 py-2.5 flex items-start gap-2.5"
+            >
+              <Icon size={14} className="text-[#F05A16] shrink-0 mt-0.5" />
+              <div className="min-w-0">
+                <p className="text-[11px] font-bold text-[#F5F0E8] truncate">{label}</p>
+                <p className="text-[10px] text-[#C2B5AC] truncate">{sub}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-[#C2B5AC]">
+          <span>Next.js • Node.js • REST API</span>
+          <span className="text-emerald-400">Live Deployment</span>
+        </div>
+      </div>
+    );
+  }
+
   if (project.image) {
     return (
       <img
@@ -26,43 +91,48 @@ function MockupPreview({ project }) {
         alt={`${project.shortName} preview`}
         loading="lazy"
         decoding="async"
-        className={`w-full h-full transition-transform duration-700 group-hover:scale-105 ${
-          project.slug === 'venzowood-crm'
-            ? 'object-contain p-8 bg-[#F5F0E8]'
-            : 'object-cover object-top'
-        }`}
+        className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
       />
     );
   }
 
   if (project.mockupVariant === 'enterprise') {
     return (
-      <div className="w-full h-full bg-[#21140E] text-[#F5F0E8] p-6 flex flex-col justify-between relative overflow-hidden">
-        <div className="flex items-center justify-between border-b border-white/10 pb-3">
+      <div className="w-full h-full bg-[#21140E] text-[#F5F0E8] p-5 flex flex-col justify-between relative overflow-hidden">
+        <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
           <div className="flex items-center gap-2">
-            <IoShieldCheckmarkOutline className="w-5 h-5 text-[#F05A16]" />
-            <span className="font-mono text-[11px] uppercase tracking-wider text-[#F5F0E8]/80">
-              MISCOT Banking Module
+            <FiShield className="w-4 h-4 text-[#F05A16]" />
+            <span className="font-mono text-[11px] uppercase tracking-wider text-[#F5F0E8]/85">
+              MISCOT Banking Compliance
             </span>
           </div>
           <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] font-mono text-[#F5F0E8]/85">
-            <FiLock size={10} /> Enterprise
+            <FiLock size={10} /> Internal
           </span>
         </div>
-        <div className="grid grid-cols-3 gap-2 my-3">
-          {['PAN Check', 'eKYC / OVD', 'SFTP Batch'].map((step) => (
+
+        <div className="grid grid-cols-3 gap-2.5 my-3">
+          {[
+            { icon: FiShield, title: 'PAN & eKYC', sub: 'OVD Validation' },
+            { icon: FiServer, title: 'SFTP Jobs', sub: 'Windows Services' },
+            { icon: FiDatabase, title: 'Oracle DB', sub: 'Batch Processing' },
+          ].map(({ icon: Icon, title, sub }) => (
             <div
-              key={step}
-              className="rounded-xl bg-white/5 border border-white/10 p-2.5 text-center"
+              key={title}
+              className="rounded-xl bg-white/[0.06] border border-white/10 p-3 flex flex-col justify-between"
             >
-              <span className="block w-1.5 h-1.5 rounded-full bg-[#F05A16] mx-auto mb-1.5" />
-              <span className="text-[10px] font-mono text-[#F5F0E8]/90">{step}</span>
+              <Icon size={15} className="text-[#F05A16] mb-2" />
+              <div>
+                <span className="block text-[11px] font-bold text-[#F5F0E8]">{title}</span>
+                <span className="block text-[10px] text-[#C2B5AC]">{sub}</span>
+              </div>
             </div>
           ))}
         </div>
-        <div className="text-[11px] font-mono text-[#C2B5AC] flex items-center justify-between pt-2 border-t border-white/10">
-          <span>VB.NET • ASP.NET</span>
-          <span className="text-[#F05A16]">Oracle DB</span>
+
+        <div className="text-[10px] font-mono text-[#C2B5AC] flex items-center justify-between pt-2 border-t border-white/10">
+          <span>VB.NET • ASP.NET • .NET Framework</span>
+          <span className="text-[#F05A16]">CKYC Core</span>
         </div>
       </div>
     );
@@ -70,64 +140,77 @@ function MockupPreview({ project }) {
 
   if (project.mockupVariant === 'analytics') {
     return (
-      <div className="w-full h-full bg-[#E8DED1] dark:bg-[#281912] p-6 flex flex-col justify-between relative overflow-hidden">
-        <div className="flex items-center justify-between">
+      <div className="w-full h-full bg-[#E8DED1] dark:bg-[#21140E] p-5 flex flex-col justify-between relative overflow-hidden">
+        <div className="flex items-center justify-between border-b border-[#21140E]/10 dark:border-white/10 pb-2.5">
           <div className="flex items-center gap-2 text-[#21140E] dark:text-[#F5F0E8]">
-            <IoSchoolOutline className="w-5 h-5 text-[#F05A16]" />
+            <FaGraduationCap className="w-4 h-4 text-[#F05A16]" />
             <span className="font-mono text-[11px] font-bold uppercase tracking-wider">
               Admission Cutoff Matcher
             </span>
           </div>
-          <span className="px-2 py-0.5 rounded-full bg-[#F05A16]/15 text-[#F05A16] text-[10px] font-bold">
+          <span className="px-2.5 py-0.5 rounded-full bg-[#F05A16] text-white text-[10px] font-bold">
             Predictor
           </span>
         </div>
-        <div className="space-y-2 my-3">
-          <div className="rounded-xl bg-white dark:bg-[#21140E] border border-[#21140E]/10 dark:border-white/10 px-3 py-2 flex items-center justify-between text-[11px]">
-            <span className="font-semibold text-[#21140E] dark:text-[#F5F0E8]">Score / Rank Filter</span>
-            <span className="font-mono text-[#F05A16]">Category + Branch</span>
+
+        <div className="grid grid-cols-2 gap-2.5 my-3">
+          <div className="rounded-xl bg-white dark:bg-[#281912] border border-[#21140E]/10 dark:border-white/10 p-3">
+            <FiFilter size={14} className="text-[#F05A16] mb-1.5" />
+            <p className="text-xs font-bold text-[#21140E] dark:text-[#F5F0E8]">Multi-Criteria Input</p>
+            <p className="text-[10px] text-[#5E4E45] dark:text-[#C2B5AC]">Score, Rank &amp; Category</p>
           </div>
-          <div className="rounded-xl bg-white dark:bg-[#21140E] border border-[#21140E]/10 dark:border-white/10 px-3 py-2 flex items-center justify-between text-[11px]">
-            <span className="font-semibold text-[#21140E] dark:text-[#F5F0E8]">Shortlisted Matches</span>
-            <span className="font-mono text-[#5E4E45] dark:text-[#C2B5AC]">Historical Trends</span>
+          <div className="rounded-xl bg-white dark:bg-[#281912] border border-[#21140E]/10 dark:border-white/10 p-3">
+            <FiTrendingUp size={14} className="text-[#F05A16] mb-1.5" />
+            <p className="text-xs font-bold text-[#21140E] dark:text-[#F5F0E8]">Cutoff Matching</p>
+            <p className="text-[10px] text-[#5E4E45] dark:text-[#C2B5AC]">Branch &amp; College List</p>
           </div>
         </div>
-        <div className="text-[10px] font-mono text-[#5E4E45] dark:text-[#C2B5AC]">
-          Interactive Counseling &amp; Eligibility System
+
+        <div className="pt-2 border-t border-[#21140E]/10 dark:border-white/10 flex items-center justify-between text-[10px] font-mono text-[#5E4E45] dark:text-[#C2B5AC]">
+          <span>React.js • Node.js • SQL</span>
+          <span className="text-[#F05A16] font-semibold">EdTech System</span>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="w-full h-full bg-[#21140E] text-[#F5F0E8] p-6 flex flex-col justify-between relative overflow-hidden">
-      <div className="flex items-center justify-between border-b border-white/10 pb-3">
-        <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-[#F05A16]" />
-          <span className="w-2 h-2 rounded-full bg-white/30" />
-          <span className="w-2 h-2 rounded-full bg-white/30" />
+    <div className="w-full h-full bg-[#21140E] text-[#F5F0E8] p-5 flex flex-col justify-between relative overflow-hidden">
+      <div className="flex items-center justify-between border-b border-white/10 pb-2.5">
+        <div className="flex items-center gap-2">
+          <FiGlobe className="w-4 h-4 text-[#F05A16]" />
+          <span className="font-mono text-[11px] text-[#C2B5AC] truncate">{project.domainLabel}</span>
         </div>
-        <span className="font-mono text-[10px] text-[#C2B5AC] truncate">{project.domainLabel}</span>
-        <IoGlobeOutline className="w-4 h-4 text-[#F05A16]" />
+        <span className="px-2.5 py-0.5 rounded-full bg-[#F05A16]/15 text-[#F05A16] text-[10px] font-mono font-bold">
+          Business Web
+        </span>
       </div>
-      <div className="my-auto py-3">
-        <p className="font-mono text-[10px] uppercase tracking-widest text-[#F05A16] mb-1">
-          Digital Solutions Web Presence
-        </p>
-        <p className="font-display text-xl font-bold text-[#F5F0E8]">{project.shortName}</p>
-        <p className="text-xs text-[#C2B5AC] mt-1 line-clamp-2">
-          Structured service architecture &amp; conversion-ready corporate frontend.
-        </p>
+
+      <div className="my-3 grid grid-cols-12 gap-2.5 items-stretch">
+        <div className="col-span-7 rounded-xl bg-white/[0.06] border border-white/10 p-3 flex flex-col justify-between">
+          <p className="font-display text-base font-bold text-[#F5F0E8]">{project.shortName}</p>
+          <p className="text-[11px] text-[#C2B5AC] leading-snug mt-1">
+            Structured service architecture &amp; conversion-focused landing system.
+          </p>
+        </div>
+        <div className="col-span-5 rounded-xl bg-[#F05A16]/12 border border-[#F05A16]/30 p-3 flex flex-col justify-between">
+          <FiCode size={15} className="text-[#F05A16]" />
+          <div className="text-[10px] font-mono text-[#F5F0E8]">
+            Responsive UI
+            <span className="block text-[#C2B5AC]">Lead Flows</span>
+          </div>
+        </div>
       </div>
+
       <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-[#C2B5AC]">
-        <span>Responsive Web UI</span>
-        <span className="text-[#F05A16]">Case Study →</span>
+        <span>React.js • JavaScript • CSS3</span>
+        <span className="text-[#F05A16]">Corporate Solutions</span>
       </div>
     </div>
   );
 }
 
-function BentoProjectCard({ project, index, onOpen }) {
+function BentoProjectCard({ project, spanClass, index, onOpen }) {
   const cardRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
   const [tilt, setTilt] = useState({ rotateX: 0, rotateY: 0 });
@@ -142,23 +225,21 @@ function BentoProjectCard({ project, index, onOpen }) {
     const rect = cardRef.current.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ rotateX: -y * 5, rotateY: x * 5 });
+    setTilt({ rotateX: -y * 4, rotateY: x * 4 });
   };
 
   const handleMouseLeave = () => {
     setTilt({ rotateX: 0, rotateY: 0 });
   };
 
-  const isWide = project.bentoSpan === 'lg:col-span-12' || project.bentoSpan === 'lg:col-span-7';
-
   return (
     <motion.article
       ref={cardRef}
       layout
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.45, delay: index * 0.06 }}
+      transition={{ duration: 0.45, delay: index * 0.05 }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       animate={
@@ -171,14 +252,13 @@ function BentoProjectCard({ project, index, onOpen }) {
       }
       style={{ transformStyle: 'preserve-3d', perspective: 1000 }}
       onClick={() => onOpen(project)}
-      className={`${project.bentoSpan || 'lg:col-span-4'} group cursor-pointer rounded-3xl overflow-hidden bg-white dark:bg-[#281912] border border-[#21140E]/10 dark:border-[#F5F0E8]/12 hover:border-[#F05A16] shadow-sm hover:shadow-editorial transition-colors duration-300 flex flex-col justify-between relative`}
+      className={`${spanClass} group cursor-pointer rounded-2xl overflow-hidden bg-white dark:bg-[#281912] border border-[#21140E]/10 dark:border-[#F5F0E8]/12 hover:border-[#F05A16] shadow-sm hover:shadow-editorial transition-colors duration-300 flex flex-col justify-between relative`}
     >
-      {/* Animated top orange accent bar */}
       <span className="absolute top-0 left-0 h-[3px] w-0 bg-[#F05A16] group-hover:w-full transition-all duration-500 z-20" />
 
       <div>
         {/* Browser Chrome Header */}
-        <div className="px-4 py-2.5 bg-[#21140E] text-[#F5F0E8] flex items-center justify-between border-b border-white/10">
+        <div className="px-4 py-2 bg-[#21140E] text-[#F5F0E8] flex items-center justify-between border-b border-white/10">
           <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-[#F05A16]" />
             <span className="w-2 h-2 rounded-full bg-white/25" />
@@ -192,22 +272,14 @@ function BentoProjectCard({ project, index, onOpen }) {
           </span>
         </div>
 
-        {/* Media / Preview Window */}
-        <div
-          className={`relative overflow-hidden bg-[#E8DED1] dark:bg-[#180E0A] border-b border-[#21140E]/10 dark:border-white/10 ${
-            project.bentoSpan === 'lg:col-span-12'
-              ? 'aspect-[16/8] lg:aspect-[21/7]'
-              : isWide
-              ? 'aspect-[16/10]'
-              : 'aspect-[16/11]'
-          }`}
-        >
+        {/* Uniform Preview Stage */}
+        <div className="relative overflow-hidden bg-[#E8DED1] dark:bg-[#180E0A] border-b border-[#21140E]/10 dark:border-white/10 aspect-[16/10]">
           <MockupPreview project={project} />
         </div>
 
         {/* Body */}
-        <div className="p-6">
-          <div className="flex items-center justify-between gap-2 mb-2.5">
+        <div className="p-5">
+          <div className="flex items-center justify-between gap-2 mb-1.5">
             <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#F05A16]">
               {project.category}
             </span>
@@ -218,15 +290,14 @@ function BentoProjectCard({ project, index, onOpen }) {
             )}
           </div>
 
-          <h3 className="font-display text-xl sm:text-2xl font-bold text-[#21140E] dark:text-[#F5F0E8] group-hover:text-[#F05A16] transition-colors mb-2.5">
+          <h3 className="font-display text-lg sm:text-xl font-bold text-[#21140E] dark:text-[#F5F0E8] group-hover:text-[#F05A16] transition-colors mb-2">
             {project.title}
           </h3>
 
-          <p className="text-sm text-[#5E4E45] dark:text-[#C2B5AC] leading-relaxed line-clamp-3 mb-4">
+          <p className="text-xs sm:text-sm text-[#5E4E45] dark:text-[#C2B5AC] leading-relaxed line-clamp-2 mb-3.5">
             {project.shortDescription}
           </p>
 
-          {/* Tech Stack */}
           <div className="flex flex-wrap gap-1.5">
             {project.tech.slice(0, 5).map((t) => (
               <span key={t} className="badge-warm text-[11px]">
@@ -238,7 +309,7 @@ function BentoProjectCard({ project, index, onOpen }) {
       </div>
 
       {/* Footer Actions */}
-      <div className="px-6 py-4 border-t border-[#21140E]/10 dark:border-[#F5F0E8]/10 flex flex-wrap items-center justify-between gap-3 bg-[#F5F0E8]/45 dark:bg-[#21140E]/50">
+      <div className="px-5 py-3.5 border-t border-[#21140E]/10 dark:border-[#F5F0E8]/10 flex flex-wrap items-center justify-between gap-3 bg-[#F5F0E8]/45 dark:bg-[#21140E]/50">
         <button
           type="button"
           onClick={(e) => {
@@ -257,14 +328,14 @@ function BentoProjectCard({ project, index, onOpen }) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className="px-4 py-2 rounded-full text-xs font-bold bg-[#21140E] text-[#F5F0E8] dark:bg-[#F5F0E8] dark:text-[#21140E] hover:bg-[#F05A16] hover:text-white dark:hover:bg-[#F05A16] dark:hover:text-white transition-colors inline-flex items-center gap-1.5"
+            className="px-4 py-1.5 rounded-full text-xs font-bold bg-[#21140E] text-[#F5F0E8] dark:bg-[#F5F0E8] dark:text-[#21140E] hover:bg-[#F05A16] hover:text-white dark:hover:bg-[#F05A16] dark:hover:text-white transition-colors inline-flex items-center gap-1.5"
           >
             <span>View Live Project</span>
             <FiExternalLink size={12} />
           </a>
         ) : (
-          <span className="px-3.5 py-1.5 rounded-full text-[11px] font-mono font-semibold bg-[#E8DED1] dark:bg-[#21140E] text-[#5E4E45] dark:text-[#C2B5AC]">
-            {project.isEnterprise ? 'Internal Banking App' : 'Project Showcase'}
+          <span className="px-3 py-1 rounded-full text-[11px] font-mono font-semibold bg-[#E8DED1] dark:bg-[#21140E] text-[#5E4E45] dark:text-[#C2B5AC]">
+            {project.isEnterprise ? 'Internal Banking App' : 'Academic System'}
           </span>
         )}
       </div>
@@ -304,23 +375,21 @@ export default function Projects() {
   }, [selectedIndex, filteredProjects.length]);
 
   return (
-    <section id="projects" className="py-20 sm:py-24 max-w-7xl mx-auto px-5 sm:px-6">
-      {/* Header + Filter Controls */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+    <section id="projects" className="py-12 sm:py-16 max-w-7xl mx-auto px-5 sm:px-6">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between mb-8 gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 mb-3">
+          <div className="inline-flex items-center gap-2 mb-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[#F05A16]" />
             <span className="text-xs font-mono uppercase font-bold tracking-[0.16em] text-[#5E4E45] dark:text-[#C2B5AC]">
               Featured Projects
             </span>
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#21140E] dark:text-[#F5F0E8]">
+          <h2 className="font-display text-3xl sm:text-4xl md:text-[2.75rem] font-bold tracking-tight text-[#21140E] dark:text-[#F5F0E8]">
             Selected Products &amp; <span className="text-[#F05A16]">Systems.</span>
           </h2>
         </div>
 
-        {/* Category Filter Tabs */}
-        <div className="flex flex-wrap items-center gap-2 bg-[#E8DED1]/80 dark:bg-[#21140E] p-1.5 rounded-full border border-[#21140E]/10 dark:border-[#F5F0E8]/10 w-fit">
+        <div className="flex flex-wrap items-center gap-1.5 bg-[#E8DED1]/80 dark:bg-[#21140E] p-1.5 rounded-full border border-[#21140E]/10 dark:border-[#F5F0E8]/10 w-fit">
           {filters.map((filter) => {
             const active = activeFilter === filter;
             return (
@@ -351,14 +420,20 @@ export default function Projects() {
         </div>
       </div>
 
-      {/* Bento Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      {/* Balanced Bento Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
         {filteredProjects.map((project, idx) => (
-          <BentoProjectCard key={project.id} project={project} index={idx} onOpen={openModal} />
+          <BentoProjectCard
+            key={project.id}
+            project={project}
+            spanClass={getDynamicSpan(idx, filteredProjects.length, activeFilter === 'All')}
+            index={idx}
+            onOpen={openModal}
+          />
         ))}
       </div>
 
-      {/* Case Study Modal with Prev/Next Navigation */}
+      {/* Case Study Modal */}
       <AnimatePresence>
         {selectedProject && (
           <motion.div
@@ -379,7 +454,6 @@ export default function Projects() {
               transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Sticky Header */}
               <div className="sticky top-0 bg-[#F5F0E8]/95 dark:bg-[#1E120D]/95 backdrop-blur-md px-6 py-4 border-b border-[#21140E]/10 dark:border-[#F5F0E8]/10 flex items-center justify-between gap-4 z-10">
                 <div className="min-w-0">
                   <span className="text-[11px] font-mono uppercase font-bold text-[#F05A16] tracking-wider">
@@ -420,22 +494,9 @@ export default function Projects() {
                 </div>
               </div>
 
-              {/* Modal Body */}
-              <div className="p-6 md:p-8 space-y-6">
-                <div className="rounded-2xl overflow-hidden border border-[#21140E]/10 dark:border-[#F5F0E8]/10 aspect-video max-h-72 w-full bg-[#21140E]">
-                  {selectedProject.previewImage || selectedProject.image ? (
-                    <img
-                      src={selectedProject.image || selectedProject.previewImage}
-                      alt={selectedProject.title}
-                      className={`w-full h-full ${
-                        selectedProject.slug === 'venzowood-crm'
-                          ? 'object-contain p-6 bg-[#F5F0E8]'
-                          : 'object-cover object-top'
-                      }`}
-                    />
-                  ) : (
-                    <MockupPreview project={selectedProject} />
-                  )}
+              <div className="p-6 md:p-7 space-y-5">
+                <div className="rounded-2xl overflow-hidden border border-[#21140E]/10 dark:border-[#F5F0E8]/10 aspect-[16/9] max-h-72 w-full bg-[#21140E]">
+                  <MockupPreview project={selectedProject} />
                 </div>
 
                 <p className="text-sm sm:text-base text-[#5E4E45] dark:text-[#C2B5AC] leading-relaxed">
@@ -454,7 +515,7 @@ export default function Projects() {
 
                   <div className="p-4 rounded-2xl bg-[#E8DED1] dark:bg-[#281912] border border-[#21140E]/10 dark:border-white/10">
                     <div className="flex items-center gap-2 text-[#21140E] dark:text-[#F05A16] font-bold text-xs uppercase mb-1.5">
-                      <IoBulbOutline size={15} /> Engineering Approach
+                      <FiCode size={15} /> Engineering Approach
                     </div>
                     <p className="text-xs sm:text-sm text-[#5E4E45] dark:text-[#C2B5AC] leading-relaxed">
                       {selectedProject.solution}
@@ -463,10 +524,10 @@ export default function Projects() {
                 </div>
 
                 <div>
-                  <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#F05A16] mb-3 flex items-center gap-2">
+                  <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#F05A16] mb-2.5 flex items-center gap-2">
                     <FiLayers size={14} /> Key Capabilities
                   </h4>
-                  <div className="grid sm:grid-cols-2 gap-2.5">
+                  <div className="grid sm:grid-cols-2 gap-2">
                     {selectedProject.features.map((f) => (
                       <div
                         key={f}
@@ -492,7 +553,7 @@ export default function Projects() {
                   <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#5E4E45] dark:text-[#C2B5AC] mb-2">
                     Technology Stack
                   </h4>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-1.5">
                     {selectedProject.tech.map((t) => (
                       <span key={t} className="badge-warm">
                         {t}

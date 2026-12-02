@@ -1,7 +1,7 @@
 // src/components/Services.jsx
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, Plus, Minus, CheckCircle2 } from 'lucide-react';
+import { FiArrowUpRight, FiPlus, FiMinus, FiCheckCircle } from 'react-icons/fi';
 import MagneticButton from './MagneticButton';
 
 const services = [
@@ -65,17 +65,16 @@ export default function Services({ onSelectProjectType }) {
   };
 
   return (
-    <section id="services" className="py-20 sm:py-24 max-w-7xl mx-auto px-5 sm:px-6">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+    <section id="services" className="py-12 sm:py-16 max-w-7xl mx-auto px-5 sm:px-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 mb-3">
+          <div className="inline-flex items-center gap-2 mb-2">
             <span className="w-2.5 h-2.5 rounded-full bg-[#F05A16]" />
             <span className="text-xs font-mono uppercase font-bold tracking-[0.16em] text-[#5E4E45] dark:text-[#C2B5AC]">
               What I Build
             </span>
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#21140E] dark:text-[#F5F0E8]">
+          <h2 className="font-display text-3xl sm:text-4xl md:text-[2.75rem] font-bold tracking-tight text-[#21140E] dark:text-[#F5F0E8]">
             Services Designed for <span className="text-[#F05A16]">Real Impact.</span>
           </h2>
         </div>
@@ -83,15 +82,14 @@ export default function Services({ onSelectProjectType }) {
         <MagneticButton
           type="button"
           onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-          className="btn-accent text-xs uppercase tracking-wider px-6 py-3.5 self-start md:self-auto"
+          className="btn-accent text-xs uppercase tracking-wider px-6 py-3 self-start md:self-auto"
         >
           <span>Start a Project</span>
-          <ArrowUpRight size={15} />
+          <FiArrowUpRight size={15} />
         </MagneticButton>
       </div>
 
-      {/* Expandable Interactive Service Cards */}
-      <div className="space-y-4">
+      <div className="space-y-3">
         {services.map((item, idx) => {
           const isActive = activeIdx === idx;
           return (
@@ -100,8 +98,8 @@ export default function Services({ onSelectProjectType }) {
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-30px' }}
-              transition={{ duration: 0.4, delay: idx * 0.06 }}
-              className={`rounded-3xl transition-all duration-300 border overflow-hidden ${
+              transition={{ duration: 0.4, delay: idx * 0.05 }}
+              className={`rounded-2xl transition-all duration-300 border overflow-hidden ${
                 isActive
                   ? 'bg-[#21140E] text-[#F5F0E8] border-[#21140E] shadow-editorial dark:border-[#F05A16]/45'
                   : 'bg-white dark:bg-[#281912] text-[#21140E] dark:text-[#F5F0E8] border-[#21140E]/10 dark:border-[#F5F0E8]/12 hover:border-[#F05A16]'
@@ -111,18 +109,18 @@ export default function Services({ onSelectProjectType }) {
                 type="button"
                 aria-expanded={isActive}
                 onClick={() => setActiveIdx(isActive ? -1 : idx)}
-                className="w-full text-left p-6 md:p-8 flex items-center justify-between gap-6"
+                className="w-full text-left p-5 md:p-6 flex items-center justify-between gap-4"
               >
-                <div className="flex items-start sm:items-center gap-5 md:gap-10">
-                  <span className="font-mono font-bold text-sm md:text-base text-[#F05A16] pt-1 sm:pt-0">
+                <div className="flex items-start sm:items-center gap-4 md:gap-8">
+                  <span className="font-mono font-bold text-sm text-[#F05A16] pt-1 sm:pt-0">
                     {item.num}
                   </span>
                   <div>
-                    <h3 className="font-display text-xl sm:text-2xl md:text-[1.65rem] font-bold tracking-tight">
+                    <h3 className="font-display text-lg sm:text-xl md:text-2xl font-bold tracking-tight">
                       {item.title}
                     </h3>
                     <p
-                      className={`text-xs sm:text-sm mt-1 ${
+                      className={`text-xs sm:text-sm mt-0.5 ${
                         isActive ? 'text-[#C2B5AC]' : 'text-[#5E4E45] dark:text-[#C2B5AC]'
                       }`}
                     >
@@ -132,13 +130,13 @@ export default function Services({ onSelectProjectType }) {
                 </div>
 
                 <span
-                  className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors shrink-0 ${
+                  className={`w-9 h-9 rounded-full flex items-center justify-center transition-colors shrink-0 ${
                     isActive
                       ? 'bg-[#F05A16] text-white'
                       : 'bg-[#E8DED1] dark:bg-[#21140E] text-[#21140E] dark:text-[#F5F0E8]'
                   }`}
                 >
-                  {isActive ? <Minus size={18} /> : <Plus size={18} />}
+                  {isActive ? <FiMinus size={17} /> : <FiPlus size={17} />}
                 </span>
               </button>
 
@@ -151,18 +149,18 @@ export default function Services({ onSelectProjectType }) {
                     transition={{ duration: 0.28, ease: 'easeInOut' }}
                     className="overflow-hidden"
                   >
-                    <div className="px-6 md:px-8 pb-8 pt-2 md:pl-24 border-t border-white/10 space-y-5">
-                      <ul className="space-y-2.5 pt-3">
+                    <div className="px-5 md:px-6 pb-6 pt-2 md:pl-20 border-t border-white/10 space-y-4">
+                      <ul className="space-y-2 pt-2">
                         {item.deliverables.map((del) => (
                           <li key={del} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#F5F0E8]/90">
-                            <CheckCircle2 size={16} className="text-[#F05A16] shrink-0 mt-0.5" />
+                            <FiCheckCircle size={15} className="text-[#F05A16] shrink-0 mt-0.5" />
                             <span>{del}</span>
                           </li>
                         ))}
                       </ul>
 
-                      <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
-                        <div className="flex flex-wrap gap-2">
+                      <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+                        <div className="flex flex-wrap gap-1.5">
                           {item.tags.map((tag) => (
                             <span
                               key={tag}
@@ -176,10 +174,10 @@ export default function Services({ onSelectProjectType }) {
                         <button
                           type="button"
                           onClick={(e) => handleServiceCta(e, item.projectType)}
-                          className="px-5 py-2.5 rounded-full text-xs font-bold bg-[#F05A16] text-white hover:bg-[#D94B0B] transition-colors inline-flex items-center gap-1.5"
+                          className="px-5 py-2 rounded-full text-xs font-bold bg-[#F05A16] text-white hover:bg-[#D94B0B] transition-colors inline-flex items-center gap-1.5"
                         >
                           <span>Request This Service</span>
-                          <ArrowUpRight size={14} />
+                          <FiArrowUpRight size={14} />
                         </button>
                       </div>
                     </div>
