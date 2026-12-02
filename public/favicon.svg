@@ -1,5 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="16" fill="#21140E" />
-  <text x="14" y="43" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="30" fill="#F5F0E8">K</text>
-  <circle cx="46" cy="39" r="6" fill="#F05A16" />
+  <defs>
+    <linearGradient id="kvGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#2563EB" />
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#09090F" stroke="url(#kvGrad)" stroke-width="2" />
+  <text x="14" y="43" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="30" fill="#F4F4F8">K</text>
+  <circle cx="46" cy="39" r="6" fill="url(#kvGrad)" />
 </svg>

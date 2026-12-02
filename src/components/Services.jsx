@@ -21,8 +21,8 @@ const services = [
     num: '02',
     title: 'Frontend Architecture & Responsive UI',
     projectType: 'Frontend / UI Redesign',
-    summary: 'Editorial-grade interfaces with crisp typography, fluid motion, and mobile-first precision.',
-    tags: ['React.js', 'Next.js', 'Tailwind CSS', 'Framer Motion', 'Accessibility', 'Core Web Vitals'],
+    summary: 'Futuristic, responsive interfaces with crisp typography, 3D depth, and smooth motion.',
+    tags: ['React.js', 'Next.js', 'Tailwind CSS', 'Three.js', 'GSAP', 'Framer Motion'],
     deliverables: [
       'Reusable component libraries and scalable design systems',
       'Smooth micro-interactions and accessible keyboard navigation',
@@ -65,17 +65,20 @@ export default function Services({ onSelectProjectType }) {
   };
 
   return (
-    <section id="services" className="py-10 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6">
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-8 gap-3">
+    <section id="services" className="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-10 gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 mb-1.5">
-            <span className="w-2 h-2 rounded-full bg-[#F05A16]" />
-            <span className="text-[11px] sm:text-xs font-mono uppercase font-bold tracking-[0.16em] text-[#5E4E45] dark:text-[#C2B5AC]">
+          <div className="inline-flex items-center gap-2 mb-2">
+            <span className="w-2 h-2 rounded-full bg-[#8B5CF6] shadow-[0_0_8px_#8B5CF6]" />
+            <span className="text-[11px] sm:text-xs font-mono uppercase font-bold tracking-[0.18em] text-[#C4B5FD] light:text-[#6D28D9]">
               What I Build
             </span>
           </div>
-          <h2 className="font-display text-2xl sm:text-4xl md:text-[2.75rem] font-bold tracking-tight text-[#21140E] dark:text-[#F5F0E8]">
-            Services Designed for <span className="text-[#F05A16]">Real Impact.</span>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#F4F4F8] light:text-[#0F0F1A]">
+            Services Designed for{' '}
+            <span className="bg-gradient-to-r from-[#8B5CF6] to-[#2563EB] bg-clip-text text-transparent">
+              Real Impact.
+            </span>
           </h2>
         </div>
 
@@ -89,7 +92,7 @@ export default function Services({ onSelectProjectType }) {
         </MagneticButton>
       </div>
 
-      <div className="space-y-3">
+      <div className="space-y-3.5">
         {services.map((item, idx) => {
           const isActive = activeIdx === idx;
           return (
@@ -99,10 +102,10 @@ export default function Services({ onSelectProjectType }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-30px' }}
               transition={{ duration: 0.35, delay: idx * 0.04 }}
-              className={`rounded-2xl transition-all duration-300 border overflow-hidden ${
+              className={`gradient-border-card rounded-2xl transition-all duration-300 overflow-hidden ${
                 isActive
-                  ? 'bg-[#21140E] text-[#F5F0E8] border-[#21140E] shadow-editorial dark:border-[#F05A16]/45'
-                  : 'bg-white dark:bg-[#281912] text-[#21140E] dark:text-[#F5F0E8] border-[#21140E]/10 dark:border-[#F5F0E8]/12 hover:border-[#F05A16]'
+                  ? 'bg-[#141424] light:bg-white shadow-glow'
+                  : 'bg-[#11111C]/75 light:bg-white/90 hover:bg-[#141424]'
               }`}
             >
               <button
@@ -112,18 +115,14 @@ export default function Services({ onSelectProjectType }) {
                 className="w-full text-left p-4 sm:p-6 flex items-center justify-between gap-3 sm:gap-4"
               >
                 <div className="flex items-start sm:items-center gap-3 sm:gap-7">
-                  <span className="font-mono font-bold text-xs sm:text-sm text-[#F05A16] pt-1 sm:pt-0">
+                  <span className="font-mono font-bold text-xs sm:text-sm text-[#8B5CF6] pt-1 sm:pt-0">
                     {item.num}
                   </span>
                   <div>
-                    <h3 className="font-display text-base sm:text-xl md:text-2xl font-bold tracking-tight">
+                    <h3 className="font-display text-base sm:text-xl md:text-2xl font-bold tracking-tight text-[#F4F4F8] light:text-[#0F0F1A]">
                       {item.title}
                     </h3>
-                    <p
-                      className={`text-xs sm:text-sm mt-0.5 ${
-                        isActive ? 'text-[#C2B5AC]' : 'text-[#5E4E45] dark:text-[#C2B5AC]'
-                      }`}
-                    >
+                    <p className="text-xs sm:text-sm mt-0.5 text-[#A1A1B5] light:text-[#52526B]">
                       {item.summary}
                     </p>
                   </div>
@@ -132,8 +131,8 @@ export default function Services({ onSelectProjectType }) {
                 <span
                   className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-colors shrink-0 ${
                     isActive
-                      ? 'bg-[#F05A16] text-white'
-                      : 'bg-[#E8DED1] dark:bg-[#21140E] text-[#21140E] dark:text-[#F5F0E8]'
+                      ? 'bg-gradient-to-r from-[#8B5CF6] to-[#2563EB] text-white'
+                      : 'bg-white/5 light:bg-black/5 text-[#C4B5FD] light:text-[#6D28D9]'
                   }`}
                 >
                   {isActive ? <FiMinus size={16} /> : <FiPlus size={16} />}
@@ -149,11 +148,11 @@ export default function Services({ onSelectProjectType }) {
                     transition={{ duration: 0.25, ease: 'easeInOut' }}
                     className="overflow-hidden"
                   >
-                    <div className="px-4 sm:px-6 pb-5 sm:pb-6 pt-2 md:pl-20 border-t border-white/10 space-y-3.5">
+                    <div className="px-4 sm:px-6 pb-5 sm:pb-6 pt-2 md:pl-20 border-t border-white/10 light:border-black/10 space-y-3.5">
                       <ul className="space-y-1.5 pt-2">
                         {item.deliverables.map((del) => (
-                          <li key={del} className="flex items-start gap-2 text-xs sm:text-sm text-[#F5F0E8]/90">
-                            <FiCheckCircle size={14} className="text-[#F05A16] shrink-0 mt-0.5" />
+                          <li key={del} className="flex items-start gap-2 text-xs sm:text-sm text-[#F4F4F8]/90 light:text-[#0F0F1A]">
+                            <FiCheckCircle size={14} className="text-[#8B5CF6] shrink-0 mt-0.5" />
                             <span>{del}</span>
                           </li>
                         ))}
@@ -162,10 +161,7 @@ export default function Services({ onSelectProjectType }) {
                       <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                         <div className="flex flex-wrap gap-1.5">
                           {item.tags.slice(0, 5).map((tag) => (
-                            <span
-                              key={tag}
-                              className="px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/10 text-[#F5F0E8] border border-white/10"
-                            >
+                            <span key={tag} className="badge-warm text-[11px]">
                               {tag}
                             </span>
                           ))}
@@ -174,7 +170,7 @@ export default function Services({ onSelectProjectType }) {
                         <button
                           type="button"
                           onClick={(e) => handleServiceCta(e, item.projectType)}
-                          className="px-4 py-2 rounded-full text-xs font-bold bg-[#F05A16] text-white hover:bg-[#D94B0B] transition-colors inline-flex items-center gap-1.5"
+                          className="px-4 py-2 rounded-full text-xs font-semibold bg-gradient-to-r from-[#8B5CF6] to-[#2563EB] text-white hover:brightness-110 transition-all inline-flex items-center gap-1.5"
                         >
                           <span>Request This Service</span>
                           <FiArrowUpRight size={13} />

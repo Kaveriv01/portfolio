@@ -1,7 +1,7 @@
 // src/App.jsx
 import { useState, useEffect, useCallback } from 'react';
-import { MotionConfig, motion } from 'framer-motion';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { MotionConfig, motion, AnimatePresence } from 'framer-motion';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import TechMarquee from './components/TechMarquee';
@@ -45,11 +45,12 @@ function PortfolioHome({ theme, toggleTheme }) {
       <IntroLoader isVisible={introVisible} onComplete={handleIntroComplete} />
 
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -8 }}
         transition={{ duration: 0.4 }}
         className={`min-h-screen transition-colors duration-300 ${
-          theme === 'dark' ? 'bg-[#180E0A] text-[#F5F0E8]' : 'bg-[#F5F0E8] text-[#21140E]'
+          theme === 'dark' ? 'bg-[#09090F] text-[#F4F4F8]' : 'bg-[#F6F6FB] text-[#0F0F1A]'
         }`}
       >
         <ScrollProgressRail />
@@ -92,12 +93,24 @@ function PortfolioHome({ theme, toggleTheme }) {
   );
 }
 
+function AnimatedRoutes({ theme, toggleTheme }) {
+  const location = useLocation();
+  return (
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route path="/" element={<PortfolioHome theme={theme} toggleTheme={toggleTheme} />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </AnimatePresence>
+  );
+}
+
 export default function App() {
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('theme') || 'light';
+      return localStorage.getItem('portfolio_theme') || 'dark';
     } catch {
-      return 'light';
+      return 'dark';
     }
   });
 
@@ -111,7 +124,7 @@ export default function App() {
       root.classList.remove('dark');
     }
     try {
-      localStorage.setItem('theme', theme);
+      localStorage.setItem('portfolio_theme', theme);
     } catch {
       // Ignore storage failures
     }
@@ -124,10 +137,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<PortfolioHome theme={theme} toggleTheme={toggleTheme} />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        <AnimatedRoutes theme={theme} toggleTheme={toggleTheme} />
       </BrowserRouter>
     </MotionConfig>
   );

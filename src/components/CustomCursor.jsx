@@ -8,11 +8,11 @@ export default function CustomCursor() {
   const [visible, setVisible] = useState(false);
   const [interactive, setInteractive] = useState(false);
 
-  const cursorX = useMotionValue(-100);
-  const cursorY = useMotionValue(-100);
+  const cursorX = useMotionValue(-200);
+  const cursorY = useMotionValue(-200);
 
-  const ringX = useSpring(cursorX, { stiffness: 420, damping: 32, mass: 0.5 });
-  const ringY = useSpring(cursorY, { stiffness: 420, damping: 32, mass: 0.5 });
+  const ringX = useSpring(cursorX, { stiffness: 400, damping: 30, mass: 0.45 });
+  const ringY = useSpring(cursorY, { stiffness: 400, damping: 30, mass: 0.45 });
 
   useEffect(() => {
     if (shouldReduceMotion) return;
@@ -49,20 +49,27 @@ export default function CustomCursor() {
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[90] hidden lg:block" aria-hidden="true">
+      {/* Subtle Ambient Cursor-Following Glow */}
+      <motion.div
+        style={{ x: ringX, y: ringY }}
+        className="fixed top-0 left-0 -ml-36 -mt-36 w-72 h-72 rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.12)_0%,rgba(37,99,235,0.05)_42%,transparent_72%)]"
+      />
+      {/* Precision Outer Ring */}
       <motion.div
         style={{ x: ringX, y: ringY }}
         animate={{
-          scale: interactive ? 1.65 : 1,
-          borderColor: interactive ? 'rgba(240, 90, 22, 0.85)' : 'rgba(240, 90, 22, 0.45)',
-          backgroundColor: interactive ? 'rgba(240, 90, 22, 0.08)' : 'transparent',
+          scale: interactive ? 1.6 : 1,
+          borderColor: interactive ? 'rgba(196, 181, 253, 0.95)' : 'rgba(139, 92, 246, 0.6)',
+          backgroundColor: interactive ? 'rgba(139, 92, 246, 0.14)' : 'transparent',
         }}
-        transition={{ duration: 0.18 }}
+        transition={{ duration: 0.16 }}
         className="fixed top-0 left-0 -ml-4 -mt-4 w-8 h-8 rounded-full border-[1.5px]"
       />
+      {/* Center Dot */}
       <motion.div
         style={{ x: cursorX, y: cursorY }}
-        animate={{ scale: interactive ? 0.6 : 1 }}
-        className="fixed top-0 left-0 -ml-1 -mt-1 w-2 h-2 rounded-full bg-[#F05A16]"
+        animate={{ scale: interactive ? 0.55 : 1 }}
+        className="fixed top-0 left-0 -ml-1 -mt-1 w-2 h-2 rounded-full bg-[#C4B5FD] shadow-[0_0_10px_#8B5CF6]"
       />
     </div>
   );

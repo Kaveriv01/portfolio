@@ -8,8 +8,8 @@ const sections = [
   { id: 'commercial-websites', label: 'Websites' },
   { id: 'services', label: 'Services' },
   { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Toolkit' },
-  { id: 'experience', label: 'Experience' },
+  { id: 'skills', label: 'Constellation' },
+  { id: 'experience', label: 'Timeline' },
   { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ];
@@ -47,17 +47,15 @@ export default function ScrollProgressRail() {
 
   return (
     <>
-      {/* Top Scroll Progress Hairline */}
       <motion.div
         style={{
           scaleX: shouldReduceMotion ? scrollYProgress : scaleX,
           transformOrigin: '0% 50%',
         }}
-        className="fixed top-0 left-0 right-0 h-[3px] bg-[#F05A16] z-[60] pointer-events-none"
+        className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#8B5CF6] via-[#C4B5FD] to-[#2563EB] z-[60] pointer-events-none"
         aria-hidden="true"
       />
 
-      {/* Desktop Right Chapter Rail */}
       <nav
         aria-label="Section scroll progress"
         className="fixed right-4 top-1/2 -translate-y-1/2 z-40 hidden xl:flex flex-col items-end gap-2.5"
@@ -73,10 +71,10 @@ export default function ScrollProgressRail() {
               className="group flex items-center gap-2 py-0.5"
             >
               <span
-                className={`text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full transition-all ${
+                className={`text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full transition-all border ${
                   active
-                    ? 'opacity-100 bg-[#21140E] text-[#F5F0E8] dark:bg-[#F05A16] dark:text-white'
-                    : 'opacity-0 group-hover:opacity-100 bg-[#E8DED1] text-[#21140E] dark:bg-[#281912] dark:text-[#F5F0E8]'
+                    ? 'opacity-100 bg-[#8B5CF6]/20 text-[#C4B5FD] border-[#8B5CF6]/50'
+                    : 'opacity-0 group-hover:opacity-100 bg-[#11111C]/90 text-[#A1A1B5] border-white/10 light:bg-white light:text-[#0F0F1A]'
                 }`}
               >
                 {sec.label}
@@ -84,8 +82,8 @@ export default function ScrollProgressRail() {
               <span
                 className={`block rounded-full transition-all duration-300 ${
                   active
-                    ? 'w-2.5 h-6 bg-[#F05A16]'
-                    : 'w-2 h-2 bg-[#21140E]/25 dark:bg-[#F5F0E8]/25 group-hover:bg-[#F05A16]'
+                    ? 'w-2.5 h-6 bg-gradient-to-b from-[#8B5CF6] to-[#2563EB] shadow-[0_0_12px_rgba(139,92,246,0.75)]'
+                    : 'w-2 h-2 bg-white/25 light:bg-black/25 group-hover:bg-[#8B5CF6]'
                 }`}
               />
             </button>

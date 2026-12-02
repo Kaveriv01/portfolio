@@ -9,8 +9,8 @@ const links = [
   { name: 'Projects', id: 'projects' },
   { name: 'Services', id: 'services' },
   { name: 'About', id: 'about' },
-  { name: 'Toolkit', id: 'skills' },
-  { name: 'Experience', id: 'experience' },
+  { name: 'Skills', id: 'skills' },
+  { name: 'Timeline', id: 'experience' },
   { name: 'Contact', id: 'contact' },
 ];
 
@@ -55,25 +55,28 @@ export default function Navbar({ theme, toggleTheme }) {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
           ? theme === 'dark'
-            ? 'bg-[#180E0A]/92 backdrop-blur-md py-3 border-b border-[#F5F0E8]/10 shadow-editorial-dark'
-            : 'bg-[#F5F0E8]/94 backdrop-blur-md py-3 border-b border-[#21140E]/10 shadow-sm'
+            ? 'bg-[#09090F]/85 backdrop-blur-xl py-3 border-b border-[#8B5CF6]/20 shadow-[0_8px_30px_rgba(0,0,0,0.45)]'
+            : 'bg-[#F6F6FB]/90 backdrop-blur-xl py-3 border-b border-black/10 shadow-sm'
           : 'bg-transparent py-4'
       }`}
     >
-      <nav className="max-w-7xl mx-auto px-5 sm:px-6 flex items-center justify-between" aria-label="Main navigation">
+      <nav className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between" aria-label="Main navigation">
         <a
           href="#home"
           onClick={(e) => {
             e.preventDefault();
             scrollTo('home');
           }}
-          className="font-display text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-1.5 text-[#21140E] dark:text-[#F5F0E8]"
+          className="font-display text-xl sm:text-2xl font-bold tracking-tight flex items-center gap-1.5 text-[#F4F4F8] light:text-[#0F0F1A]"
         >
           <span>Kaveri Valve</span>
-          <span className="w-2 h-2 rounded-full bg-[#F05A16] inline-block mt-1" aria-hidden="true" />
+          <span
+            className="w-2 h-2 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#2563EB] inline-block mt-1 shadow-[0_0_10px_#8B5CF6]"
+            aria-hidden="true"
+          />
         </a>
 
-        <ul className="hidden lg:flex items-center gap-1 bg-[#E8DED1]/80 dark:bg-[#21140E]/90 p-1.5 rounded-full border border-[#21140E]/10 dark:border-[#F5F0E8]/10">
+        <ul className="hidden lg:flex items-center gap-1 bg-[#11111C]/85 light:bg-white/90 p-1.5 rounded-full border border-white/10 light:border-black/10 backdrop-blur-md">
           {links.map((l) => {
             const isActive = active === l.name;
             return (
@@ -81,10 +84,10 @@ export default function Navbar({ theme, toggleTheme }) {
                 <button
                   type="button"
                   onClick={() => scrollTo(l.id)}
-                  className={`relative z-10 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-colors ${
+                  className={`relative z-10 px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors ${
                     isActive
-                      ? 'text-white'
-                      : 'text-[#5E4E45] dark:text-[#C2B5AC] hover:text-[#21140E] dark:hover:text-[#F5F0E8]'
+                      ? 'text-white font-semibold'
+                      : 'text-[#A1A1B5] light:text-[#52526B] hover:text-white light:hover:text-[#0F0F1A]'
                   }`}
                 >
                   {l.name}
@@ -93,7 +96,7 @@ export default function Navbar({ theme, toggleTheme }) {
                   <motion.span
                     layoutId="nav-active-pill"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute inset-0 rounded-full bg-[#21140E] dark:bg-[#F05A16] z-0"
+                    className="absolute inset-0 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#2563EB] shadow-[0_0_16px_rgba(139,92,246,0.5)] z-0"
                   />
                 )}
               </li>
@@ -106,19 +109,19 @@ export default function Navbar({ theme, toggleTheme }) {
             type="button"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="p-2.5 rounded-full border border-[#21140E]/15 dark:border-[#F5F0E8]/15 bg-white/70 dark:bg-[#21140E] hover:border-[#F05A16] transition-colors"
+            className="p-2.5 rounded-full border border-white/15 light:border-black/15 bg-[#11111C] light:bg-white hover:border-[#8B5CF6] transition-colors"
           >
             {theme === 'dark' ? (
-              <FiSun size={16} className="text-[#F05A16]" />
+              <FiSun size={16} className="text-[#C4B5FD]" />
             ) : (
-              <FiMoon size={16} className="text-[#21140E]" />
+              <FiMoon size={16} className="text-[#0F0F1A]" />
             )}
           </button>
 
           <MagneticButton
             type="button"
             onClick={() => scrollTo('contact')}
-            className="px-5 py-2.5 rounded-full text-xs font-bold tracking-wide bg-[#F05A16] text-white hover:bg-[#D94B0B] transition-colors flex items-center gap-1.5 shadow-sm"
+            className="btn-accent px-5 py-2.5 text-xs"
           >
             <span>Let's Build</span>
             <FiArrowUpRight size={14} />
@@ -130,15 +133,15 @@ export default function Navbar({ theme, toggleTheme }) {
             type="button"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-            className="p-2.5 rounded-full border border-[#21140E]/15 dark:border-[#F5F0E8]/15 bg-white/70 dark:bg-[#21140E]"
+            className="p-2.5 rounded-full border border-white/15 light:border-black/15 bg-[#11111C] light:bg-white"
           >
-            {theme === 'dark' ? <FiSun size={16} className="text-[#F05A16]" /> : <FiMoon size={16} />}
+            {theme === 'dark' ? <FiSun size={16} className="text-[#C4B5FD]" /> : <FiMoon size={16} className="text-[#0F0F1A]" />}
           </button>
 
           <button
             type="button"
             onClick={() => setMenuOpen((o) => !o)}
-            className="p-2.5 rounded-full border border-[#21140E]/15 dark:border-[#F5F0E8]/15 text-[#21140E] dark:text-[#F5F0E8]"
+            className="p-2.5 rounded-full border border-white/15 light:border-black/15 text-[#F4F4F8] light:text-[#0F0F1A]"
             aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={menuOpen}
           >
@@ -154,7 +157,7 @@ export default function Navbar({ theme, toggleTheme }) {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25 }}
-            className="lg:hidden overflow-hidden border-b border-[#21140E]/10 dark:border-[#F5F0E8]/10 bg-[#F5F0E8] dark:bg-[#180E0A] px-6 py-4"
+            className="lg:hidden overflow-hidden border-b border-white/10 light:border-black/10 bg-[#09090F]/95 light:bg-[#F6F6FB]/95 backdrop-blur-xl px-5 py-4"
           >
             <ul className="flex flex-col gap-1">
               {links.map((l) => (
@@ -162,10 +165,10 @@ export default function Navbar({ theme, toggleTheme }) {
                   <button
                     type="button"
                     onClick={() => scrollTo(l.id)}
-                    className={`w-full text-left px-3 py-2 rounded-xl text-sm font-semibold transition-colors ${
+                    className={`w-full text-left px-3 py-2 rounded-xl text-sm font-medium transition-colors ${
                       active === l.name
-                        ? 'bg-[#21140E] text-white dark:bg-[#F05A16]'
-                        : 'text-[#5E4E45] dark:text-[#C2B5AC] hover:bg-[#E8DED1] dark:hover:bg-[#21140E]'
+                        ? 'bg-gradient-to-r from-[#8B5CF6] to-[#2563EB] text-white font-semibold'
+                        : 'text-[#A1A1B5] light:text-[#52526B] hover:bg-white/5 light:hover:bg-black/5'
                     }`}
                   >
                     {l.name}

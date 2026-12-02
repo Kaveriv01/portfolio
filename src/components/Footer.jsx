@@ -7,14 +7,14 @@ export default function Footer() {
   const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
   return (
-    <footer className="bg-[#140B07] text-[#C2B5AC] py-8 px-5 sm:px-6 border-t border-white/10 print:hidden">
+    <footer className="bg-[#09090F] light:bg-[#F6F6FB] text-[#A1A1B5] light:text-[#52526B] py-8 px-4 sm:px-6 border-t border-white/10 light:border-black/10 print:hidden">
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="text-center sm:text-left">
-          <div className="font-display text-lg font-bold text-[#F5F0E8] inline-flex items-center gap-1.5">
+          <div className="font-display text-lg font-bold text-[#F4F4F8] light:text-[#0F0F1A] inline-flex items-center gap-1.5">
             <span>{personalInfo.name}</span>
-            <span className="w-2 h-2 rounded-full bg-[#F05A16] inline-block mt-1" />
+            <span className="w-2 h-2 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#2563EB] inline-block mt-1" />
           </div>
-          <p className="text-xs text-[#C2B5AC] mt-0.5">
+          <p className="text-xs mt-0.5 font-mono">
             {personalInfo.title} • &copy; {new Date().getFullYear()} {personalInfo.fullName}
           </p>
         </div>
@@ -25,7 +25,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="p-2.5 rounded-full bg-white/5 text-[#F5F0E8] hover:text-[#F05A16] hover:bg-white/10 transition-colors"
+            className="p-2.5 rounded-full bg-white/5 light:bg-black/5 text-[#C4B5FD] light:text-[#0F0F1A] hover:text-white hover:bg-[#8B5CF6]/20 transition-colors"
           >
             <FiGithub size={16} />
           </a>
@@ -34,7 +34,7 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="p-2.5 rounded-full bg-white/5 text-[#F5F0E8] hover:text-[#F05A16] hover:bg-white/10 transition-colors"
+            className="p-2.5 rounded-full bg-white/5 light:bg-black/5 text-[#C4B5FD] light:text-[#0F0F1A] hover:text-white hover:bg-[#8B5CF6]/20 transition-colors"
           >
             <FiLinkedin size={16} />
           </a>
@@ -43,14 +43,14 @@ export default function Footer() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="WhatsApp"
-            className="p-2.5 rounded-full bg-white/5 text-[#F5F0E8] hover:text-[#F05A16] hover:bg-white/10 transition-colors"
+            className="p-2.5 rounded-full bg-white/5 light:bg-black/5 text-[#C4B5FD] light:text-[#0F0F1A] hover:text-white hover:bg-[#8B5CF6]/20 transition-colors"
           >
             <FaWhatsapp size={16} />
           </a>
           <a
             href={`mailto:${personalInfo.email}`}
             aria-label="Email"
-            className="p-2.5 rounded-full bg-white/5 text-[#F5F0E8] hover:text-[#F05A16] hover:bg-white/10 transition-colors"
+            className="p-2.5 rounded-full bg-white/5 light:bg-black/5 text-[#C4B5FD] light:text-[#0F0F1A] hover:text-white hover:bg-[#8B5CF6]/20 transition-colors"
           >
             <FiMail size={16} />
           </a>
@@ -58,7 +58,7 @@ export default function Footer() {
             type="button"
             onClick={scrollTop}
             aria-label="Back to top"
-            className="p-2.5 rounded-full bg-[#F05A16] text-white hover:bg-[#D94B0B] transition-colors ml-2"
+            className="p-2.5 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#2563EB] text-white hover:brightness-110 transition-all ml-2 shadow-glow"
           >
             <FiArrowUp size={16} />
           </button>
