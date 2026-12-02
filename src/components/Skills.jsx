@@ -24,26 +24,26 @@ export default function Skills() {
   const [activeId, setActiveId] = useState(null);
 
   return (
-    <section id="skills" className="py-12 sm:py-16 max-w-7xl mx-auto px-5 sm:px-6">
-      <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+    <section id="skills" className="py-10 sm:py-16 max-w-7xl mx-auto px-4 sm:px-6">
+      <div className="flex flex-col md:flex-row md:items-end justify-between mb-6 sm:mb-8 gap-3">
         <div>
-          <div className="inline-flex items-center gap-2 mb-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#F05A16]" />
-            <span className="text-xs font-mono uppercase font-bold tracking-[0.16em] text-[#5E4E45] dark:text-[#C2B5AC]">
+          <div className="inline-flex items-center gap-2 mb-1.5">
+            <span className="w-2 h-2 rounded-full bg-[#F05A16]" />
+            <span className="text-[11px] sm:text-xs font-mono uppercase font-bold tracking-[0.16em] text-[#5E4E45] dark:text-[#C2B5AC]">
               Development Toolkit
             </span>
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-[2.75rem] font-bold tracking-tight text-[#21140E] dark:text-[#F5F0E8]">
+          <h2 className="font-display text-2xl sm:text-4xl md:text-[2.75rem] font-bold tracking-tight text-[#21140E] dark:text-[#F5F0E8]">
             Technology <span className="text-[#F05A16]">Ecosystem.</span>
           </h2>
         </div>
 
         <p className="text-xs sm:text-sm text-[#5E4E45] dark:text-[#C2B5AC] max-w-md leading-relaxed">
-          Full-stack web technologies, enterprise banking databases, e-commerce platforms, and modern development tools used in production.
+          Full-stack web technologies, enterprise banking databases, e-commerce platforms, and modern development tools.
         </p>
       </div>
 
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-5">
         {skills.map((group, idx) => {
           const Icon = categoryIcons[group.id] || FiTool;
           const isHighlighted = activeId === group.id;
@@ -51,49 +51,52 @@ export default function Skills() {
           return (
             <motion.div
               key={group.id}
-              initial={{ opacity: 0, y: 16 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-30px' }}
-              transition={{ duration: 0.4, delay: idx * 0.05 }}
+              transition={{ duration: 0.4, delay: idx * 0.04 }}
               onMouseEnter={() => setActiveId(group.id)}
               onMouseLeave={() => setActiveId(null)}
-              className={`rounded-2xl p-5 sm:p-6 border transition-all duration-300 flex flex-col justify-between ${
+              className={`rounded-2xl p-4 sm:p-6 border transition-all duration-300 flex flex-col justify-between ${
                 isHighlighted
                   ? 'bg-[#21140E] text-[#F5F0E8] border-[#F05A16] shadow-editorial -translate-y-1'
                   : 'bg-white dark:bg-[#281912] text-[#21140E] dark:text-[#F5F0E8] border-[#21140E]/10 dark:border-[#F5F0E8]/12'
               }`}
             >
               <div>
-                <div className="flex items-start justify-between gap-4 mb-4">
-                  <div
-                    className={`w-11 h-11 rounded-xl flex items-center justify-center transition-colors ${
-                      isHighlighted
-                        ? 'bg-[#F05A16] text-white'
-                        : 'bg-[#E8DED1] dark:bg-[#21140E] text-[#F05A16]'
-                    }`}
-                  >
-                    <Icon size={20} />
+                <div className="flex items-center justify-between gap-3 mb-3">
+                  <div className="flex items-center gap-3">
+                    <div
+                      className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors shrink-0 ${
+                        isHighlighted
+                          ? 'bg-[#F05A16] text-white'
+                          : 'bg-[#E8DED1] dark:bg-[#21140E] text-[#F05A16]'
+                      }`}
+                    >
+                      <Icon size={18} />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-base sm:text-lg font-bold">{group.category}</h3>
+                      <p
+                        className={`text-[11px] sm:text-xs ${
+                          isHighlighted ? 'text-[#C2B5AC]' : 'text-[#5E4E45] dark:text-[#C2B5AC]'
+                        }`}
+                      >
+                        {group.subtitle}
+                      </p>
+                    </div>
                   </div>
                   <span className="font-mono text-xs text-[#F05A16] font-bold">
                     0{idx + 1}
                   </span>
                 </div>
-
-                <h3 className="font-display text-lg sm:text-xl font-bold mb-1">{group.category}</h3>
-                <p
-                  className={`text-xs mb-4 ${
-                    isHighlighted ? 'text-[#C2B5AC]' : 'text-[#5E4E45] dark:text-[#C2B5AC]'
-                  }`}
-                >
-                  {group.subtitle}
-                </p>
               </div>
 
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-1.5 pt-2">
                 {group.items.map((item) => (
                   <span
                     key={item}
-                    className={`px-2.5 py-1 rounded-full text-xs font-semibold transition-colors ${
+                    className={`px-2.5 py-1 rounded-full text-[11px] sm:text-xs font-semibold transition-colors ${
                       isHighlighted
                         ? 'bg-white/10 text-[#F5F0E8] border border-white/15'
                         : 'bg-[#F5F0E8] dark:bg-[#21140E] text-[#21140E] dark:text-[#F5F0E8] border border-[#21140E]/10 dark:border-[#F5F0E8]/12'

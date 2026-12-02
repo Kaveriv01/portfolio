@@ -12,17 +12,15 @@ export default function SectionReveal({ children, showTopRule = false }) {
     <motion.div
       initial={{
         opacity: 0,
-        y: 36,
-        clipPath: 'inset(4% 0% 0% 0%)',
+        y: 18,
       }}
       whileInView={{
         opacity: 1,
         y: 0,
-        clipPath: 'inset(0% 0% 0% 0%)',
       }}
-      viewport={{ once: true, amount: 0.06 }}
+      viewport={{ once: true, amount: 0.03 }}
       transition={{
-        duration: 0.72,
+        duration: 0.48,
         ease: [0.22, 1, 0.36, 1],
       }}
       className="relative"
@@ -31,10 +29,10 @@ export default function SectionReveal({ children, showTopRule = false }) {
         <motion.div
           initial={{ scaleX: 0 }}
           whileInView={{ scaleX: 1 }}
-          viewport={{ once: true, amount: 0.06 }}
-          transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
+          viewport={{ once: true, amount: 0.03 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           style={{ transformOrigin: 'left center' }}
-          className="h-[2px] w-full bg-gradient-to-r from-[#F05A16] via-[#F05A16]/40 to-transparent"
+          className="h-[2px] w-full bg-gradient-to-r from-[#F05A16] via-[#F05A16]/35 to-transparent"
           aria-hidden="true"
         />
       )}

@@ -109,46 +109,46 @@ export default function Contact({ selectedProjectType }) {
   };
 
   return (
-    <section id="contact" className="py-14 sm:py-18 bg-[#21140E] text-[#F5F0E8] relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-5 sm:px-6">
+    <section id="contact" className="py-10 sm:py-16 bg-[#21140E] text-[#F5F0E8] relative overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between pb-8 border-b border-white/10 gap-6"
+          transition={{ duration: 0.45 }}
+          className="flex flex-col lg:flex-row lg:items-end justify-between pb-6 sm:pb-8 border-b border-white/10 gap-5"
         >
           <div>
-            <div className="inline-flex items-center gap-2 mb-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#F05A16]" />
-              <span className="text-xs font-mono uppercase font-bold tracking-[0.16em] text-[#F05A16]">
+            <div className="inline-flex items-center gap-2 mb-1.5">
+              <span className="w-2 h-2 rounded-full bg-[#F05A16]" />
+              <span className="text-[11px] sm:text-xs font-mono uppercase font-bold tracking-[0.16em] text-[#F05A16]">
                 Let's Work Together
               </span>
             </div>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08]">
+            <h2 className="font-display text-2xl sm:text-5xl font-bold tracking-tight leading-[1.08]">
               Have an Idea? <br className="hidden sm:inline" />
               <span className="text-[#F05A16]">Let's Make It Real.</span>
             </h2>
           </div>
 
           <div className="max-w-md space-y-3">
-            <p className="text-sm text-[#E8DED1]/80 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#E8DED1]/80 leading-relaxed">
               Available for freelance web builds, MERN Stack engineering, e-commerce storefronts, and AI-powered automation projects.
             </p>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap gap-2.5">
               <MagneticButton
                 as="a"
                 href={personalInfo.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-accent text-xs uppercase tracking-wider px-5 py-3"
+                className="btn-accent text-xs uppercase tracking-wider px-4 py-2.5 sm:px-5 sm:py-3"
               >
                 <FaWhatsapp size={15} />
                 <span>Chat on WhatsApp</span>
               </MagneticButton>
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="px-5 py-3 rounded-full text-xs uppercase tracking-wider font-semibold border border-[#F5F0E8]/25 text-[#F5F0E8] hover:border-[#F05A16] hover:text-[#F05A16] transition-colors inline-flex items-center gap-2"
+                className="px-4 py-2.5 sm:px-5 sm:py-3 rounded-full text-xs uppercase tracking-wider font-semibold border border-[#F5F0E8]/25 text-[#F5F0E8] hover:border-[#F05A16] hover:text-[#F05A16] transition-colors inline-flex items-center gap-1.5"
               >
                 <span>Email Directly</span>
                 <FiArrowUpRight size={14} />
@@ -157,67 +157,66 @@ export default function Contact({ selectedProjectType }) {
           </div>
         </motion.div>
 
-        <div className="grid lg:grid-cols-12 gap-8 pt-8 items-start">
-          <div className="lg:col-span-5 space-y-3.5">
-            <h3 className="font-display text-xl font-bold text-white">Direct Contact</h3>
-            <p className="text-xs sm:text-sm text-[#C2B5AC]">
-              Reach out through email, phone, WhatsApp, or social links.
-            </p>
+        <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 pt-6 sm:pt-8 items-start">
+          <div className="lg:col-span-5 space-y-3">
+            <h3 className="font-display text-lg sm:text-xl font-bold text-white">Direct Contact</h3>
 
-            {[
-              {
-                icon: FiMail,
-                label: 'Email',
-                value: personalInfo.email,
-                href: `mailto:${personalInfo.email}`,
-              },
-              {
-                icon: FiPhone,
-                label: 'Phone / WhatsApp',
-                value: personalInfo.phone,
-                href: `tel:${personalInfo.phone.replace(/\s+/g, '')}`,
-              },
-              {
-                icon: FiMapPin,
-                label: 'Location',
-                value: personalInfo.location,
-                href: null,
-              },
-            ].map(({ icon: Icon, label, value, href }) => (
-              <div
-                key={label}
-                className="p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 flex items-center gap-3.5"
-              >
-                <div className="w-10 h-10 rounded-xl bg-[#F05A16]/15 text-[#F05A16] flex items-center justify-center shrink-0">
-                  <Icon size={17} />
+            <div className="grid sm:grid-cols-2 lg:grid-cols-1 gap-2.5 sm:gap-3">
+              {[
+                {
+                  icon: FiMail,
+                  label: 'Email',
+                  value: personalInfo.email,
+                  href: `mailto:${personalInfo.email}`,
+                },
+                {
+                  icon: FiPhone,
+                  label: 'Phone / WhatsApp',
+                  value: personalInfo.phone,
+                  href: `tel:${personalInfo.phone.replace(/\s+/g, '')}`,
+                },
+                {
+                  icon: FiMapPin,
+                  label: 'Location',
+                  value: personalInfo.location,
+                  href: null,
+                },
+              ].map(({ icon: Icon, label, value, href }) => (
+                <div
+                  key={label}
+                  className="p-3 sm:p-3.5 rounded-xl sm:rounded-2xl bg-white/[0.04] border border-white/10 flex items-center gap-3"
+                >
+                  <div className="w-9 h-9 rounded-xl bg-[#F05A16]/15 text-[#F05A16] flex items-center justify-center shrink-0">
+                    <Icon size={16} />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-mono uppercase tracking-wider text-[#C2B5AC]">
+                      {label}
+                    </p>
+                    {href ? (
+                      <a
+                        href={href}
+                        className="text-xs sm:text-sm font-bold text-white hover:text-[#F05A16] transition-colors break-all"
+                      >
+                        {value}
+                      </a>
+                    ) : (
+                      <p className="text-xs sm:text-sm font-bold text-white">{value}</p>
+                    )}
+                  </div>
                 </div>
-                <div className="min-w-0">
-                  <p className="text-[11px] font-mono uppercase tracking-wider text-[#C2B5AC]">
-                    {label}
-                  </p>
-                  {href ? (
-                    <a
-                      href={href}
-                      className="text-sm font-bold text-white hover:text-[#F05A16] transition-colors break-all"
-                    >
-                      {value}
-                    </a>
-                  ) : (
-                    <p className="text-sm font-bold text-white">{value}</p>
-                  )}
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
 
-            <div className="pt-2 flex flex-wrap gap-3">
+            <div className="pt-1 flex gap-2.5">
               <a
                 href={personalInfo.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 min-w-[140px] p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#F05A16] transition-colors flex items-center justify-between text-xs font-bold"
+                className="flex-1 p-3 rounded-xl sm:rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#F05A16] transition-colors flex items-center justify-between text-xs font-bold"
               >
                 <span className="inline-flex items-center gap-2">
-                  <FiLinkedin size={16} className="text-[#F05A16]" />
+                  <FiLinkedin size={15} className="text-[#F05A16]" />
                   LinkedIn
                 </span>
                 <FiArrowUpRight size={14} className="text-[#C2B5AC]" />
@@ -227,10 +226,10 @@ export default function Contact({ selectedProjectType }) {
                 href={personalInfo.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 min-w-[140px] p-3.5 rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#F05A16] transition-colors flex items-center justify-between text-xs font-bold"
+                className="flex-1 p-3 rounded-xl sm:rounded-2xl bg-white/[0.04] border border-white/10 hover:border-[#F05A16] transition-colors flex items-center justify-between text-xs font-bold"
               >
                 <span className="inline-flex items-center gap-2">
-                  <FiGithub size={16} className="text-[#F05A16]" />
+                  <FiGithub size={15} className="text-[#F05A16]" />
                   GitHub
                 </span>
                 <FiArrowUpRight size={14} className="text-[#C2B5AC]" />
@@ -242,10 +241,10 @@ export default function Contact({ selectedProjectType }) {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="p-6 sm:p-7 rounded-3xl bg-white/[0.04] border border-white/12 space-y-5"
+              className="p-4 sm:p-7 rounded-2xl sm:rounded-3xl bg-white/[0.04] border border-white/12 space-y-4"
             >
               <div>
-                <h3 className="font-display text-xl font-bold text-white mb-0.5">
+                <h3 className="font-display text-lg sm:text-xl font-bold text-white mb-0.5">
                   Start a Project Inquiry
                 </h3>
                 <p className="text-xs text-[#C2B5AC]">
@@ -257,7 +256,7 @@ export default function Contact({ selectedProjectType }) {
                 <span className="text-[11px] font-mono text-[#C2B5AC] font-bold uppercase tracking-wider block mb-2">
                   Project Type
                 </span>
-                <div className="flex flex-wrap gap-2" role="radiogroup" aria-label="Project Type">
+                <div className="flex flex-wrap gap-1.5 sm:gap-2" role="radiogroup" aria-label="Project Type">
                   {projectTypes.map((type) => {
                     const selected = form.projectType === type;
                     return (
@@ -267,7 +266,7 @@ export default function Contact({ selectedProjectType }) {
                         role="radio"
                         aria-checked={selected}
                         onClick={() => setForm((prev) => ({ ...prev, projectType: type }))}
-                        className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border ${
+                        className={`px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all border ${
                           selected
                             ? 'bg-[#F05A16] text-white border-[#F05A16] shadow-sm'
                             : 'bg-white/[0.04] text-[#E8DED1] border-white/12 hover:border-[#F05A16]/60'
@@ -280,11 +279,11 @@ export default function Contact({ selectedProjectType }) {
                 </div>
               </div>
 
-              <div className="grid sm:grid-cols-2 gap-4">
+              <div className="grid sm:grid-cols-2 gap-3.5">
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="text-[11px] font-mono text-[#C2B5AC] font-bold uppercase tracking-wider block mb-1.5"
+                    className="text-[11px] font-mono text-[#C2B5AC] font-bold uppercase tracking-wider block mb-1"
                   >
                     Your Name
                   </label>
@@ -295,7 +294,7 @@ export default function Contact({ selectedProjectType }) {
                     placeholder="Your full name"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="w-full bg-[#180E0A] border border-white/15 rounded-xl px-4 py-2.5 text-[#F5F0E8] text-sm outline-none focus:border-[#F05A16] transition-colors"
+                    className="w-full bg-[#180E0A] border border-white/15 rounded-xl px-3.5 py-2.5 text-[#F5F0E8] text-sm outline-none focus:border-[#F05A16] transition-colors"
                   />
                   {errors.name && <p className="text-red-400 text-xs mt-1">{errors.name}</p>}
                 </div>
@@ -303,7 +302,7 @@ export default function Contact({ selectedProjectType }) {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="text-[11px] font-mono text-[#C2B5AC] font-bold uppercase tracking-wider block mb-1.5"
+                    className="text-[11px] font-mono text-[#C2B5AC] font-bold uppercase tracking-wider block mb-1"
                   >
                     Email Address
                   </label>
@@ -314,7 +313,7 @@ export default function Contact({ selectedProjectType }) {
                     placeholder="you@company.com"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    className="w-full bg-[#180E0A] border border-white/15 rounded-xl px-4 py-2.5 text-[#F5F0E8] text-sm outline-none focus:border-[#F05A16] transition-colors"
+                    className="w-full bg-[#180E0A] border border-white/15 rounded-xl px-3.5 py-2.5 text-[#F5F0E8] text-sm outline-none focus:border-[#F05A16] transition-colors"
                   />
                   {errors.email && <p className="text-red-400 text-xs mt-1">{errors.email}</p>}
                 </div>
@@ -323,7 +322,7 @@ export default function Contact({ selectedProjectType }) {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="text-[11px] font-mono text-[#C2B5AC] font-bold uppercase tracking-wider block mb-1.5"
+                  className="text-[11px] font-mono text-[#C2B5AC] font-bold uppercase tracking-wider block mb-1"
                 >
                   Project Details
                 </label>
@@ -334,40 +333,40 @@ export default function Contact({ selectedProjectType }) {
                   placeholder="Tell me about your goals, timeline, or features..."
                   value={form.message}
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  className="w-full bg-[#180E0A] border border-white/15 rounded-xl px-4 py-2.5 text-[#F5F0E8] text-sm outline-none focus:border-[#F05A16] transition-colors resize-none"
+                  className="w-full bg-[#180E0A] border border-white/15 rounded-xl px-3.5 py-2.5 text-[#F5F0E8] text-sm outline-none focus:border-[#F05A16] transition-colors resize-none"
                 />
                 {errors.message && <p className="text-red-400 text-xs mt-1">{errors.message}</p>}
               </div>
 
               {status === 'success' && (
-                <div className="p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm flex items-center gap-2.5">
-                  <FiCheckCircle size={17} className="shrink-0" />
+                <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm flex items-center gap-2">
+                  <FiCheckCircle size={16} className="shrink-0" />
                   <span>Your inquiry was delivered via FormSubmit. Thank you — I'll reply shortly.</span>
                 </div>
               )}
 
               {status === 'error' && (
-                <div className="p-4 rounded-xl bg-[#F05A16]/15 border border-[#F05A16]/40 text-[#F5F0E8] text-xs sm:text-sm space-y-2.5">
-                  <div className="flex items-start gap-2.5">
-                    <FiAlertCircle size={17} className="text-[#F05A16] shrink-0 mt-0.5" />
+                <div className="p-3.5 rounded-xl bg-[#F05A16]/15 border border-[#F05A16]/40 text-[#F5F0E8] text-xs space-y-2">
+                  <div className="flex items-start gap-2">
+                    <FiAlertCircle size={16} className="text-[#F05A16] shrink-0 mt-0.5" />
                     <span>
-                      The automated FormSubmit endpoint could not confirm delivery right now (first-time FormSubmit activation or network block). Please send directly via Email or WhatsApp:
+                      Automated FormSubmit delivery could not be confirmed right now. Please reach out directly via Email or WhatsApp:
                     </span>
                   </div>
                   <div className="flex flex-wrap gap-2 pl-6">
                     <a
                       href={buildMailtoHref()}
-                      className="px-3.5 py-1.5 rounded-full bg-[#F05A16] text-white text-xs font-bold hover:bg-[#D94B0B] transition-colors"
+                      className="px-3 py-1.5 rounded-full bg-[#F05A16] text-white text-xs font-bold hover:bg-[#D94B0B] transition-colors"
                     >
-                      Open in Email App
+                      Open Email App
                     </a>
                     <a
                       href={personalInfo.whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3.5 py-1.5 rounded-full bg-white/10 text-white text-xs font-bold hover:bg-white/20 transition-colors"
+                      className="px-3 py-1.5 rounded-full bg-white/10 text-white text-xs font-bold hover:bg-white/20 transition-colors"
                     >
-                      Message on WhatsApp
+                      WhatsApp
                     </a>
                   </div>
                 </div>
@@ -376,7 +375,7 @@ export default function Contact({ selectedProjectType }) {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="btn-accent w-full text-xs sm:text-sm uppercase tracking-wider py-3.5 disabled:opacity-70"
+                className="btn-accent w-full text-xs sm:text-sm uppercase tracking-wider py-3 disabled:opacity-70"
               >
                 {isSubmitting ? (
                   <>

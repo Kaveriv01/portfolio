@@ -51,37 +51,37 @@ export default function Hero() {
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="pt-24 sm:pt-28 pb-10 sm:pb-14 relative overflow-hidden"
+      className="pt-20 sm:pt-28 pb-8 sm:pb-14 relative overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-6">
-        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+        <div className="grid lg:grid-cols-12 gap-7 lg:gap-10 items-center">
           {/* Left Editorial Column */}
           <div className="lg:col-span-6 z-10">
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45 }}
-              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#21140E] border border-[#21140E]/12 dark:border-[#F5F0E8]/15 shadow-sm mb-4"
+              transition={{ duration: 0.4 }}
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-[#21140E] border border-[#21140E]/12 dark:border-[#F5F0E8]/15 shadow-sm mb-3 sm:mb-4"
             >
-              <span className="relative flex h-2.5 w-2.5">
+              <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
-              <span className="text-xs font-semibold text-[#21140E] dark:text-[#F5F0E8]">
+              <span className="text-[11px] sm:text-xs font-semibold text-[#21140E] dark:text-[#F5F0E8]">
                 {personalInfo.availability}
               </span>
             </motion.div>
 
             <motion.p
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, delay: 0.08 }}
-              className="text-xs font-mono uppercase tracking-[0.14em] text-[#F05A16] font-bold mb-3"
+              transition={{ duration: 0.4, delay: 0.06 }}
+              className="text-[11px] sm:text-xs font-mono uppercase tracking-[0.12em] text-[#F05A16] font-bold mb-2.5 leading-snug"
             >
               {personalInfo.title}
             </motion.p>
 
-            <h1 className="font-display text-4xl sm:text-5xl xl:text-[3.55rem] font-bold tracking-[-0.03em] leading-[1.06] text-[#21140E] dark:text-[#F5F0E8] mb-5">
+            <h1 className="font-display text-[2rem] sm:text-5xl xl:text-[3.55rem] font-bold tracking-[-0.03em] leading-[1.08] text-[#21140E] dark:text-[#F5F0E8] mb-4 sm:mb-5">
               {headlineLines.map((line, idx) => (
                 <span key={line} className="block overflow-hidden pb-0.5">
                   <motion.span
@@ -89,8 +89,8 @@ export default function Hero() {
                     initial={shouldReduceMotion ? false : { y: '105%', opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{
-                      duration: 0.6,
-                      delay: 0.12 + idx * 0.1,
+                      duration: 0.55,
+                      delay: 0.1 + idx * 0.08,
                       ease: [0.22, 1, 0.36, 1],
                     }}
                   >
@@ -107,33 +107,33 @@ export default function Hero() {
             </h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.42 }}
-              className="text-sm sm:text-base text-[#5E4E45] dark:text-[#C2B5AC] max-w-xl leading-relaxed mb-6"
+              transition={{ duration: 0.45, delay: 0.32 }}
+              className="text-sm sm:text-base text-[#5E4E45] dark:text-[#C2B5AC] max-w-xl leading-relaxed mb-5 sm:mb-6"
             >
               I'm Kaveri, a Full Stack Developer crafting modern, scalable and conversion-focused digital experiences using MERN Stack, modern web technologies and AI-powered development.
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.52 }}
-              className="flex flex-wrap items-center gap-3 mb-7"
+              transition={{ duration: 0.45, delay: 0.4 }}
+              className="flex flex-wrap items-center gap-2.5 sm:gap-3 mb-5 sm:mb-7"
             >
               <MagneticButton
                 type="button"
                 onClick={() => scrollTo('projects')}
-                className="btn-accent text-sm px-6 py-3"
+                className="btn-accent text-xs sm:text-sm px-5 py-2.5 sm:px-6 sm:py-3"
               >
                 <span>Explore My Work</span>
-                <FiArrowUpRight size={17} />
+                <FiArrowUpRight size={16} />
               </MagneticButton>
 
               <MagneticButton
                 type="button"
                 onClick={() => scrollTo('contact')}
-                className="btn-dark text-sm px-6 py-3"
+                className="btn-dark text-xs sm:text-sm px-5 py-2.5 sm:px-6 sm:py-3"
               >
                 <span>Let's Build Together</span>
               </MagneticButton>
@@ -142,8 +142,8 @@ export default function Hero() {
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.62 }}
-              className="flex flex-wrap items-center gap-4 pt-5 border-t border-[#21140E]/12 dark:border-[#F5F0E8]/12"
+              transition={{ duration: 0.45, delay: 0.48 }}
+              className="flex flex-wrap items-center gap-3 sm:gap-4 pt-4 border-t border-[#21140E]/12 dark:border-[#F5F0E8]/12"
             >
               <div className="flex items-center gap-2">
                 <a
@@ -153,7 +153,7 @@ export default function Hero() {
                   aria-label="GitHub profile"
                   className="w-9 h-9 rounded-full bg-white dark:bg-[#21140E] border border-[#21140E]/12 dark:border-[#F5F0E8]/15 flex items-center justify-center text-[#21140E] dark:text-[#F5F0E8] hover:border-[#F05A16] hover:text-[#F05A16] transition-colors"
                 >
-                  <FiGithub size={16} />
+                  <FiGithub size={15} />
                 </a>
                 <a
                   href={personalInfo.linkedin}
@@ -162,30 +162,59 @@ export default function Hero() {
                   aria-label="LinkedIn profile"
                   className="w-9 h-9 rounded-full bg-white dark:bg-[#21140E] border border-[#21140E]/12 dark:border-[#F5F0E8]/15 flex items-center justify-center text-[#21140E] dark:text-[#F5F0E8] hover:border-[#F05A16] hover:text-[#F05A16] transition-colors"
                 >
-                  <FiLinkedin size={16} />
+                  <FiLinkedin size={15} />
                 </a>
                 <a
                   href={`mailto:${personalInfo.email}`}
                   aria-label="Send email to Kaveri"
                   className="w-9 h-9 rounded-full bg-white dark:bg-[#21140E] border border-[#21140E]/12 dark:border-[#F5F0E8]/15 flex items-center justify-center text-[#21140E] dark:text-[#F5F0E8] hover:border-[#F05A16] hover:text-[#F05A16] transition-colors"
                 >
-                  <FiMail size={16} />
+                  <FiMail size={15} />
                 </a>
               </div>
 
               <span className="hidden sm:inline-block h-4 w-px bg-[#21140E]/15 dark:bg-[#F5F0E8]/15" />
 
-              <p className="text-xs font-medium text-[#5E4E45] dark:text-[#C2B5AC]">
+              <p className="text-[11px] sm:text-xs font-medium text-[#5E4E45] dark:text-[#C2B5AC]">
                 MERN Stack <span className="text-[#F05A16] mx-1">•</span> WordPress &amp; Shopify{' '}
                 <span className="text-[#F05A16] mx-1">•</span> .NET &amp; Oracle
               </p>
             </motion.div>
           </div>
 
-          {/* Right Visual Column: Portrait + 3D Floating Browser Mockups */}
+          {/* Right Visual Column */}
           <div className="lg:col-span-6 relative flex items-center justify-center">
+            {/* Compact Mobile Portrait Card (Light & Clear) */}
+            <div className="sm:hidden w-full flex items-center gap-4 p-3.5 rounded-2xl bg-white dark:bg-[#281912] border border-[#21140E]/12 dark:border-[#F5F0E8]/12 shadow-sm">
+              <div className="w-20 h-24 rounded-xl overflow-hidden shrink-0 border-2 border-[#21140E] dark:border-[#F5F0E8]/20 bg-[#21140E]">
+                <img
+                  src={personalInfo.profilePhoto}
+                  alt={personalInfo.name}
+                  fetchPriority="high"
+                  className="w-full h-full object-cover object-top"
+                />
+              </div>
+              <div className="min-w-0">
+                <p className="font-display text-base font-bold text-[#21140E] dark:text-[#F5F0E8]">
+                  {personalInfo.fullName}
+                </p>
+                <p className="text-xs text-[#5E4E45] dark:text-[#C2B5AC] mt-0.5 leading-snug">
+                  Full Stack &amp; MERN Developer building scalable apps, storefronts, and AI workflows.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => scrollTo('about')}
+                  className="mt-2 text-xs font-bold text-[#F05A16] inline-flex items-center gap-1"
+                >
+                  <span>About Me</span>
+                  <FiArrowUpRight size={13} />
+                </button>
+              </div>
+            </div>
+
+            {/* Desktop / Tablet 3D Layered Showcase */}
             <div
-              className="relative w-full max-w-[540px] min-h-[340px] sm:min-h-[430px] flex items-center justify-center"
+              className="hidden sm:flex relative w-full max-w-[540px] min-h-[420px] items-center justify-center"
               style={{ perspective: '1200px' }}
             >
               <div className="absolute inset-x-6 top-4 bottom-4 rounded-[2rem] bg-[#E8DED1] dark:bg-[#281912] border border-[#21140E]/10 dark:border-[#F5F0E8]/10" />
@@ -199,7 +228,7 @@ export default function Hero() {
                     ? undefined
                     : { x: portraitX, y: portraitY, rotateX, rotateY }
                 }
-                className="relative z-20 w-[235px] sm:w-[270px] aspect-[4/5] rounded-[1.5rem] overflow-hidden border-[3px] border-[#21140E] dark:border-[#F5F0E8]/25 bg-[#21140E] shadow-editorial"
+                className="relative z-20 w-[265px] aspect-[4/5] rounded-[1.5rem] overflow-hidden border-[3px] border-[#21140E] dark:border-[#F5F0E8]/25 bg-[#21140E] shadow-editorial"
               >
                 <img
                   src={personalInfo.profilePhoto}
@@ -227,7 +256,7 @@ export default function Hero() {
                     : { x: mockupOneX, y: mockupOneY, transformStyle: 'preserve-3d' }
                 }
                 whileHover={shouldReduceMotion ? undefined : { y: -6, scale: 1.02 }}
-                className="hidden sm:block absolute -left-2 lg:-left-3 top-2 z-30 w-[215px] rounded-2xl overflow-hidden bg-white dark:bg-[#21140E] border border-[#21140E]/15 dark:border-[#F5F0E8]/15 shadow-editorial group"
+                className="absolute -left-2 lg:-left-3 top-2 z-30 w-[215px] rounded-2xl overflow-hidden bg-white dark:bg-[#21140E] border border-[#21140E]/15 dark:border-[#F5F0E8]/15 shadow-editorial group"
               >
                 <div className="bg-[#21140E] px-3 py-2 flex items-center justify-between border-b border-white/10">
                   <div className="flex items-center gap-1">
@@ -267,7 +296,7 @@ export default function Hero() {
                     : { x: mockupTwoX, y: mockupTwoY, transformStyle: 'preserve-3d' }
                 }
                 whileHover={shouldReduceMotion ? undefined : { y: -6, scale: 1.02 }}
-                className="hidden sm:block absolute -right-2 lg:-right-3 bottom-2 z-30 w-[220px] rounded-2xl overflow-hidden bg-white dark:bg-[#21140E] border border-[#21140E]/15 dark:border-[#F5F0E8]/15 shadow-editorial group"
+                className="absolute -right-2 lg:-right-3 bottom-2 z-30 w-[220px] rounded-2xl overflow-hidden bg-white dark:bg-[#21140E] border border-[#21140E]/15 dark:border-[#F5F0E8]/15 shadow-editorial group"
               >
                 <div className="bg-[#21140E] px-3 py-2 flex items-center justify-between border-b border-white/10">
                   <div className="flex items-center gap-1">
@@ -318,32 +347,6 @@ export default function Hero() {
               </motion.a>
             </div>
           </div>
-        </div>
-
-        {/* Mobile Project Browser Strip */}
-        <div className="grid grid-cols-2 gap-3 mt-6 sm:hidden">
-          <a
-            href="https://jodo-tau.vercel.app/shop"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-xl overflow-hidden bg-white dark:bg-[#21140E] border border-[#21140E]/12 dark:border-[#F5F0E8]/15 shadow-sm"
-          >
-            <div className="bg-[#21140E] px-2.5 py-1.5 text-[10px] font-mono text-[#F5F0E8]/80 truncate">
-              jodo-tau.vercel.app/shop
-            </div>
-            <img src="/images/jodo-home.png" alt="Jodo Shop" className="w-full aspect-[16/10] object-cover object-top" />
-          </a>
-          <a
-            href="https://tarini.vercel.app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-xl overflow-hidden bg-white dark:bg-[#21140E] border border-[#21140E]/12 dark:border-[#F5F0E8]/15 shadow-sm"
-          >
-            <div className="bg-[#21140E] px-2.5 py-1.5 text-[10px] font-mono text-[#F5F0E8]/80 truncate">
-              tarini.vercel.app
-            </div>
-            <img src="/images/tarini-hero.png" alt="Tarini Jewellery" className="w-full aspect-[16/10] object-cover object-top" />
-          </a>
         </div>
       </div>
     </section>
