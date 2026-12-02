@@ -1,186 +1,360 @@
 // src/components/Hero.jsx
-import { motion } from 'framer-motion';
-import { Play, ArrowUpRight, Star } from 'lucide-react';
+import { useRef } from 'react';
+import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight, Mail, ExternalLink } from 'lucide-react';
+import { FiGithub, FiLinkedin } from 'react-icons/fi';
 import personalInfo from '../data/personalInfo';
+import MagneticButton from './MagneticButton';
 
-const skillsPills = [
-  'Frontend',
-  'Backend',
-  'MERN Stack',
-  'Website Development',
-  'Custom Solutions',
-];
-
-const marqueeItems = [
-  'Website Design',
-  'MERN Stack',
-  'Web Development',
-  'API Integrations',
-  'Database Architecture',
-  'Performance Optimization',
+const headlineLines = [
+  'Building Digital',
+  'Experiences That',
+  'Move Businesses Forward.',
 ];
 
 export default function Hero() {
+  const containerRef = useRef(null);
+  const shouldReduceMotion = useReducedMotion();
+
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const smoothX = useSpring(mouseX, { stiffness: 120, damping: 20 });
+  const smoothY = useSpring(mouseY, { stiffness: 120, damping: 20 });
+
+  const portraitX = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
+  const portraitY = useTransform(smoothY, [-0.5, 0.5], [-8, 8]);
+  const mockupOneX = useTransform(smoothX, [-0.5, 0.5], [16, -16]);
+  const mockupOneY = useTransform(smoothY, [-0.5, 0.5], [12, -12]);
+  const mockupTwoX = useTransform(smoothX, [-0.5, 0.5], [-14, 14]);
+  const mockupTwoY = useTransform(smoothY, [-0.5, 0.5], [-12, 12]);
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-4, 4]);
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], [4, -4]);
+
+  const handleMouseMove = (e) => {
+    if (shouldReduceMotion || !containerRef.current) return;
+    const rect = containerRef.current.getBoundingClientRect();
+    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
+    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
   const scrollTo = (id) => {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section id="home" className="pt-28 md:pt-36 pb-12 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="grid lg:grid-cols-12 gap-8 items-center">
-          {/* Left Hero Column */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-7 z-10"
-          >
-            {/* Tagline */}
-            <div className="inline-flex items-center gap-2 mb-4">
-              <span className="text-xs uppercase font-extrabold tracking-widest text-[#ea580c]">
-                MERN STACK DEVELOPER &amp; FULL STACK ENGINEER
+    <section
+      id="home"
+      ref={containerRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      className="pt-28 sm:pt-32 lg:pt-36 pb-16 sm:pb-20 relative overflow-hidden"
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-6">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left Editorial Column */}
+          <div className="lg:col-span-6 xl:col-span-6 z-10">
+            {/* Availability Indicator */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white dark:bg-[#21140E] border border-[#21140E]/12 dark:border-[#F5F0E8]/15 shadow-sm mb-6"
+            >
+              <span className="relative flex h-2.5 w-2.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
               </span>
-            </div>
+              <span className="text-xs font-semibold text-[#21140E] dark:text-[#F5F0E8]">
+                {personalInfo.availability}
+              </span>
+            </motion.div>
 
-            {/* Main Title */}
-            <h1 className="text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-[1.08] text-[#1e130c] dark:text-white mb-6">
-              I Build <br />
-              <span className="text-[#ea580c] relative inline-block">
-                Websites
-                {/* Hand-drawn style decorative underline */}
-                <svg className="absolute -bottom-2 left-0 w-full" height="8" viewBox="0 0 100 8" fill="none">
-                  <path d="M1 5.5C25 1.5 75 1.5 99 5.5" stroke="#ea580c" strokeWidth="3" strokeLinecap="round" />
-                </svg>
-              </span>{' '}
-              <br />
-              That Perform.
+            {/* Role Subtitle */}
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: 0.08 }}
+              className="text-xs font-mono uppercase tracking-[0.16em] text-[#F05A16] font-bold mb-4"
+            >
+              {personalInfo.title}
+            </motion.p>
+
+            {/* Staggered Expressive Headline */}
+            <h1 className="font-display text-4xl sm:text-5xl xl:text-[3.75rem] font-bold tracking-[-0.03em] leading-[1.06] text-[#21140E] dark:text-[#F5F0E8] mb-6">
+              {headlineLines.map((line, idx) => (
+                <span key={line} className="block overflow-hidden pb-1">
+                  <motion.span
+                    className="block"
+                    initial={shouldReduceMotion ? false : { y: '105%', opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    transition={{
+                      duration: 0.6,
+                      delay: 0.12 + idx * 0.1,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    {idx === 2 ? (
+                      <>
+                        Move{' '}
+                        <span className="text-[#F05A16]">Businesses</span>{' '}
+                        Forward.
+                      </>
+                    ) : (
+                      line
+                    )}
+                  </motion.span>
+                </span>
+              ))}
             </h1>
 
-            {/* Subtext */}
-            <p className="text-base sm:text-lg text-[#6b5c52] dark:text-[#a8988d] max-w-lg leading-relaxed mb-8">
-              Clean code, modern design, and scalable full-stack solutions that help businesses grow, stand out, and make an impact.
-            </p>
+            {/* Supporting Description */}
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.42 }}
+              className="text-base sm:text-lg text-[#5E4E45] dark:text-[#C2B5AC] max-w-xl leading-relaxed mb-8"
+            >
+              I'm Kaveri, a Full Stack Developer crafting modern, scalable and conversion-focused digital experiences using MERN Stack, modern web technologies and AI-powered development.
+            </motion.p>
 
-            {/* CTA Buttons */}
-            <div className="flex flex-wrap items-center gap-4 mb-10">
-              <button
+            {/* CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.52 }}
+              className="flex flex-wrap items-center gap-3.5 mb-9"
+            >
+              <MagneticButton
+                type="button"
                 onClick={() => scrollTo('projects')}
-                className="btn-dark text-xs sm:text-sm uppercase tracking-wider font-bold py-3.5 px-7"
+                className="btn-accent text-sm px-7 py-3.5"
               >
-                <span>Portfolio</span>
-                <ArrowUpRight size={16} />
-              </button>
+                <span>Explore My Work</span>
+                <ArrowUpRight size={17} />
+              </MagneticButton>
 
-              <a
-                href={personalInfo.resumeUrl}
-                download
-                className="inline-flex items-center gap-3 px-5 py-3 rounded-full text-xs sm:text-sm font-bold text-[#1e130c] dark:text-white hover:text-[#ea580c] transition-colors group"
+              <MagneticButton
+                type="button"
+                onClick={() => scrollTo('contact')}
+                className="btn-dark text-sm px-7 py-3.5"
               >
-                <div className="w-10 h-10 rounded-full border border-black/15 dark:border-white/15 flex items-center justify-center group-hover:border-[#ea580c] group-hover:bg-[#ea580c]/10 transition-colors">
-                  <Play size={14} className="ml-0.5 fill-current" />
-                </div>
-                <span>Download Resume</span>
-              </a>
-            </div>
+                <span>Let's Build Together</span>
+              </MagneticButton>
+            </motion.div>
 
-            {/* Trust Reviews Pill */}
-            <div className="flex items-center gap-4 pt-4 border-t border-black/10 dark:border-white/10 w-fit">
-              <div className="flex -space-x-2">
-                <span className="w-9 h-9 rounded-full bg-[#ea580c] text-white flex items-center justify-center text-xs font-bold ring-2 ring-white dark:ring-black">KV</span>
-                <span className="w-9 h-9 rounded-full bg-[#1e130c] text-white flex items-center justify-center text-xs font-bold ring-2 ring-white dark:ring-black">JS</span>
-                <span className="w-9 h-9 rounded-full bg-[#fb923c] text-white flex items-center justify-center text-xs font-bold ring-2 ring-white dark:ring-black">⚛</span>
+            {/* Social Links & Core Focus */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.62 }}
+              className="flex flex-wrap items-center gap-5 pt-6 border-t border-[#21140E]/12 dark:border-[#F5F0E8]/12"
+            >
+              <div className="flex items-center gap-2.5">
+                <a
+                  href={personalInfo.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile"
+                  className="w-10 h-10 rounded-full bg-white dark:bg-[#21140E] border border-[#21140E]/12 dark:border-[#F5F0E8]/15 flex items-center justify-center text-[#21140E] dark:text-[#F5F0E8] hover:border-[#F05A16] hover:text-[#F05A16] transition-colors"
+                >
+                  <FiGithub size={17} />
+                </a>
+                <a
+                  href={personalInfo.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn profile"
+                  className="w-10 h-10 rounded-full bg-white dark:bg-[#21140E] border border-[#21140E]/12 dark:border-[#F5F0E8]/15 flex items-center justify-center text-[#21140E] dark:text-[#F5F0E8] hover:border-[#F05A16] hover:text-[#F05A16] transition-colors"
+                >
+                  <FiLinkedin size={17} />
+                </a>
+                <a
+                  href={`mailto:${personalInfo.email}`}
+                  aria-label="Send email to Kaveri"
+                  className="w-10 h-10 rounded-full bg-white dark:bg-[#21140E] border border-[#21140E]/12 dark:border-[#F5F0E8]/15 flex items-center justify-center text-[#21140E] dark:text-[#F5F0E8] hover:border-[#F05A16] hover:text-[#F05A16] transition-colors"
+                >
+                  <Mail size={17} />
+                </a>
               </div>
-              <div>
-                <div className="flex items-center gap-1 text-[#ea580c]">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={13} className="fill-current" />
-                  ))}
-                  <span className="text-xs font-bold text-[#1e130c] dark:text-white ml-1">4.9 of 5</span>
-                </div>
-                <p className="text-[11px] text-[#6b5c52] dark:text-[#a8988d]">Verified Production Deliverables &amp; Code Quality</p>
-              </div>
-            </div>
-          </motion.div>
 
-          {/* Right Hero Column: Portrait & Creative Badge Elements */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="lg:col-span-5 relative flex flex-col items-center justify-center"
-          >
-            {/* Hand-drawn annotation badge */}
-            <div className="absolute -top-4 left-6 hidden sm:block z-20 text-xs font-serif italic text-[#1e130c] dark:text-white">
-              <div className="font-sans font-bold not-italic text-sm leading-tight text-[#ea580c]">
-                Design.<br />Develop.<br />Deliver.
-              </div>
-              <svg className="w-8 h-8 text-[#ea580c] mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <path d="M4 4c8 10 12 12 16 16m-6 0h6v-6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </div>
+              <span className="hidden sm:inline-block h-5 w-px bg-[#21140E]/15 dark:bg-[#F5F0E8]/15" />
 
-            {/* Circular Stamp / Starburst Badge */}
-            <div className="absolute -top-6 right-2 sm:right-6 w-20 h-20 rounded-full bg-[#1e130c] text-white dark:bg-white dark:text-[#1e130c] p-2 flex items-center justify-center text-center z-20 shadow-xl border-2 border-dashed border-[#ea580c]">
-              <div className="text-[9px] font-black uppercase tracking-widest leading-tight">
-                ★ CREATIVE <br /> DEVELOPER ★
-              </div>
-            </div>
+              <p className="text-xs font-medium text-[#5E4E45] dark:text-[#C2B5AC]">
+                MERN Stack <span className="text-[#F05A16] mx-1">•</span> WordPress &amp; Shopify{' '}
+                <span className="text-[#F05A16] mx-1">•</span> .NET &amp; Oracle
+              </p>
+            </motion.div>
+          </div>
 
-            {/* Main Image in Warm Organic Arch */}
-            <div className="relative w-full max-w-md">
-              {/* Warm organic backdrop shape */}
-              <div className="absolute inset-0 bg-[#ea580c]/15 dark:bg-[#ea580c]/20 rounded-t-[140px] rounded-b-[40px] transform -rotate-1 scale-105" />
-              <div className="relative rounded-t-[140px] rounded-b-[40px] overflow-hidden border-4 border-[#1e130c] dark:border-white/20 bg-[#fceee0] dark:bg-[#20140c] shadow-2xl aspect-[4/5]">
+          {/* Right Visual Column: Portrait + 3D Floating Browser Mockups */}
+          <div className="lg:col-span-6 xl:col-span-6 relative flex items-center justify-center">
+            <div
+              className="relative w-full max-w-[560px] min-h-[420px] sm:min-h-[500px] flex items-center justify-center"
+              style={{ perspective: '1200px' }}
+            >
+              {/* Soft Sand Backdrop Card */}
+              <div className="absolute inset-x-6 top-6 bottom-6 rounded-[2rem] bg-[#E8DED1] dark:bg-[#281912] border border-[#21140E]/10 dark:border-[#F5F0E8]/10" />
+
+              {/* Center Portrait Frame */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.65, delay: 0.18 }}
+                style={
+                  shouldReduceMotion
+                    ? undefined
+                    : { x: portraitX, y: portraitY, rotateX, rotateY }
+                }
+                className="relative z-20 w-[250px] sm:w-[290px] aspect-[4/5] rounded-[1.75rem] overflow-hidden border-[3px] border-[#21140E] dark:border-[#F5F0E8]/25 bg-[#21140E] shadow-editorial"
+              >
                 <img
                   src={personalInfo.profilePhoto}
                   alt={personalInfo.name}
-                  className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-700"
+                  fetchPriority="high"
+                  className="w-full h-full object-cover object-top"
                 />
-              </div>
-
-              {/* Floating Testimonial Quote Bubble */}
-              <motion.div
-                initial={{ opacity: 0, y: 15 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-                className="absolute -right-4 top-1/2 transform -translate-y-1/2 hidden md:block bg-white dark:bg-[#1e130c] p-4 rounded-2xl shadow-xl border border-black/10 dark:border-white/10 max-w-[170px] z-20"
-              >
-                <span className="text-3xl text-[#ea580c] font-serif leading-none">“</span>
-                <p className="text-[11px] font-bold text-[#1e130c] dark:text-white leading-snug">
-                  Highly Professional Web Developer with Great Problem Solving!
-                </p>
+                <div className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-[#21140E]/95 via-[#21140E]/60 to-transparent">
+                  <p className="font-display text-sm font-bold text-[#F5F0E8]">Kaveri Valve</p>
+                  <p className="text-[11px] text-[#F5F0E8]/80 font-mono">Full Stack Developer</p>
+                </div>
               </motion.div>
 
-              {/* Floating Skill Badges Cluster */}
-              <div className="absolute -bottom-4 right-2 sm:right-4 flex flex-wrap gap-1.5 max-w-[280px] z-20 justify-end">
-                {skillsPills.map((pill, i) => (
-                  <span
-                    key={pill}
-                    className={`px-3 py-1 rounded-full text-xs font-bold shadow-md ${
-                      i === 1 || i === 4
-                        ? 'bg-[#ea580c] text-white'
-                        : 'bg-white dark:bg-[#1e130c] text-[#1e130c] dark:text-white border border-black/10 dark:border-white/10'
-                    }`}
-                  >
-                    {pill}
+              {/* Floating 3D Browser Window 1 — JODO Live App (Top Left) */}
+              <motion.a
+                href="https://jodo-tau.vercel.app/shop"
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, x: -24, y: -12 }}
+                animate={{ opacity: 1, x: 0, y: 0 }}
+                transition={{ duration: 0.65, delay: 0.35 }}
+                style={
+                  shouldReduceMotion
+                    ? undefined
+                    : { x: mockupOneX, y: mockupOneY, transformStyle: 'preserve-3d' }
+                }
+                whileHover={shouldReduceMotion ? undefined : { y: -6, scale: 1.02 }}
+                className="hidden sm:block absolute -left-2 lg:-left-4 top-2 z-30 w-[230px] rounded-2xl overflow-hidden bg-white dark:bg-[#21140E] border border-[#21140E]/15 dark:border-[#F5F0E8]/15 shadow-editorial group"
+              >
+                <div className="bg-[#21140E] px-3 py-2 flex items-center justify-between border-b border-white/10">
+                  <div className="flex items-center gap-1">
+                    <span className="w-2 h-2 rounded-full bg-[#F05A16]" />
+                    <span className="w-2 h-2 rounded-full bg-[#E8DED1]/40" />
+                    <span className="w-2 h-2 rounded-full bg-[#E8DED1]/40" />
+                  </div>
+                  <span className="text-[10px] font-mono text-[#F5F0E8]/80 truncate max-w-[130px]">
+                    jodo-tau.vercel.app/shop
                   </span>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </div>
+                  <ExternalLink size={11} className="text-[#F05A16]" />
+                </div>
+                <div className="aspect-[16/10] bg-[#F5F0E8] overflow-hidden">
+                  <img
+                    src="/images/jodo-home.png"
+                    alt="Jodo E-commerce Platform preview"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="px-3 py-2 flex items-center justify-between bg-white dark:bg-[#281912]">
+                  <span className="text-[11px] font-bold text-[#21140E] dark:text-[#F5F0E8]">Jodo Shop</span>
+                  <span className="text-[10px] font-mono text-[#F05A16] font-semibold">MERN</span>
+                </div>
+              </motion.a>
 
-      {/* Marquee Ticker Bar (Website Design ✦ Dashboard ✦ Web Development) */}
-      <div className="mt-16 bg-[#1e130c] text-white py-4 overflow-hidden border-y border-[#2a1a11]">
-        <div className="flex items-center gap-8 whitespace-nowrap animate-marquee">
-          {[...marqueeItems, ...marqueeItems, ...marqueeItems].map((item, i) => (
-            <div key={i} className="flex items-center gap-8 text-xs sm:text-sm font-bold uppercase tracking-widest text-[#fbf7f2]/90">
-              <span>{item}</span>
-              <span className="text-[#ea580c] text-base">✦</span>
+              {/* Floating 3D Browser Window 2 — TARINI Storefront (Bottom Right) */}
+              <motion.a
+                href="https://tarini.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, x: 24, y: 12 }}
+                animate={{ opacity: 1, x: 0, y: 0 }}
+                transition={{ duration: 0.65, delay: 0.45 }}
+                style={
+                  shouldReduceMotion
+                    ? undefined
+                    : { x: mockupTwoX, y: mockupTwoY, transformStyle: 'preserve-3d' }
+                }
+                whileHover={shouldReduceMotion ? undefined : { y: -6, scale: 1.02 }}
+                className="hidden sm:block absolute -right-2 lg:-right-4 bottom-2 z-30 w-[235px] rounded-2xl overflow-hidden bg-white dark:bg-[#21140E] border border-[#21140E]/15 dark:border-[#F5F0E8]/15 shadow-editorial group"
+              >
+                <div className="bg-[#21140E] px-3 py-2 flex items-center justify-between border-b border-white/10">
+                  <div className="flex items-center gap-1">
+                    <span className="w-2 h-2 rounded-full bg-[#F05A16]" />
+                    <span className="w-2 h-2 rounded-full bg-[#E8DED1]/40" />
+                    <span className="w-2 h-2 rounded-full bg-[#E8DED1]/40" />
+                  </div>
+                  <span className="text-[10px] font-mono text-[#F5F0E8]/80 truncate max-w-[130px]">
+                    tarini.vercel.app
+                  </span>
+                  <ExternalLink size={11} className="text-[#F05A16]" />
+                </div>
+                <div className="aspect-[16/10] bg-[#E8DED1] overflow-hidden">
+                  <img
+                    src="/images/tarini-hero.png"
+                    alt="Tarini Jewellery E-commerce preview"
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+                <div className="px-3 py-2 flex items-center justify-between bg-white dark:bg-[#281912]">
+                  <span className="text-[11px] font-bold text-[#21140E] dark:text-[#F5F0E8]">Tarini Jewellery</span>
+                  <span className="text-[10px] font-mono text-[#F05A16] font-semibold">Marketplace</span>
+                </div>
+              </motion.a>
+
+              {/* Floating 3D Browser Window 3 — Venzo Wood CRM (Top Right subtle depth) */}
+              <motion.a
+                href="https://venzowoodcrm.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                initial={{ opacity: 0, y: -14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.65, delay: 0.55 }}
+                whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+                className="hidden md:flex absolute right-0 top-10 z-10 w-[180px] rounded-xl overflow-hidden bg-white dark:bg-[#281912] border border-[#21140E]/12 dark:border-[#F5F0E8]/15 shadow-lg flex-col"
+              >
+                <div className="bg-[#21140E] px-2.5 py-1.5 flex items-center justify-between">
+                  <span className="text-[9px] font-mono text-[#F5F0E8]/75 truncate">venzowoodcrm.vercel.app</span>
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+                </div>
+                <div className="h-20 bg-[#F5F0E8] flex items-center justify-center p-2">
+                  <img
+                    src="/images/venzo-banner.png"
+                    alt="Venzo Wood CRM"
+                    className="max-h-full w-auto object-contain"
+                  />
+                </div>
+              </motion.a>
             </div>
-          ))}
+          </div>
+        </div>
+
+        {/* Mobile Project Browser Strip */}
+        <div className="grid grid-cols-2 gap-3 mt-8 sm:hidden">
+          <a
+            href="https://jodo-tau.vercel.app/shop"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-xl overflow-hidden bg-white dark:bg-[#21140E] border border-[#21140E]/12 dark:border-[#F5F0E8]/15 shadow-sm"
+          >
+            <div className="bg-[#21140E] px-2.5 py-1.5 text-[10px] font-mono text-[#F5F0E8]/80 truncate">
+              jodo-tau.vercel.app/shop
+            </div>
+            <img src="/images/jodo-home.png" alt="Jodo Shop" className="w-full aspect-[16/10] object-cover object-top" />
+          </a>
+          <a
+            href="https://tarini.vercel.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-xl overflow-hidden bg-white dark:bg-[#21140E] border border-[#21140E]/12 dark:border-[#F5F0E8]/15 shadow-sm"
+          >
+            <div className="bg-[#21140E] px-2.5 py-1.5 text-[10px] font-mono text-[#F5F0E8]/80 truncate">
+              tarini.vercel.app
+            </div>
+            <img src="/images/tarini-hero.png" alt="Tarini Jewellery" className="w-full aspect-[16/10] object-cover object-top" />
+          </a>
         </div>
       </div>
     </section>

@@ -1,107 +1,148 @@
 /* src/index.css */
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --bg-main: #f7f3ec;
-    --bg-dark: #1e130c;
-    --text-main: #1e130c;
-    --text-muted: #6b5c52;
-    --accent-orange: #ea580c;
-    --accent-amber: #f97316;
-    --card-light: #ffffff;
-    --card-dark: #2a1a11;
+    --bg-main: #F5F0E8;
+    --bg-sand: #E8DED1;
+    --bg-espresso: #21140E;
+    --text-main: #21140E;
+    --text-muted: #5E4E45;
+    --accent-orange: #F05A16;
+    --card-surface: #FFFFFF;
+    --border-subtle: rgba(33, 20, 14, 0.1);
   }
 
   .dark {
-    --bg-main: #140d08;
-    --bg-dark: #0a0604;
-    --text-main: #fbf7f2;
-    --text-muted: #a8988d;
-    --accent-orange: #f97316;
-    --accent-amber: #fb923c;
-    --card-light: #1f150f;
-    --card-dark: #120b07;
+    --bg-main: #180E0A;
+    --bg-sand: #21140E;
+    --bg-espresso: #120A07;
+    --text-main: #F5F0E8;
+    --text-muted: #C2B5AC;
+    --accent-orange: #F05A16;
+    --card-surface: #281912;
+    --border-subtle: rgba(245, 240, 232, 0.12);
   }
 
   html {
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 
   body {
     background-color: var(--bg-main);
     color: var(--text-main);
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    transition: background-color 0.4s ease, color 0.4s ease;
-    overflow-x: hidden;
+    font-family: 'Manrope', system-ui, sans-serif;
+    transition: background-color 0.35s ease, color 0.35s ease;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Space Grotesk', system-ui, sans-serif;
   }
 
   ::-webkit-scrollbar {
-    width: 6px;
+    width: 7px;
   }
   ::-webkit-scrollbar-track {
     background: var(--bg-main);
   }
   ::-webkit-scrollbar-thumb {
-    background: var(--accent-orange);
-    border-radius: 4px;
+    background: rgba(240, 90, 22, 0.75);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #F05A16;
   }
 }
 
 @layer components {
   .btn-accent {
-    @apply px-6 py-3 rounded-full font-bold text-white transition-all duration-300 flex items-center justify-center gap-2;
-    background: linear-gradient(135deg, #ea580c, #c2410c);
-    box-shadow: 0 10px 25px -5px rgba(234, 88, 12, 0.4);
+    @apply px-6 py-3.5 rounded-full font-bold text-white transition-all duration-300 inline-flex items-center justify-center gap-2;
+    background-color: #F05A16;
+    box-shadow: 0 12px 28px -8px rgba(240, 90, 22, 0.45);
   }
 
   .btn-accent:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 14px 28px -4px rgba(234, 88, 12, 0.5);
+    background-color: #D94B0B;
+    box-shadow: 0 16px 32px -8px rgba(240, 90, 22, 0.55);
   }
 
   .btn-dark {
-    @apply px-6 py-3 rounded-full font-bold transition-all duration-300 flex items-center justify-center gap-2;
-    background-color: #1e130c;
-    color: #ffffff;
+    @apply px-6 py-3.5 rounded-full font-bold transition-all duration-300 inline-flex items-center justify-center gap-2;
+    background-color: #21140E;
+    color: #F5F0E8;
   }
 
   .btn-dark:hover {
-    background-color: #2e1e14;
-    transform: translateY(-2px);
+    background-color: #362219;
   }
 
   .dark .btn-dark {
-    background-color: #ffffff;
-    color: #1e130c;
+    background-color: #F5F0E8;
+    color: #21140E;
+  }
+
+  .dark .btn-dark:hover {
+    background-color: #FFFFFF;
   }
 
   .btn-outline-warm {
-    @apply px-5 py-2.5 rounded-full font-semibold transition-all duration-300 flex items-center justify-center gap-2;
-    border: 1.5px solid rgba(234, 88, 12, 0.4);
+    @apply px-6 py-3 rounded-full font-semibold transition-all duration-300 inline-flex items-center justify-center gap-2;
+    border: 1.5px solid rgba(33, 20, 14, 0.22);
     color: var(--text-main);
   }
 
+  .dark .btn-outline-warm {
+    border-color: rgba(245, 240, 232, 0.25);
+  }
+
   .btn-outline-warm:hover {
-    background-color: rgba(234, 88, 12, 0.1);
-    border-color: #ea580c;
+    border-color: #F05A16;
+    background-color: rgba(240, 90, 22, 0.08);
+    color: #F05A16;
   }
 
   .badge-warm {
-    @apply px-3 py-1 rounded-full text-xs font-bold transition-colors;
-    background-color: rgba(234, 88, 12, 0.12);
-    color: #c2410c;
-    border: 1px solid rgba(234, 88, 12, 0.2);
+    @apply px-3 py-1 rounded-full text-xs font-semibold transition-colors;
+    background-color: #E8DED1;
+    color: #21140E;
+    border: 1px solid rgba(33, 20, 14, 0.08);
   }
 
   .dark .badge-warm {
-    background-color: rgba(249, 115, 22, 0.2);
-    color: #fb923c;
-    border: 1px solid rgba(249, 115, 22, 0.3);
+    background-color: rgba(240, 90, 22, 0.14);
+    color: #F5F0E8;
+    border: 1px solid rgba(240, 90, 22, 0.25);
   }
 }
 
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}

@@ -1,15 +1,28 @@
 // tailwind.config.cjs
 module.exports = {
   content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
-  darkMode: 'class', // enable class strategy
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        primary: '#8b5cf6', // purple
-        accent: '#06b6d4', // cyan
+        ivory: '#F5F0E8',
+        espresso: '#21140E',
+        orange: {
+          DEFAULT: '#F05A16',
+          hover: '#D84B0B',
+        },
+        sand: '#E8DED1',
+        primary: '#F05A16',
+        accent: '#21140E',
       },
       fontFamily: {
-        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+        sans: ['"Manrope"', 'system-ui', 'sans-serif'],
+        display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
+      },
+      boxShadow: {
+        editorial: '0 20px 50px -15px rgba(33, 20, 14, 0.12)',
+        'editorial-dark': '0 24px 60px -15px rgba(0, 0, 0, 0.5)',
       },
     },
   },

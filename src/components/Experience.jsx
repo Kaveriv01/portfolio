@@ -1,67 +1,107 @@
 // src/components/Experience.jsx
 import { motion } from 'framer-motion';
+import { Briefcase } from 'lucide-react';
 import experience from '../data/experience';
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-20 max-w-7xl mx-auto px-6">
-      <div className="mb-12">
-        <div className="inline-flex items-center gap-2 mb-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#ea580c]"></span>
-          <span className="text-xs uppercase font-extrabold tracking-widest text-[#6b5c52] dark:text-[#a8988d]">
-            Career Journey
-          </span>
+    <section
+      id="experience"
+      className="py-20 sm:py-24 bg-[#E8DED1]/55 dark:bg-[#21140E]/45 border-y border-[#21140E]/10 dark:border-[#F5F0E8]/10"
+    >
+      <div className="max-w-7xl mx-auto px-5 sm:px-6">
+        <div className="mb-12">
+          <div className="inline-flex items-center gap-2 mb-3">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#F05A16]" />
+            <span className="text-xs font-mono uppercase font-bold tracking-[0.16em] text-[#5E4E45] dark:text-[#C2B5AC]">
+              Career Journey
+            </span>
+          </div>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#21140E] dark:text-[#F5F0E8]">
+            Professional <span className="text-[#F05A16]">Experience.</span>
+          </h2>
         </div>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#1e130c] dark:text-white">
-          Professional <span className="text-[#ea580c]">Experience</span>
-        </h2>
-      </div>
 
-      <div className="space-y-6">
-        {experience.map((exp, i) => (
-          <motion.div
-            key={exp.id}
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: i * 0.1 }}
-            className="p-6 md:p-8 rounded-3xl bg-white dark:bg-[#1f150f] border border-black/10 dark:border-white/10 hover:border-[#ea580c] transition-all shadow-sm hover:shadow-md"
-          >
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
-              <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <h3 className="text-lg md:text-xl font-extrabold text-[#1e130c] dark:text-white">{exp.role}</h3>
-                  {exp.current && (
-                    <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#ea580c]/15 text-[#ea580c]">
-                      Current Role
-                    </span>
-                  )}
-                </div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#ea580c]">{exp.company}</p>
-              </div>
-              <span className="text-xs font-mono font-semibold px-3 py-1 rounded-full bg-[#f7f3ec] dark:bg-[#140d08] text-[#6b5c52] dark:text-[#a8988d] border border-black/5 dark:border-white/5 w-fit">
-                {exp.duration}
-              </span>
-            </div>
+        {/* Clean Vertical Timeline */}
+        <div className="relative pl-6 sm:pl-10">
+          {/* Vertical Spine */}
+          <div
+            aria-hidden="true"
+            className="absolute left-[9px] sm:left-[15px] top-3 bottom-3 w-[2px] bg-[#21140E]/15 dark:bg-[#F5F0E8]/15"
+          />
 
-            <ul className="space-y-2 mb-5">
-              {exp.responsibilities.map((r, ri) => (
-                <li key={ri} className="text-xs sm:text-sm text-[#6b5c52] dark:text-[#d1c4b9] flex items-start gap-2.5">
-                  <span className="text-[#ea580c] font-bold mt-0.5">✦</span>
-                  <span>{r}</span>
-                </li>
-              ))}
-            </ul>
-
-            <div className="flex flex-wrap gap-1.5 pt-4 border-t border-black/5 dark:border-white/5">
-              {exp.tech.map(t => (
-                <span key={t} className="badge-warm">
-                  {t}
+          <div className="space-y-8">
+            {experience.map((exp, i) => (
+              <motion.article
+                key={exp.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.45, delay: i * 0.08 }}
+                className="relative"
+              >
+                {/* Timeline Node Marker */}
+                <span
+                  aria-hidden="true"
+                  className={`absolute -left-6 sm:-left-10 top-7 w-5 h-5 sm:w-8 sm:h-8 rounded-full flex items-center justify-center border-2 ${
+                    exp.current
+                      ? 'bg-[#F05A16] border-[#F5F0E8] dark:border-[#180E0A] text-white shadow-md'
+                      : 'bg-white dark:bg-[#281912] border-[#F05A16] text-[#F05A16]'
+                  }`}
+                >
+                  <Briefcase size={13} className="hidden sm:block" />
                 </span>
-              ))}
-            </div>
-          </motion.div>
-        ))}
+
+                <div className="p-6 md:p-8 rounded-3xl bg-white dark:bg-[#281912] border border-[#21140E]/10 dark:border-[#F5F0E8]/12 hover:border-[#F05A16] transition-all shadow-sm hover:shadow-editorial">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2.5 mb-1">
+                        <h3 className="font-display text-xl md:text-2xl font-bold text-[#21140E] dark:text-[#F5F0E8]">
+                          {exp.role}
+                        </h3>
+                        {exp.current && (
+                          <span className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] font-bold bg-[#F05A16]/12 text-[#F05A16] border border-[#F05A16]/25">
+                            <span className="w-1.5 h-1.5 rounded-full bg-[#F05A16] animate-pulse" />
+                            Current Role
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-xs sm:text-sm font-mono font-bold uppercase tracking-wider text-[#F05A16]">
+                        {exp.company}
+                      </p>
+                    </div>
+
+                    <span className="text-xs font-mono font-semibold px-3.5 py-1.5 rounded-full bg-[#F5F0E8] dark:bg-[#21140E] text-[#5E4E45] dark:text-[#C2B5AC] border border-[#21140E]/10 dark:border-[#F5F0E8]/10 w-fit">
+                      {exp.duration}
+                    </span>
+                  </div>
+
+                  <ul className="space-y-2 mb-6">
+                    {exp.responsibilities.map((r, ri) => (
+                      <li
+                        key={ri}
+                        className="text-xs sm:text-sm text-[#5E4E45] dark:text-[#C2B5AC] flex items-start gap-2.5 leading-relaxed"
+                      >
+                        <span className="text-[#F05A16] font-bold mt-0.5" aria-hidden="true">
+                          ✦
+                        </span>
+                        <span>{r}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="flex flex-wrap gap-2 pt-4 border-t border-[#21140E]/10 dark:border-white/10">
+                    {exp.tech.map((t) => (
+                      <span key={t} className="badge-warm">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );

@@ -1,146 +1,187 @@
 // src/components/Services.jsx
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Plus, Minus, CheckCircle2 } from 'lucide-react';
+import MagneticButton from './MagneticButton';
 
 const services = [
   {
-    num: '01.',
+    num: '01',
     title: 'MERN Stack Web Development',
-    tags: ['React.js', 'Node.js', 'Express.js', 'MongoDB', 'REST APIs'],
-    description:
-      'Designing & building scalable, modern, high-performance web applications focused on seamless user experiences, rock-solid security, and business growth.',
+    projectType: 'MERN Web App',
+    summary: 'End-to-end full-stack applications engineered for speed, reliability, and scale.',
+    tags: ['React.js', 'Next.js', 'Node.js', 'Express.js', 'MongoDB', 'SQL', 'REST APIs'],
+    deliverables: [
+      'Custom dashboards, CRMs, and role-based web applications',
+      'Clean REST API architecture with secure authentication & validation',
+      'MongoDB, MySQL, PostgreSQL, and Oracle-backed data workflows',
+    ],
   },
   {
-    num: '02.',
+    num: '02',
     title: 'Frontend Architecture & Responsive UI',
-    tags: ['Tailwind CSS', 'Framer Motion', 'Micro-Interactions', 'Component Design', 'Mobile-First'],
-    description:
-      'Translating UI/UX designs into pixel-perfect, accessible, and responsive user interfaces that delight users on desktop, tablet, and mobile devices.',
+    projectType: 'Frontend / UI Redesign',
+    summary: 'Editorial-grade interfaces with crisp typography, fluid motion, and mobile-first precision.',
+    tags: ['React.js', 'Next.js', 'Tailwind CSS', 'Framer Motion', 'Accessibility', 'Core Web Vitals'],
+    deliverables: [
+      'Reusable component libraries and scalable design systems',
+      'Smooth micro-interactions and accessible keyboard navigation',
+      'Pixel-accurate responsive layouts across mobile, tablet, and desktop',
+    ],
   },
   {
-    num: '03.',
-    title: 'Backend Engineering & API Integrations',
-    tags: ['RESTful APIs', 'Authentication', 'Database Optimization', 'SFTP Pipelines', 'Server Logic'],
-    description:
-      'Developing robust server-side APIs, database query optimizations (MongoDB, Oracle, SQL), and secure integrations with third-party web services.',
+    num: '03',
+    title: 'E-commerce & Business Solutions',
+    projectType: 'E-commerce / Shopify / WordPress',
+    summary: 'Conversion-focused storefronts and operational tools tailored to real business growth.',
+    tags: ['Shopify', 'WordPress', 'Custom Storefronts', 'Inventory Tracking', 'Cart & Checkout'],
+    deliverables: [
+      'Custom-coded e-commerce apps, WordPress websites, and Shopify stores',
+      'Catalog filtering, wishlist/cart experiences, and multi-branch inventory',
+      'Lead capture, inquiry pipelines, and SEO-structured landing pages',
+    ],
   },
   {
-    num: '04.',
-    title: 'Enterprise Banking & Financial Modules',
-    tags: ['CKYC Workflows', 'PAN Verification', 'eKYC', 'Batch Processing', 'Compliance'],
-    description:
-      'Professional experience engineering secure enterprise banking modules, customer onboarding pipelines, and financial database operations.',
-  },
-  {
-    num: '05.',
-    title: 'E-commerce & Custom Web Platforms',
-    tags: ['Inventory Tracking', 'Product Management', 'Cart & Wishlist', 'Order Pipelines'],
-    description:
-      'Building commercial e-commerce storefronts and custom operations platforms (JODO, Tarini, Venzo Wood CRM) tailored to business workflows.',
+    num: '04',
+    title: 'AI-Powered Development & Automation',
+    projectType: 'AI Integration & Automation',
+    summary: 'Modern AI integrations and automated workflows that accelerate delivery and cut manual effort.',
+    tags: ['AI Integrations', 'Workflow Automation', 'AI-Assisted Dev', 'API Orchestration'],
+    deliverables: [
+      'Integrating intelligent assistants, search, and content workflows into web apps',
+      'Automating repetitive business operations, notifications, and data processing',
+      'Rapid prototyping and production delivery powered by modern AI tooling',
+    ],
   },
 ];
 
-export default function Services() {
+export default function Services({ onSelectProjectType }) {
   const [activeIdx, setActiveIdx] = useState(0);
 
-  const scrollToContact = () => {
+  const handleServiceCta = (e, projectType) => {
+    e.stopPropagation();
+    if (onSelectProjectType) onSelectProjectType(projectType);
     document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
-    <section id="services" className="py-20 max-w-7xl mx-auto px-6">
+    <section id="services" className="py-20 sm:py-24 max-w-7xl mx-auto px-5 sm:px-6">
       {/* Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
         <div>
-          <div className="inline-flex items-center gap-2 mb-2">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#ea580c]"></span>
-            <span className="text-xs uppercase font-extrabold tracking-widest text-[#6b5c52] dark:text-[#a8988d]">
-              My Services &amp; Capabilities
+          <div className="inline-flex items-center gap-2 mb-3">
+            <span className="w-2.5 h-2.5 rounded-full bg-[#F05A16]" />
+            <span className="text-xs font-mono uppercase font-bold tracking-[0.16em] text-[#5E4E45] dark:text-[#C2B5AC]">
+              What I Build
             </span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#1e130c] dark:text-white">
-            How I Bring <span className="text-[#ea580c]">Ideas to Life</span>
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#21140E] dark:text-[#F5F0E8]">
+            Services Designed for <span className="text-[#F05A16]">Real Impact.</span>
           </h2>
         </div>
 
-        <button
-          onClick={scrollToContact}
-          className="btn-accent text-xs uppercase tracking-wider font-bold self-start md:self-auto"
+        <MagneticButton
+          type="button"
+          onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
+          className="btn-accent text-xs uppercase tracking-wider px-6 py-3.5 self-start md:self-auto"
         >
-          <span>Get in Touch</span>
+          <span>Start a Project</span>
           <ArrowUpRight size={15} />
-        </button>
+        </MagneticButton>
       </div>
 
-      {/* Accordion / Tabbed Services List */}
+      {/* Expandable Interactive Service Cards */}
       <div className="space-y-4">
         {services.map((item, idx) => {
           const isActive = activeIdx === idx;
           return (
             <motion.div
               key={item.num}
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.08 }}
-              onClick={() => setActiveIdx(isActive ? -1 : idx)}
-              className={`cursor-pointer rounded-2xl transition-all duration-300 border ${
+              viewport={{ once: true, margin: '-30px' }}
+              transition={{ duration: 0.4, delay: idx * 0.06 }}
+              className={`rounded-3xl transition-all duration-300 border overflow-hidden ${
                 isActive
-                  ? 'bg-[#1e130c] text-white border-[#1e130c] shadow-xl dark:bg-[#1a110a] dark:border-[#ea580c]/40'
-                  : 'bg-white dark:bg-[#1f150f] text-[#1e130c] dark:text-white border-black/10 dark:border-white/10 hover:border-[#ea580c]/50'
+                  ? 'bg-[#21140E] text-[#F5F0E8] border-[#21140E] shadow-editorial dark:border-[#F05A16]/45'
+                  : 'bg-white dark:bg-[#281912] text-[#21140E] dark:text-[#F5F0E8] border-[#21140E]/10 dark:border-[#F5F0E8]/12 hover:border-[#F05A16]'
               }`}
             >
-              <div className="p-6 md:p-8 flex items-center justify-between">
-                <div className="flex items-center gap-6 md:gap-10">
-                  <span
-                    className={`font-mono font-bold text-sm md:text-base ${
-                      isActive ? 'text-[#ea580c]' : 'text-[#ea580c]/80'
-                    }`}
-                  >
+              <button
+                type="button"
+                aria-expanded={isActive}
+                onClick={() => setActiveIdx(isActive ? -1 : idx)}
+                className="w-full text-left p-6 md:p-8 flex items-center justify-between gap-6"
+              >
+                <div className="flex items-start sm:items-center gap-5 md:gap-10">
+                  <span className="font-mono font-bold text-sm md:text-base text-[#F05A16] pt-1 sm:pt-0">
                     {item.num}
                   </span>
-                  <h3 className="text-lg sm:text-xl md:text-2xl font-bold tracking-tight">
-                    {item.title}
-                  </h3>
+                  <div>
+                    <h3 className="font-display text-xl sm:text-2xl md:text-[1.65rem] font-bold tracking-tight">
+                      {item.title}
+                    </h3>
+                    <p
+                      className={`text-xs sm:text-sm mt-1 ${
+                        isActive ? 'text-[#C2B5AC]' : 'text-[#5E4E45] dark:text-[#C2B5AC]'
+                      }`}
+                    >
+                      {item.summary}
+                    </p>
+                  </div>
                 </div>
 
-                <div
-                  className={`w-10 h-10 rounded-full flex items-center justify-center transition-transform shrink-0 ${
+                <span
+                  className={`w-10 h-10 rounded-full flex items-center justify-center transition-colors shrink-0 ${
                     isActive
-                      ? 'bg-[#ea580c] text-white rotate-45'
-                      : 'bg-[#ea580c]/10 text-[#ea580c]'
+                      ? 'bg-[#F05A16] text-white'
+                      : 'bg-[#E8DED1] dark:bg-[#21140E] text-[#21140E] dark:text-[#F5F0E8]'
                   }`}
                 >
-                  <ArrowUpRight size={18} />
-                </div>
-              </div>
+                  {isActive ? <Minus size={18} /> : <Plus size={18} />}
+                </span>
+              </button>
 
-              {/* Collapsible Content */}
-              <AnimatePresence>
+              <AnimatePresence initial={false}>
                 {isActive && (
                   <motion.div
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="overflow-hidden px-6 md:px-8 pb-6 md:pb-8 pt-0"
+                    transition={{ duration: 0.28, ease: 'easeInOut' }}
+                    className="overflow-hidden"
                   >
-                    <div className="pl-0 md:pl-16 space-y-4 pt-2 border-t border-white/10">
-                      {/* Tags */}
-                      <div className="flex flex-wrap gap-2">
-                        {item.tags.map(tag => (
-                          <span
-                            key={tag}
-                            className="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-white/90 border border-white/10"
-                          >
-                            {tag}
-                          </span>
+                    <div className="px-6 md:px-8 pb-8 pt-2 md:pl-24 border-t border-white/10 space-y-5">
+                      <ul className="space-y-2.5 pt-3">
+                        {item.deliverables.map((del) => (
+                          <li key={del} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#F5F0E8]/90">
+                            <CheckCircle2 size={16} className="text-[#F05A16] shrink-0 mt-0.5" />
+                            <span>{del}</span>
+                          </li>
                         ))}
+                      </ul>
+
+                      <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
+                        <div className="flex flex-wrap gap-2">
+                          {item.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="px-3 py-1 rounded-full text-xs font-medium bg-white/10 text-[#F5F0E8] border border-white/10"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={(e) => handleServiceCta(e, item.projectType)}
+                          className="px-5 py-2.5 rounded-full text-xs font-bold bg-[#F05A16] text-white hover:bg-[#D94B0B] transition-colors inline-flex items-center gap-1.5"
+                        >
+                          <span>Request This Service</span>
+                          <ArrowUpRight size={14} />
+                        </button>
                       </div>
-                      <p className="text-xs sm:text-sm text-gray-300 leading-relaxed max-w-3xl">
-                        {item.description}
-                      </p>
                     </div>
                   </motion.div>
                 )}

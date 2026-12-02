@@ -1,55 +1,66 @@
 // src/components/Footer.jsx
-import { Github, Linkedin, Mail, ArrowUp } from 'lucide-react';
+import { Mail, ArrowUp, MessageCircle } from 'lucide-react';
+import { FiGithub, FiLinkedin } from 'react-icons/fi';
 import personalInfo from '../data/personalInfo';
 
 export default function Footer() {
   const scrollTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
   return (
-    <footer className="bg-[#120a05] text-[#a8988d] py-12 px-6 border-t border-white/5">
+    <footer className="bg-[#140B07] text-[#C2B5AC] py-12 px-5 sm:px-6 border-t border-white/10 print:hidden">
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div>
-          <div className="text-xl font-black text-white flex items-center gap-1">
-            <span>Kaveri</span>
-            <span className="w-2 h-2 rounded-full bg-[#ea580c] inline-block mb-1"></span>
+        <div className="text-center sm:text-left">
+          <div className="font-display text-xl font-bold text-[#F5F0E8] inline-flex items-center gap-1.5">
+            <span>{personalInfo.name}</span>
+            <span className="w-2 h-2 rounded-full bg-[#F05A16] inline-block mt-1" />
           </div>
-          <p className="text-xs text-[#a8988d] mt-1">
-            MERN Stack &amp; Full Stack Developer • &copy; {new Date().getFullYear()} Kaveri Balasaheb Valve.
+          <p className="text-xs text-[#C2B5AC] mt-1">
+            {personalInfo.title} • &copy; {new Date().getFullYear()} {personalInfo.fullName}
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <a
             href={personalInfo.github}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             aria-label="GitHub"
-            className="p-2.5 rounded-full bg-white/5 text-[#d1c4b9] hover:text-[#ea580c] hover:bg-white/10 transition-colors"
+            className="p-2.5 rounded-full bg-white/5 text-[#F5F0E8] hover:text-[#F05A16] hover:bg-white/10 transition-colors"
           >
-            <Github size={17} />
+            <FiGithub size={16} />
           </a>
           <a
             href={personalInfo.linkedin}
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             aria-label="LinkedIn"
-            className="p-2.5 rounded-full bg-white/5 text-[#d1c4b9] hover:text-[#ea580c] hover:bg-white/10 transition-colors"
+            className="p-2.5 rounded-full bg-white/5 text-[#F5F0E8] hover:text-[#F05A16] hover:bg-white/10 transition-colors"
           >
-            <Linkedin size={17} />
+            <FiLinkedin size={16} />
+          </a>
+          <a
+            href={personalInfo.whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp"
+            className="p-2.5 rounded-full bg-white/5 text-[#F5F0E8] hover:text-[#F05A16] hover:bg-white/10 transition-colors"
+          >
+            <MessageCircle size={16} />
           </a>
           <a
             href={`mailto:${personalInfo.email}`}
             aria-label="Email"
-            className="p-2.5 rounded-full bg-white/5 text-[#d1c4b9] hover:text-[#ea580c] hover:bg-white/10 transition-colors"
+            className="p-2.5 rounded-full bg-white/5 text-[#F5F0E8] hover:text-[#F05A16] hover:bg-white/10 transition-colors"
           >
-            <Mail size={17} />
+            <Mail size={16} />
           </a>
           <button
+            type="button"
             onClick={scrollTop}
             aria-label="Back to top"
-            className="p-2.5 rounded-full bg-[#ea580c] text-white hover:bg-[#c2410c] transition-colors ml-2"
+            className="p-2.5 rounded-full bg-[#F05A16] text-white hover:bg-[#D94B0B] transition-colors ml-2"
           >
-            <ArrowUp size={17} />
+            <ArrowUp size={16} />
           </button>
         </div>
       </div>
