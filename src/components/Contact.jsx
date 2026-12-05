@@ -5,17 +5,14 @@ import {
   FiSend,
   FiMail,
   FiPhone,
-  FiMapPin,
   FiCheckCircle,
   FiAlertCircle,
   FiLoader,
-  FiArrowUpRight,
   FiGithub,
   FiLinkedin,
 } from 'react-icons/fi';
 import { FaWhatsapp } from 'react-icons/fa';
 import personalInfo from '../data/personalInfo';
-import MagneticButton from './MagneticButton';
 
 const projectTypes = [
   'MERN Web App',
@@ -49,7 +46,7 @@ export default function Contact({ selectedProjectType }) {
     if (!form.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
       e.email = 'Please enter a valid email address.';
     }
-    if (!form.message.trim()) e.message = 'Please share a brief overview of your idea or requirement.';
+    if (!form.message.trim()) e.message = 'Please enter your message.';
     return e;
   };
 
@@ -111,266 +108,153 @@ export default function Contact({ selectedProjectType }) {
   return (
     <section
       id="contact"
-      className="py-14 sm:py-20 bg-[#0D0D16] light:bg-[#ECECF6] border-t border-white/10 light:border-black/10 relative overflow-hidden"
+      className="py-12 sm:py-16 bg-gradient-to-r from-[#2B84F6] via-[#2563EB] to-[#3B82F6] text-white relative overflow-hidden"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-0 w-[400px] h-[400px] rounded-full bg-[#2563EB]/12 blur-[130px]"
-      />
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.45 }}
-          className="flex flex-col lg:flex-row lg:items-end justify-between pb-8 border-b border-white/10 light:border-black/10 gap-5"
-        >
-          <div>
-            <div className="inline-flex items-center gap-2 mb-2">
-              <span className="w-2 h-2 rounded-full bg-[#8B5CF6] shadow-[0_0_8px_#8B5CF6]" />
-              <span className="text-[11px] sm:text-xs font-mono uppercase font-bold tracking-[0.18em] text-[#C4B5FD] light:text-[#6D28D9]">
-                Let's Work Together
-              </span>
-            </div>
-            <h2 className="font-display text-3xl sm:text-5xl font-bold tracking-tight leading-[1.08] text-[#F4F4F8] light:text-[#0F0F1A]">
-              Have an Idea? <br className="hidden sm:inline" />
-              <span className="bg-gradient-to-r from-[#8B5CF6] via-[#C4B5FD] to-[#2563EB] bg-clip-text text-transparent">
-                Let's Make It Real.
-              </span>
-            </h2>
-          </div>
-
-          <div className="max-w-md space-y-3">
-            <p className="text-xs sm:text-sm text-[#A1A1B5] light:text-[#52526B] leading-relaxed">
-              Available for freelance web builds, MERN Stack engineering, e-commerce storefronts, and AI-powered automation projects.
-            </p>
-            <div className="flex flex-wrap gap-2.5">
-              <MagneticButton
-                as="a"
-                href={personalInfo.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-accent text-xs uppercase tracking-wider px-5 py-2.5 sm:py-3"
-              >
-                <FaWhatsapp size={15} />
-                <span>Chat on WhatsApp</span>
-              </MagneticButton>
-              <a
-                href={`mailto:${personalInfo.email}`}
-                className="btn-outline-warm text-xs uppercase tracking-wider px-5 py-2.5 sm:py-3"
-              >
-                <span>Email Directly</span>
-                <FiArrowUpRight size={14} />
-              </a>
-            </div>
-          </div>
-        </motion.div>
-
-        <div className="grid lg:grid-cols-12 gap-6 sm:gap-8 pt-8 items-start">
-          <div className="lg:col-span-5 space-y-3.5">
-            <h3 className="font-display text-lg sm:text-xl font-bold text-[#F4F4F8] light:text-[#0F0F1A]">
-              Direct Contact
-            </h3>
-
-            <div className="grid sm:grid-cols-2 lg:grid-cols-1 gap-3">
-              {[
-                {
-                  icon: FiMail,
-                  label: 'Email',
-                  value: personalInfo.email,
-                  href: `mailto:${personalInfo.email}`,
-                },
-                {
-                  icon: FiPhone,
-                  label: 'Phone / WhatsApp',
-                  value: personalInfo.phone,
-                  href: `tel:${personalInfo.phone.replace(/\s+/g, '')}`,
-                },
-                {
-                  icon: FiMapPin,
-                  label: 'Location',
-                  value: personalInfo.location,
-                  href: null,
-                },
-              ].map(({ icon: Icon, label, value, href }) => (
-                <div
-                  key={label}
-                  className="gradient-border-card p-3.5 rounded-2xl bg-[#11111C] light:bg-white flex items-center gap-3.5"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-[#8B5CF6]/15 text-[#C4B5FD] light:text-[#6D28D9] flex items-center justify-center shrink-0">
-                    <Icon size={16} />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[10px] font-mono uppercase tracking-wider text-[#A1A1B5]">
-                      {label}
-                    </p>
-                    {href ? (
-                      <a
-                        href={href}
-                        className="text-xs sm:text-sm font-bold text-[#F4F4F8] light:text-[#0F0F1A] hover:text-[#C4B5FD] transition-colors break-all"
-                      >
-                        {value}
-                      </a>
-                    ) : (
-                      <p className="text-xs sm:text-sm font-bold text-[#F4F4F8] light:text-[#0F0F1A]">
-                        {value}
-                      </p>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="pt-1 flex gap-3">
-              <a
-                href={personalInfo.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="gradient-border-card flex-1 p-3.5 rounded-2xl bg-[#11111C] light:bg-white flex items-center justify-between text-xs font-bold text-[#F4F4F8] light:text-[#0F0F1A]"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <FiLinkedin size={15} className="text-[#8B5CF6]" />
-                  LinkedIn
-                </span>
-                <FiArrowUpRight size={14} className="text-[#A1A1B5]" />
-              </a>
-
-              <a
-                href={personalInfo.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="gradient-border-card flex-1 p-3.5 rounded-2xl bg-[#11111C] light:bg-white flex items-center justify-between text-xs font-bold text-[#F4F4F8] light:text-[#0F0F1A]"
-              >
-                <span className="inline-flex items-center gap-2">
-                  <FiGithub size={15} className="text-[#2563EB]" />
-                  GitHub
-                </span>
-                <FiArrowUpRight size={14} className="text-[#A1A1B5]" />
-              </a>
-            </div>
-          </div>
-
-          <div className="lg:col-span-7">
-            <form
-              onSubmit={handleSubmit}
-              noValidate
-              className="gradient-border-card p-5 sm:p-7 rounded-3xl bg-[#11111C] light:bg-white space-y-4 shadow-card"
-            >
-              <div>
-                <h3 className="font-display text-lg sm:text-xl font-bold text-[#F4F4F8] light:text-[#0F0F1A] mb-0.5">
-                  Start a Project Inquiry
-                </h3>
-                <p className="text-xs text-[#A1A1B5] light:text-[#52526B]">
-                  Select what you're looking to build and share a few details below.
+        <div className="grid lg:grid-cols-12 gap-8 items-center">
+          {/* Left Yellow Tilted Note Card matching screenshot */}
+          <motion.div
+            initial={{ opacity: 0, rotate: -4, y: 12 }}
+            whileInView={{ opacity: 1, rotate: -3, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45 }}
+            className="hidden lg:flex lg:col-span-3 justify-center"
+          >
+            <div className="relative bg-[#FACC15] text-[#0F2744] p-5 rounded-2xl shadow-xl border-4 border-white/90 w-56 text-center">
+              <div className="bg-white rounded-xl p-4 shadow-sm">
+                <p className="font-script text-2xl font-bold leading-tight text-[#0F2744]">
+                  Let's create <br /> something <br /> amazing!
                 </p>
               </div>
-
-              <div>
-                <span className="text-[11px] font-mono text-[#C4B5FD] light:text-[#6D28D9] font-bold uppercase tracking-wider block mb-2">
-                  Project Type
-                </span>
-                <div className="flex flex-wrap gap-1.5 sm:gap-2" role="radiogroup" aria-label="Project Type">
-                  {projectTypes.map((type) => {
-                    const selected = form.projectType === type;
-                    return (
-                      <button
-                        key={type}
-                        type="button"
-                        role="radio"
-                        aria-checked={selected}
-                        onClick={() => setForm((prev) => ({ ...prev, projectType: type }))}
-                        className={`px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all border ${
-                          selected
-                            ? 'bg-gradient-to-r from-[#8B5CF6] to-[#2563EB] text-white border-transparent shadow-sm'
-                            : 'bg-[#09090F] light:bg-[#F6F6FB] text-[#A1A1B5] light:text-[#52526B] border-white/10 light:border-black/10 hover:border-[#8B5CF6]'
-                        }`}
-                      >
-                        {type}
-                      </button>
-                    );
-                  })}
-                </div>
+              <div className="mt-3 flex items-center justify-center gap-2 text-[11px] font-mono font-bold text-[#0F2744]">
+                <span className="w-2 h-2 rounded-full bg-emerald-600 animate-pulse" />
+                <span>Open for Projects</span>
               </div>
+            </div>
+          </motion.div>
 
-              <div className="grid sm:grid-cols-2 gap-3.5">
-                <div>
-                  <label
-                    htmlFor="contact-name"
-                    className="text-[11px] font-mono text-[#A1A1B5] font-bold uppercase tracking-wider block mb-1"
+          {/* Right Form & Direct Contact */}
+          <div className="lg:col-span-9 space-y-5">
+            <div>
+              <h2 className="font-display text-2xl sm:text-4xl font-bold uppercase tracking-tight">
+                Have an Idea? Let's Make It Real.
+              </h2>
+              <p className="text-xs sm:text-sm text-white/90 mt-1 max-w-2xl">
+                I'd love to hear about your project. Choose a project type, send a message, or reach out directly on WhatsApp or email.
+              </p>
+            </div>
+
+            {/* Project Type Pills */}
+            <div className="flex flex-wrap gap-1.5 sm:gap-2" role="radiogroup" aria-label="Project Type">
+              {projectTypes.map((type) => {
+                const selected = form.projectType === type;
+                return (
+                  <button
+                    key={type}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    onClick={() => setForm((prev) => ({ ...prev, projectType: type }))}
+                    className={`px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all ${
+                      selected
+                        ? 'bg-[#FACC15] text-[#0F2744] shadow-sm font-bold'
+                        : 'bg-white/15 text-white hover:bg-white/25'
+                    }`}
                   >
+                    {type}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Inline / Compact White Pill Form matching screenshot */}
+            <form onSubmit={handleSubmit} noValidate className="space-y-3">
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
+                <div className="sm:col-span-3">
+                  <label htmlFor="contact-name" className="sr-only">
                     Your Name
                   </label>
                   <input
                     id="contact-name"
                     type="text"
                     required
-                    placeholder="Your full name"
+                    placeholder="Your Name"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="w-full bg-[#09090F] light:bg-[#F6F6FB] border border-white/15 light:border-black/15 rounded-xl px-3.5 py-2.5 text-[#F4F4F8] light:text-[#0F0F1A] text-sm outline-none focus:border-[#8B5CF6] transition-colors"
+                    className="w-full bg-white text-[#0F2744] placeholder-[#55657B] rounded-full px-4 py-3 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-[#FACC15] shadow-sm"
                   />
-                  {errors.name && <p className="text-red-400 text-xs mt-1">{errors.name}</p>}
+                  {errors.name && <p className="text-[#FEF08A] text-xs mt-1 pl-3">{errors.name}</p>}
                 </div>
 
-                <div>
-                  <label
-                    htmlFor="contact-email"
-                    className="text-[11px] font-mono text-[#A1A1B5] font-bold uppercase tracking-wider block mb-1"
-                  >
-                    Email Address
+                <div className="sm:col-span-3">
+                  <label htmlFor="contact-email" className="sr-only">
+                    Your Email
                   </label>
                   <input
                     id="contact-email"
                     type="email"
                     required
-                    placeholder="you@company.com"
+                    placeholder="Your Email"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    className="w-full bg-[#09090F] light:bg-[#F6F6FB] border border-white/15 light:border-black/15 rounded-xl px-3.5 py-2.5 text-[#F4F4F8] light:text-[#0F0F1A] text-sm outline-none focus:border-[#8B5CF6] transition-colors"
+                    className="w-full bg-white text-[#0F2744] placeholder-[#55657B] rounded-full px-4 py-3 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-[#FACC15] shadow-sm"
                   />
-                  {errors.email && <p className="text-red-400 text-xs mt-1">{errors.email}</p>}
+                  {errors.email && <p className="text-[#FEF08A] text-xs mt-1 pl-3">{errors.email}</p>}
+                </div>
+
+                <div className="sm:col-span-4">
+                  <label htmlFor="contact-message" className="sr-only">
+                    Your Message
+                  </label>
+                  <input
+                    id="contact-message"
+                    type="text"
+                    required
+                    placeholder="Your Message / Project Details"
+                    value={form.message}
+                    onChange={(e) => setForm({ ...form, message: e.target.value })}
+                    className="w-full bg-white text-[#0F2744] placeholder-[#55657B] rounded-full px-4 py-3 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-[#FACC15] shadow-sm"
+                  />
+                  {errors.message && <p className="text-[#FEF08A] text-xs mt-1 pl-3">{errors.message}</p>}
+                </div>
+
+                <div className="sm:col-span-2">
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="btn-yellow w-full py-3 px-4 text-xs sm:text-sm whitespace-nowrap disabled:opacity-75"
+                  >
+                    {isSubmitting ? (
+                      <FiLoader size={15} className="animate-spin" />
+                    ) : (
+                      <>
+                        <span>Send</span>
+                        <FiSend size={14} />
+                      </>
+                    )}
+                  </button>
                 </div>
               </div>
 
-              <div>
-                <label
-                  htmlFor="contact-message"
-                  className="text-[11px] font-mono text-[#A1A1B5] font-bold uppercase tracking-wider block mb-1"
-                >
-                  Project Details
-                </label>
-                <textarea
-                  id="contact-message"
-                  rows={3}
-                  required
-                  placeholder="Tell me about your goals, timeline, or features..."
-                  value={form.message}
-                  onChange={(e) => setForm({ ...form, message: e.target.value })}
-                  className="w-full bg-[#09090F] light:bg-[#F6F6FB] border border-white/15 light:border-black/15 rounded-xl px-3.5 py-2.5 text-[#F4F4F8] light:text-[#0F0F1A] text-sm outline-none focus:border-[#8B5CF6] transition-colors resize-none"
-                />
-                {errors.message && <p className="text-red-400 text-xs mt-1">{errors.message}</p>}
-              </div>
-
               {status === 'success' && (
-                <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs sm:text-sm flex items-center gap-2">
-                  <FiCheckCircle size={16} className="shrink-0" />
+                <div className="p-3 rounded-2xl bg-white text-[#0F2744] text-xs sm:text-sm font-medium flex items-center gap-2 shadow-sm">
+                  <FiCheckCircle size={16} className="text-emerald-600 shrink-0" />
                   <span>Your inquiry was delivered via FormSubmit. Thank you — I'll reply shortly.</span>
                 </div>
               )}
 
               {status === 'error' && (
-                <div className="p-3.5 rounded-xl bg-[#8B5CF6]/15 border border-[#8B5CF6]/40 text-[#F4F4F8] light:text-[#0F0F1A] text-xs space-y-2">
+                <div className="p-3.5 rounded-2xl bg-[#0C1E35] text-white text-xs space-y-2 shadow-sm">
                   <div className="flex items-start gap-2">
-                    <FiAlertCircle size={16} className="text-[#C4B5FD] shrink-0 mt-0.5" />
+                    <FiAlertCircle size={16} className="text-[#FACC15] shrink-0 mt-0.5" />
                     <span>
-                      Automated FormSubmit delivery could not be confirmed right now. Please reach out directly via Email or WhatsApp:
+                      Automated FormSubmit delivery could not be confirmed right now. Please send directly via Email or WhatsApp:
                     </span>
                   </div>
                   <div className="flex flex-wrap gap-2 pl-6">
                     <a
                       href={buildMailtoHref()}
-                      className="px-3 py-1.5 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#2563EB] text-white text-xs font-bold"
+                      className="px-3.5 py-1.5 rounded-full bg-[#FACC15] text-[#0F2744] text-xs font-bold"
                     >
                       Open Email App
                     </a>
@@ -378,32 +262,59 @@ export default function Contact({ selectedProjectType }) {
                       href={personalInfo.whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-3 py-1.5 rounded-full bg-white/10 light:bg-black/10 text-xs font-bold"
+                      className="px-3.5 py-1.5 rounded-full bg-white/15 text-white text-xs font-bold hover:bg-white/25"
                     >
                       WhatsApp
                     </a>
                   </div>
                 </div>
               )}
-
-              <button
-                type="submit"
-                disabled={isSubmitting}
-                className="btn-accent w-full text-xs sm:text-sm uppercase tracking-wider py-3.5 disabled:opacity-70"
-              >
-                {isSubmitting ? (
-                  <>
-                    <FiLoader size={16} className="animate-spin" />
-                    <span>Sending Inquiry...</span>
-                  </>
-                ) : (
-                  <>
-                    <FiSend size={15} />
-                    <span>Send Inquiry</span>
-                  </>
-                )}
-              </button>
             </form>
+
+            {/* Quick Contact Strip */}
+            <div className="flex flex-wrap items-center gap-3 pt-2 text-xs">
+              <a
+                href={personalInfo.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 transition-colors font-semibold"
+              >
+                <FaWhatsapp size={14} className="text-[#FACC15]" />
+                <span>WhatsApp</span>
+              </a>
+              <a
+                href={`mailto:${personalInfo.email}`}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 transition-colors font-semibold"
+              >
+                <FiMail size={13} className="text-[#FACC15]" />
+                <span>{personalInfo.email}</span>
+              </a>
+              <a
+                href={`tel:${personalInfo.phone.replace(/\s+/g, '')}`}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 transition-colors font-semibold"
+              >
+                <FiPhone size={13} className="text-[#FACC15]" />
+                <span>{personalInfo.phone}</span>
+              </a>
+              <a
+                href={personalInfo.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 transition-colors font-semibold"
+              >
+                <FiLinkedin size={13} className="text-[#FACC15]" />
+                <span>LinkedIn</span>
+              </a>
+              <a
+                href={personalInfo.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 transition-colors font-semibold"
+              >
+                <FiGithub size={13} className="text-[#FACC15]" />
+                <span>GitHub</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>

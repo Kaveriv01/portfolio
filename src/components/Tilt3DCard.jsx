@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 export default function Tilt3DCard({
   children,
   className = '',
-  maxTilt = 6,
+  maxTilt = 5,
   glare = true,
   onClick,
   ...motionProps
@@ -70,7 +70,7 @@ export default function Tilt3DCard({
         transformPerspective: 1100,
         transformStyle: 'preserve-3d',
       }}
-      className={`gradient-border-card relative ${className}`}
+      className={`relative ${className}`}
       {...motionProps}
     >
       {glare && !shouldReduceMotion && canTilt && (
@@ -79,7 +79,7 @@ export default function Tilt3DCard({
           className="pointer-events-none absolute inset-0 rounded-[inherit] transition-opacity duration-300 z-10"
           style={{
             opacity: state.hovered ? 1 : 0,
-            background: `radial-gradient(circle at ${state.glareX}% ${state.glareY}%, rgba(139, 92, 246, 0.16), rgba(37, 99, 235, 0.08) 40%, transparent 70%)`,
+            background: `radial-gradient(circle at ${state.glareX}% ${state.glareY}%, rgba(37, 99, 235, 0.08), rgba(250, 204, 21, 0.06) 40%, transparent 70%)`,
           }}
         />
       )}

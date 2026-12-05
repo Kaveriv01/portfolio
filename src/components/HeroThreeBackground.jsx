@@ -41,46 +41,35 @@ export default function HeroThreeBackground() {
     if (!isMobile) {
       group.position.x = 1.65;
     } else {
-      group.position.y = 0.4;
+      group.position.y = 0.3;
     }
     scene.add(group);
 
-    // Primary Wireframe Polyhedron (#8B5CF6)
-    const icoGeo = new THREE.IcosahedronGeometry(isMobile ? 1.45 : 1.75, 1);
+    // Subtle Royal Blue Wireframe Polyhedron (#2563EB)
+    const icoGeo = new THREE.IcosahedronGeometry(isMobile ? 1.35 : 1.65, 1);
     const icoMat = new THREE.MeshBasicMaterial({
-      color: 0x8b5cf6,
+      color: 0x2563eb,
       wireframe: true,
       transparent: true,
-      opacity: 0.28,
+      opacity: 0.12,
     });
     const icoMesh = new THREE.Mesh(icoGeo, icoMat);
     group.add(icoMesh);
 
-    // Secondary Orbital Ring (#2563EB)
-    const torusGeo = new THREE.TorusGeometry(isMobile ? 2.1 : 2.55, 0.014, 12, 84);
+    // Sunshine Yellow Orbital Ring (#FACC15)
+    const torusGeo = new THREE.TorusGeometry(isMobile ? 2.0 : 2.45, 0.014, 12, 84);
     const torusMat = new THREE.MeshBasicMaterial({
-      color: 0x2563eb,
+      color: 0xfacc15,
       transparent: true,
-      opacity: 0.45,
+      opacity: 0.35,
     });
     const torusMesh = new THREE.Mesh(torusGeo, torusMat);
     torusMesh.rotation.x = Math.PI / 2.6;
     torusMesh.rotation.y = Math.PI / 6;
     group.add(torusMesh);
 
-    // Inner Lavender Core Accent (#C4B5FD)
-    const innerGeo = new THREE.OctahedronGeometry(isMobile ? 0.72 : 0.88, 0);
-    const innerMat = new THREE.MeshBasicMaterial({
-      color: 0xc4b5fd,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.32,
-    });
-    const innerMesh = new THREE.Mesh(innerGeo, innerMat);
-    group.add(innerMesh);
-
-    // Particle Field
-    const particleCount = isMobile ? 85 : 210;
+    // Soft Floating Particles
+    const particleCount = isMobile ? 60 : 130;
     const positions = new Float32Array(particleCount * 3);
     for (let i = 0; i < particleCount; i++) {
       positions[i * 3] = (Math.random() - 0.5) * 14;
@@ -90,10 +79,10 @@ export default function HeroThreeBackground() {
     const particleGeo = new THREE.BufferGeometry();
     particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
     const particleMat = new THREE.PointsMaterial({
-      color: 0xc4b5fd,
+      color: 0x2563eb,
       size: isMobile ? 0.045 : 0.04,
       transparent: true,
-      opacity: 0.55,
+      opacity: 0.25,
     });
     const particles = new THREE.Points(particleGeo, particleMat);
     scene.add(particles);
@@ -104,8 +93,8 @@ export default function HeroThreeBackground() {
     let currentY = 0;
 
     const onPointerMove = (e) => {
-      targetX = (e.clientX / window.innerWidth - 0.5) * 0.7;
-      targetY = (e.clientY / window.innerHeight - 0.5) * 0.5;
+      targetX = (e.clientX / window.innerWidth - 0.5) * 0.6;
+      targetY = (e.clientY / window.innerHeight - 0.5) * 0.45;
     };
 
     const onResize = () => {
@@ -133,14 +122,13 @@ export default function HeroThreeBackground() {
         currentX += (targetX - currentX) * 0.04;
         currentY += (targetY - currentY) * 0.04;
 
-        icoMesh.rotation.y += 0.0022;
-        icoMesh.rotation.x += 0.0012;
-        innerMesh.rotation.y -= 0.003;
-        torusMesh.rotation.z += 0.0015;
-        particles.rotation.y += 0.0005;
+        icoMesh.rotation.y += 0.0018;
+        icoMesh.rotation.x += 0.001;
+        torusMesh.rotation.z += 0.0014;
+        particles.rotation.y += 0.0004;
 
-        group.rotation.y = currentX * 0.65;
-        group.rotation.x = currentY * 0.45;
+        group.rotation.y = currentX * 0.55;
+        group.rotation.x = currentY * 0.35;
 
         renderer.render(scene, camera);
       }
@@ -162,8 +150,6 @@ export default function HeroThreeBackground() {
       icoMat.dispose();
       torusGeo.dispose();
       torusMat.dispose();
-      innerGeo.dispose();
-      innerMat.dispose();
       particleGeo.dispose();
       particleMat.dispose();
       renderer.dispose();
@@ -177,7 +163,7 @@ export default function HeroThreeBackground() {
     <div
       ref={mountRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 overflow-hidden opacity-85"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
     />
   );
 }

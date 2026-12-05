@@ -41,8 +41,8 @@ export default function Experience() {
             {
               opacity: 1,
               x: 0,
-              duration: 0.55,
-              delay: idx * 0.06,
+              duration: 0.5,
+              delay: idx * 0.05,
               ease: 'power2.out',
               scrollTrigger: {
                 trigger: item,
@@ -64,36 +64,31 @@ export default function Experience() {
     <section
       id="experience"
       ref={containerRef}
-      className="py-14 sm:py-20 bg-[#0D0D16] light:bg-[#ECECF6] border-y border-white/10 light:border-black/10"
+      className="py-12 sm:py-16 bg-[#EAF3FD] dark:bg-[#102036] border-y border-[#0F2744]/8 dark:border-white/10"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="mb-8 sm:mb-10">
-          <div className="inline-flex items-center gap-2 mb-2">
-            <span className="w-2 h-2 rounded-full bg-[#2563EB] shadow-[0_0_8px_#2563EB]" />
-            <span className="text-[11px] sm:text-xs font-mono uppercase font-bold tracking-[0.18em] text-[#C4B5FD] light:text-[#6D28D9]">
-              Career Timeline
-            </span>
-          </div>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-[#F4F4F8] light:text-[#0F0F1A]">
+        <div className="mb-8">
+          <span className="text-[11px] sm:text-xs font-mono uppercase font-bold tracking-[0.18em] text-[#2563EB] dark:text-[#FACC15] block mb-1.5">
+            CAREER JOURNEY
+          </span>
+          <h2 className="font-display text-2xl sm:text-4xl font-bold tracking-tight text-[#0F2744] dark:text-white">
             Professional{' '}
-            <span className="bg-gradient-to-r from-[#8B5CF6] to-[#2563EB] bg-clip-text text-transparent">
-              Experience.
+            <span className="font-script text-3xl sm:text-5xl text-[#2563EB] dark:text-[#FACC15]">
+              Experience
             </span>
           </h2>
         </div>
 
         <div className="relative pl-0 sm:pl-10">
-          {/* Static Background Track */}
           <div
             aria-hidden="true"
-            className="hidden sm:block absolute left-[15px] top-3 bottom-3 w-[2px] bg-white/10 light:bg-black/10"
+            className="hidden sm:block absolute left-[15px] top-3 bottom-3 w-[2px] bg-[#0F2744]/12 dark:bg-white/15"
           />
-          {/* GSAP Animated Glowing Progress Spine */}
           <div
             ref={spineRef}
             aria-hidden="true"
             style={{ transformOrigin: 'top center' }}
-            className="hidden sm:block absolute left-[15px] top-3 bottom-3 w-[2px] bg-gradient-to-b from-[#8B5CF6] via-[#C4B5FD] to-[#2563EB] shadow-[0_0_12px_rgba(139,92,246,0.65)]"
+            className="hidden sm:block absolute left-[15px] top-3 bottom-3 w-[2px] bg-gradient-to-b from-[#2563EB] to-[#FACC15]"
           />
 
           <div className="space-y-4 sm:space-y-5">
@@ -103,44 +98,44 @@ export default function Experience() {
                   aria-hidden="true"
                   className={`hidden sm:flex absolute -left-10 top-6 w-8 h-8 rounded-full items-center justify-center border-2 ${
                     exp.current
-                      ? 'bg-gradient-to-br from-[#8B5CF6] to-[#2563EB] border-[#09090F] text-white shadow-glow'
-                      : 'bg-[#11111C] light:bg-white border-[#8B5CF6] text-[#C4B5FD] light:text-[#6D28D9]'
+                      ? 'bg-[#FACC15] border-white text-[#0F2744] shadow-md'
+                      : 'bg-white dark:bg-[#13253E] border-[#2563EB] text-[#2563EB]'
                   }`}
                 >
                   <FiBriefcase size={13} />
                 </span>
 
-                <div className="gradient-border-card p-5 sm:p-6 rounded-2xl bg-[#11111C] light:bg-white border-l-4 border-l-[#8B5CF6] sm:border-l-0 shadow-card transition-all">
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3.5">
+                <div className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-[#13253E] border border-[#0F2744]/8 dark:border-white/10 border-l-4 border-l-[#2563EB] sm:border-l sm:border-l-[#0F2744]/8 hover:border-[#2563EB] transition-all shadow-cardSoft">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3">
                     <div>
                       <div className="flex flex-wrap items-center gap-2 mb-0.5">
-                        <h3 className="font-display text-lg sm:text-xl font-bold text-[#F4F4F8] light:text-[#0F0F1A]">
+                        <h3 className="font-display text-base sm:text-xl font-bold text-[#0F2744] dark:text-white">
                           {exp.role}
                         </h3>
                         {exp.current && (
-                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-bold bg-[#8B5CF6]/15 text-[#C4B5FD] light:text-[#6D28D9] border border-[#8B5CF6]/35">
-                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-bold bg-[#FEF9C3] text-[#854D0E] border border-[#FACC15]">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
                             Current Role
                           </span>
                         )}
                       </div>
-                      <p className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-[#C4B5FD] light:text-[#2563EB]">
+                      <p className="text-[11px] sm:text-xs font-mono font-bold uppercase tracking-wider text-[#2563EB] dark:text-[#FACC15]">
                         {exp.company}
                       </p>
                     </div>
 
-                    <span className="text-[11px] sm:text-xs font-mono font-semibold px-3 py-1 rounded-full bg-[#09090F] light:bg-[#ECECF6] text-[#A1A1B5] light:text-[#52526B] border border-white/10 light:border-black/10 w-fit">
+                    <span className="text-[11px] sm:text-xs font-mono font-semibold px-3 py-1 rounded-full bg-[#EAF3FD] dark:bg-[#0B1626] text-[#0F2744] dark:text-[#A9B8CC] w-fit">
                       {exp.duration}
                     </span>
                   </div>
 
-                  <ul className="space-y-1.5 mb-4">
+                  <ul className="space-y-1.5 mb-3.5">
                     {exp.responsibilities.map((r, ri) => (
                       <li
                         key={ri}
-                        className="text-xs sm:text-sm text-[#A1A1B5] light:text-[#52526B] flex items-start gap-2.5 leading-relaxed"
+                        className="text-xs sm:text-sm text-[#55657B] dark:text-[#A9B8CC] flex items-start gap-2 leading-relaxed"
                       >
-                        <span className="text-[#8B5CF6] font-bold mt-0.5" aria-hidden="true">
+                        <span className="text-[#2563EB] dark:text-[#FACC15] font-bold mt-0.5" aria-hidden="true">
                           •
                         </span>
                         <span>{r}</span>
@@ -148,9 +143,9 @@ export default function Experience() {
                     ))}
                   </ul>
 
-                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/10 light:border-black/10">
+                  <div className="flex flex-wrap gap-1.5 pt-3 border-t border-[#0F2744]/8 dark:border-white/10">
                     {exp.tech.map((t) => (
-                      <span key={t} className="badge-warm text-[10px] sm:text-[11px]">
+                      <span key={t} className="badge-studio text-[10px] sm:text-[11px]">
                         {t}
                       </span>
                     ))}

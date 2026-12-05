@@ -1,34 +1,30 @@
 // tailwind.config.cjs
-const plugin = require('tailwindcss/plugin');
-
 module.exports = {
   content: ['./index.html', './src/**/*.{js,jsx,ts,tsx}'],
   darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        void: '#09090F',
-        surface: '#11111C',
-        neonPurple: '#8B5CF6',
-        electricBlue: '#2563EB',
-        lavender: '#C4B5FD',
-        primary: '#8B5CF6',
-        accent: '#2563EB',
+        skyTint: '#EAF3FD',
+        cream: '#FFFDF8',
+        navy: '#0F2744',
+        deepNavy: '#0C1E35',
+        royalBlue: '#2563EB',
+        sunYellow: '#FACC15',
+        primary: '#2563EB',
+        accent: '#FACC15',
       },
       fontFamily: {
         sans: ['"Inter"', 'system-ui', 'sans-serif'],
         display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+        script: ['"Caveat"', 'cursive'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       boxShadow: {
-        glow: '0 0 40px -10px rgba(139, 92, 246, 0.35), 0 0 24px -12px rgba(37, 99, 235, 0.3)',
-        card: '0 20px 50px -15px rgba(0, 0, 0, 0.55)',
+        cardSoft: '0 14px 36px -12px rgba(15, 39, 68, 0.1)',
+        cardHover: '0 22px 48px -14px rgba(37, 99, 235, 0.16)',
       },
     },
   },
-  plugins: [
-    plugin(function ({ addVariant }) {
-      addVariant('light', '.light &');
-    }),
-  ],
+  plugins: [],
 };

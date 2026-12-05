@@ -1,38 +1,38 @@
 // src/components/TechMarquee.jsx
+import { FiCode, FiDatabase, FiServer, FiShoppingBag, FiCpu, FiLayers } from 'react-icons/fi';
+
 const technologies = [
-  'React.js',
-  'Next.js',
-  'JavaScript',
-  'Node.js',
-  'Express.js',
-  'MongoDB',
-  'MySQL',
-  'PostgreSQL',
-  'WordPress',
-  'Shopify',
-  'REST APIs',
-  'AI Development',
+  { name: 'React.js', icon: FiCode },
+  { name: 'Next.js', icon: FiLayers },
+  { name: 'JavaScript', icon: FiCode },
+  { name: 'Node.js', icon: FiServer },
+  { name: 'Express.js', icon: FiServer },
+  { name: 'MongoDB', icon: FiDatabase },
+  { name: 'MySQL', icon: FiDatabase },
+  { name: 'PostgreSQL', icon: FiDatabase },
+  { name: 'WordPress', icon: FiShoppingBag },
+  { name: 'Shopify', icon: FiShoppingBag },
+  { name: 'REST APIs', icon: FiLayers },
+  { name: 'AI Development', icon: FiCpu },
 ];
 
 export default function TechMarquee() {
   return (
     <section
       aria-label="Core technologies marquee"
-      className="bg-[#11111C] light:bg-[#0F0F1A] text-[#F4F4F8] py-4 border-y border-[#8B5CF6]/25 overflow-hidden marquee-wrapper"
+      className="bg-white dark:bg-[#0B1626] text-[#0F2744] dark:text-white py-5 border-y border-[#0F2744]/8 dark:border-white/10 overflow-hidden marquee-wrapper"
     >
       <div className="animate-marquee items-center">
         {[0, 1].map((dupIndex) => (
           <div key={dupIndex} className="flex items-center shrink-0">
-            {technologies.map((tech) => (
+            {technologies.map(({ name, icon: Icon }) => (
               <div
-                key={`${dupIndex}-${tech}`}
-                className="flex items-center gap-6 px-4 sm:px-6 whitespace-nowrap"
+                key={`${dupIndex}-${name}`}
+                className="flex items-center gap-2.5 px-6 sm:px-8 whitespace-nowrap text-[#55657B] dark:text-[#A9B8CC] hover:text-[#2563EB] dark:hover:text-[#FACC15] transition-colors"
               >
-                <span className="font-mono text-xs sm:text-sm font-medium uppercase tracking-[0.16em] text-[#C4B5FD] hover:text-white transition-colors">
-                  {tech}
-                </span>
-                <span className="text-[#2563EB] text-xs" aria-hidden="true">
-                  //
+                <Icon size={16} className="text-[#2563EB] dark:text-[#FACC15]" />
+                <span className="font-display text-sm sm:text-base font-semibold tracking-tight">
+                  {name}
                 </span>
               </div>
             ))}

@@ -4,10 +4,10 @@ import { MotionConfig, motion, AnimatePresence } from 'framer-motion';
 import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import TechMarquee from './components/TechMarquee';
 import Projects from './components/Projects';
-import CommercialWebsites from './components/CommercialWebsites';
 import Services from './components/Services';
+import TechMarquee from './components/TechMarquee';
+import CommercialWebsites from './components/CommercialWebsites';
 import About from './components/About';
 import Skills from './components/Skills';
 import Experience from './components/Experience';
@@ -50,39 +50,39 @@ function PortfolioHome({ theme, toggleTheme }) {
         exit={{ opacity: 0, y: -8 }}
         transition={{ duration: 0.4 }}
         className={`min-h-screen transition-colors duration-300 ${
-          theme === 'dark' ? 'bg-[#09090F] text-[#F4F4F8]' : 'bg-[#F6F6FB] text-[#0F0F1A]'
+          theme === 'dark' ? 'bg-[#0B1626] text-[#F8FAFC]' : 'bg-[#FFFDF8] text-[#0F2744]'
         }`}
       >
         <ScrollProgressRail />
         <CustomCursor />
         <Navbar theme={theme} toggleTheme={toggleTheme} />
         <main>
-          <Hero />
+          <Hero onOpenResume={() => setResumeOpen(true)} />
+          <SectionReveal>
+            <Projects />
+          </SectionReveal>
+          <SectionReveal>
+            <Services onSelectProjectType={setSelectedProjectType} />
+          </SectionReveal>
           <SectionReveal>
             <TechMarquee />
           </SectionReveal>
-          <SectionReveal showTopRule>
-            <Projects />
-          </SectionReveal>
-          <SectionReveal showTopRule>
+          <SectionReveal>
             <CommercialWebsites />
           </SectionReveal>
-          <SectionReveal showTopRule>
-            <Services onSelectProjectType={setSelectedProjectType} />
-          </SectionReveal>
-          <SectionReveal showTopRule>
+          <SectionReveal>
             <About onOpenResume={() => setResumeOpen(true)} />
           </SectionReveal>
-          <SectionReveal showTopRule>
+          <SectionReveal>
             <Skills />
           </SectionReveal>
-          <SectionReveal showTopRule>
+          <SectionReveal>
             <Experience />
           </SectionReveal>
-          <SectionReveal showTopRule>
+          <SectionReveal>
             <Education />
           </SectionReveal>
-          <SectionReveal showTopRule>
+          <SectionReveal>
             <Contact selectedProjectType={selectedProjectType} />
           </SectionReveal>
         </main>
@@ -108,9 +108,9 @@ function AnimatedRoutes({ theme, toggleTheme }) {
 export default function App() {
   const [theme, setTheme] = useState(() => {
     try {
-      return localStorage.getItem('portfolio_theme') || 'dark';
+      return localStorage.getItem('studio_theme') || 'light';
     } catch {
-      return 'dark';
+      return 'light';
     }
   });
 
@@ -124,7 +124,7 @@ export default function App() {
       root.classList.remove('dark');
     }
     try {
-      localStorage.setItem('portfolio_theme', theme);
+      localStorage.setItem('studio_theme', theme);
     } catch {
       // Ignore storage failures
     }

@@ -61,31 +61,26 @@ export default function IntroLoader({ isVisible, onComplete }) {
             y: '-100%',
             transition: { duration: 0.6, ease: [0.76, 0, 0.24, 1] },
           }}
-          className="fixed inset-0 z-[100] bg-[#09090F] bg-cyber-grid text-[#F4F4F8] flex flex-col justify-between p-5 sm:p-10 select-none overflow-hidden"
+          className="fixed inset-0 z-[100] bg-[#0C1E35] text-white flex flex-col justify-between p-5 sm:p-10 select-none overflow-hidden"
         >
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-[520px] h-[280px] rounded-full bg-[#8B5CF6]/20 blur-[120px]"
-          />
-
           <div className="relative z-10 flex items-center justify-between max-w-4xl w-full mx-auto">
-            <div className="font-display text-base sm:text-xl font-bold flex items-center gap-1.5">
-              <span>Kaveri Valve</span>
-              <span className="w-2 h-2 rounded-full bg-[#8B5CF6] shadow-[0_0_10px_#8B5CF6]" />
+            <div className="flex items-center gap-2">
+              <span className="font-script text-3xl font-bold text-white">Kaveri</span>
+              <span className="w-2 h-2 rounded-full bg-[#FACC15]" />
             </div>
 
             <button
               type="button"
               onClick={onComplete}
-              className="text-[11px] font-mono uppercase tracking-wider text-[#C4B5FD] hover:text-white px-3 py-1 rounded-full border border-[#8B5CF6]/35 hover:border-[#8B5CF6] transition-colors"
+              className="text-[11px] font-mono uppercase tracking-wider text-[#A9B8CC] hover:text-[#FACC15] px-3 py-1 rounded-full border border-white/15 transition-colors"
             >
               Skip →
             </button>
           </div>
 
           <div className="relative z-10 max-w-xl w-full mx-auto space-y-4">
-            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-[#C4B5FD]">
-              <span className="w-2 h-2 rounded-full bg-[#8B5CF6] animate-ping" />
+            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-[0.18em] text-[#FACC15]">
+              <span className="w-2 h-2 rounded-full bg-[#FACC15] animate-ping" />
               <span>Developer Thinking</span>
             </div>
 
@@ -105,22 +100,22 @@ export default function IntroLoader({ isVisible, onComplete }) {
                     transition={{ duration: 0.28 }}
                     className={`p-3.5 sm:p-4 rounded-xl sm:rounded-2xl border transition-colors ${
                       isCurrent
-                        ? 'bg-[#11111C] border-[#8B5CF6]/70 shadow-[0_0_30px_-10px_rgba(139,92,246,0.5)]'
+                        ? 'bg-white/[0.08] border-[#FACC15]/70'
                         : reached
-                        ? 'bg-[#11111C]/60 border-white/10'
+                        ? 'bg-white/[0.04] border-white/10'
                         : 'bg-transparent border-white/5'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-0.5">
                       <div className="flex items-center gap-2 font-mono text-xs sm:text-sm">
-                        <span className="text-[#8B5CF6] font-bold">{item.step}</span>
-                        <span className="text-[#F4F4F8] font-semibold">{item.command}</span>
+                        <span className="text-[#FACC15] font-bold">{item.step}</span>
+                        <span className="text-white font-semibold">{item.command}</span>
                       </div>
-                      <span className="text-[10px] font-mono uppercase text-[#C4B5FD]">
+                      <span className="text-[10px] font-mono uppercase text-[#93C5FD]">
                         {idx < activeStep ? 'Done' : isCurrent ? 'Active' : 'Wait'}
                       </span>
                     </div>
-                    <p className="text-xs text-[#A1A1B5] pl-6">{item.detail}</p>
+                    <p className="text-xs text-[#A9B8CC] pl-6">{item.detail}</p>
                   </motion.div>
                 );
               })}
@@ -128,9 +123,9 @@ export default function IntroLoader({ isVisible, onComplete }) {
           </div>
 
           <div className="relative z-10 max-w-4xl w-full mx-auto space-y-2">
-            <div className="flex items-center justify-between text-[11px] font-mono text-[#A1A1B5]">
-              <span>Initializing 3D environment</span>
-              <span className="text-[#C4B5FD]">
+            <div className="flex items-center justify-between text-[11px] font-mono text-[#A9B8CC]">
+              <span>Loading studio workspace</span>
+              <span className="text-[#FACC15]">
                 {Math.min(100, Math.round(((activeStep + 1) / thoughtSteps.length) * 100))}%
               </span>
             </div>
@@ -139,7 +134,7 @@ export default function IntroLoader({ isVisible, onComplete }) {
                 initial={{ width: '0%' }}
                 animate={{ width: '100%' }}
                 transition={{ duration: 1.45, ease: 'easeInOut' }}
-                className="h-full bg-gradient-to-r from-[#8B5CF6] to-[#2563EB]"
+                className="h-full bg-gradient-to-r from-[#2563EB] to-[#FACC15]"
               />
             </div>
           </div>
