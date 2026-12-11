@@ -41,24 +41,25 @@ export default function ResumeModal({ open, onClose }) {
             onClick={(e) => e.stopPropagation()}
             className="bg-[#FFFDF8] text-[#0F2744] rounded-3xl max-w-3xl w-full max-h-[90vh] overflow-y-auto border border-[#0F2744]/15 shadow-2xl print:max-h-none print:shadow-none print:border-none print:rounded-none"
           >
-            <div className="sticky top-0 bg-[#FFFDF8]/95 backdrop-blur-md px-6 py-4 border-b border-[#0F2744]/10 flex items-center justify-between gap-4 z-10 print:hidden">
-              <div>
+            <div className="sticky top-0 bg-[#FFFDF8]/95 backdrop-blur-md px-4 sm:px-6 py-3 sm:py-4 border-b border-[#0F2744]/10 flex items-center justify-between gap-2 sm:gap-4 z-10 print:hidden">
+              <div className="min-w-0">
                 <span className="text-[11px] font-mono uppercase font-bold text-[#2563EB] tracking-wider">
                   Curriculum Vitae
                 </span>
-                <h3 id="resume-modal-title" className="font-display text-lg font-bold">
+                <h3 id="resume-modal-title" className="font-display text-base sm:text-lg font-bold truncate">
                   {personalInfo.fullName}
                 </h3>
               </div>
 
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <button
                   type="button"
                   onClick={handlePrint}
-                  className="btn-blue text-xs py-2 px-4"
+                  className="btn-blue text-xs py-2 px-3 sm:px-4 whitespace-nowrap"
                 >
                   <FiPrinter size={14} />
-                  <span>Print / Save as PDF</span>
+                  <span className="hidden sm:inline">Print / Save as PDF</span>
+                  <span className="sm:hidden">Print PDF</span>
                 </button>
                 <button
                   type="button"
@@ -71,7 +72,7 @@ export default function ResumeModal({ open, onClose }) {
               </div>
             </div>
 
-            <div className="p-6 sm:p-8 space-y-6 bg-white m-4 sm:m-6 rounded-2xl border border-[#0F2744]/10 print:m-0 print:border-none">
+            <div className="p-4 sm:p-8 space-y-6 bg-white m-3 sm:m-6 rounded-2xl border border-[#0F2744]/10 print:m-0 print:border-none">
               <header className="border-b border-[#0F2744]/15 pb-5">
                 <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#0F2744]">
                   {personalInfo.fullName}
@@ -79,9 +80,9 @@ export default function ResumeModal({ open, onClose }) {
                 <p className="text-sm font-semibold text-[#2563EB] mt-1">
                   {personalInfo.title}
                 </p>
-                <div className="flex flex-wrap gap-4 text-xs text-[#55657B] mt-3">
-                  <span className="inline-flex items-center gap-1.5">
-                    <FiMail size={13} className="text-[#2563EB]" /> {personalInfo.email}
+                <div className="flex flex-wrap gap-2.5 sm:gap-4 text-xs text-[#55657B] mt-3">
+                  <span className="inline-flex items-center gap-1.5 break-all">
+                    <FiMail size={13} className="text-[#2563EB] shrink-0" /> {personalInfo.email}
                   </span>
                   <span className="inline-flex items-center gap-1.5">
                     <FiPhone size={13} className="text-[#2563EB]" /> {personalInfo.phone}

@@ -74,28 +74,28 @@ export default function Navbar({ theme, toggleTheme }) {
             : 'bg-[#F8FAFE] text-[#55657B] border-[#0F2744]/8'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between text-[11px]">
-          <span className="inline-flex items-center gap-1.5 font-medium">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-4 text-[11px]">
+          <span className="hidden lg:inline-flex items-center gap-1.5 font-medium shrink-0">
             <FiMapPin size={12} className="text-[#2563EB]" />
             Let's build something amazing together!
           </span>
 
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-4 lg:gap-5 min-w-0">
             <a
               href={`mailto:${personalInfo.email}`}
-              className="inline-flex items-center gap-1.5 hover:text-[#2563EB] transition-colors"
+              className="inline-flex items-center gap-1.5 hover:text-[#2563EB] transition-colors truncate"
             >
-              <FiMail size={12} className="text-[#2563EB]" />
-              {personalInfo.email}
+              <FiMail size={12} className="text-[#2563EB] shrink-0" />
+              <span className="truncate">{personalInfo.email}</span>
             </a>
             <a
               href={`tel:${personalInfo.phone.replace(/\s+/g, '')}`}
-              className="inline-flex items-center gap-1.5 hover:text-[#2563EB] transition-colors"
+              className="inline-flex items-center gap-1.5 hover:text-[#2563EB] transition-colors shrink-0"
             >
               <FiPhone size={12} className="text-[#2563EB]" />
               {personalInfo.phone}
             </a>
-            <span className="inline-flex items-center gap-1.5">
+            <span className="hidden xl:inline-flex items-center gap-1.5 shrink-0">
               <FiClock size={12} className="text-[#2563EB]" />
               {personalInfo.availability}
             </span>
@@ -149,16 +149,11 @@ export default function Navbar({ theme, toggleTheme }) {
             <span className="font-script text-3xl sm:text-4xl font-bold text-[#0F2744] dark:text-white leading-none">
               Kaveri
             </span>
-            <span className="flex items-center gap-1 mt-1">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#FACC15] shadow-sm" />
-              <span className="hidden sm:inline-block text-[9px] font-mono uppercase tracking-[0.2em] text-[#55657B] dark:text-[#A9B8CC] ml-0.5">
-                Dev Studio
-              </span>
-            </span>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#FACC15] shadow-sm mt-1" />
           </a>
 
           {/* Centered Links with Blue Underline */}
-          <ul className="hidden lg:flex items-center gap-7">
+          <ul className="hidden lg:flex items-center gap-5 xl:gap-7">
             {links.map((l) => {
               const isActive = active === l.name;
               return (
@@ -241,7 +236,7 @@ export default function Navbar({ theme, toggleTheme }) {
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25 }}
-              className="lg:hidden overflow-hidden border-t border-[#0F2744]/10 dark:border-white/10 bg-white dark:bg-[#0B1626] px-5 py-4"
+              className="lg:hidden overflow-y-auto max-h-[calc(100vh-4.5rem)] border-t border-[#0F2744]/10 dark:border-white/10 bg-white dark:bg-[#0B1626] px-4 sm:px-5 py-4"
             >
               <ul className="flex flex-col gap-1">
                 {links.map((l) => (

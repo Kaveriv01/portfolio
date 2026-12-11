@@ -105,7 +105,7 @@ export default function Experience() {
                   <FiBriefcase size={13} />
                 </span>
 
-                <div className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-[#13253E] border border-[#0F2744]/8 dark:border-white/10 border-l-4 border-l-[#2563EB] sm:border-l sm:border-l-[#0F2744]/8 hover:border-[#2563EB] transition-all shadow-cardSoft">
+                <div className="p-4 sm:p-6 rounded-2xl bg-white dark:bg-[#13253E] border border-[#0F2744]/8 dark:border-white/10 border-l-4 border-l-[#2563EB] sm:border-l sm:border-l-[#0F2744]/8 sm:dark:border-l-white/10 hover:border-[#2563EB] transition-all shadow-cardSoft">
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-3">
                     <div>
                       <div className="flex flex-wrap items-center gap-2 mb-0.5">

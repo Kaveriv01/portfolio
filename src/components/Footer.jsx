@@ -123,7 +123,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-center sm:text-left">
           <p>
             &copy; {new Date().getFullYear()} {personalInfo.fullName}. All rights reserved.
           </p>

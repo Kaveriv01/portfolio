@@ -252,7 +252,7 @@ export default function Projects() {
           </div>
 
           <div className="lg:col-span-7 flex flex-wrap lg:justify-end items-center gap-2">
-            <div className="flex flex-wrap items-center gap-1 bg-[#EAF3FD] dark:bg-[#13253E] p-1 rounded-full border border-[#0F2744]/8 dark:border-white/10">
+            <div className="flex flex-wrap items-center gap-1 bg-[#EAF3FD] dark:bg-[#13253E] p-1 rounded-2xl sm:rounded-full border border-[#0F2744]/8 dark:border-white/10 max-w-full">
               {filters.map((filter) => {
                 const active = activeFilter === filter;
                 return (
@@ -263,7 +263,7 @@ export default function Projects() {
                       setActiveFilter(filter);
                       setSelectedIndex(null);
                     }}
-                    className={`relative px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                    className={`relative px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-colors ${
                       active
                         ? 'text-white'
                         : 'text-[#55657B] dark:text-[#A9B8CC] hover:text-[#0F2744] dark:hover:text-white'

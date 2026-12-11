@@ -155,7 +155,7 @@ export default function Contact({ selectedProjectType }) {
                     role="radio"
                     aria-checked={selected}
                     onClick={() => setForm((prev) => ({ ...prev, projectType: type }))}
-                    className={`px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all ${
+                    className={`px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-all text-left max-w-full ${
                       selected
                         ? 'bg-[#FACC15] text-[#0F2744] shadow-sm font-bold'
                         : 'bg-white/15 text-white hover:bg-white/25'
@@ -167,10 +167,10 @@ export default function Contact({ selectedProjectType }) {
               })}
             </div>
 
-            {/* Inline / Compact White Pill Form matching screenshot */}
+            {/* Responsive Contact Form (pill row on desktop, stacked/2-col on mobile & tablet) */}
             <form onSubmit={handleSubmit} noValidate className="space-y-3">
-              <div className="grid grid-cols-1 sm:grid-cols-12 gap-3 items-start">
-                <div className="sm:col-span-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-3 items-start">
+                <div className="md:col-span-1 lg:col-span-3 min-w-0">
                   <label htmlFor="contact-name" className="sr-only">
                     Your Name
                   </label>
@@ -181,12 +181,12 @@ export default function Contact({ selectedProjectType }) {
                     placeholder="Your Name"
                     value={form.name}
                     onChange={(e) => setForm({ ...form, name: e.target.value })}
-                    className="w-full bg-white text-[#0F2744] placeholder-[#55657B] rounded-full px-4 py-3 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-[#FACC15] shadow-sm"
+                    className="w-full bg-white text-[#0F2744] placeholder-[#55657B] rounded-2xl lg:rounded-full px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#FACC15] shadow-sm"
                   />
-                  {errors.name && <p className="text-[#FEF08A] text-xs mt-1 pl-3">{errors.name}</p>}
+                  {errors.name && <p className="text-[#FEF08A] text-xs mt-1.5 pl-3">{errors.name}</p>}
                 </div>
 
-                <div className="sm:col-span-3">
+                <div className="md:col-span-1 lg:col-span-3 min-w-0">
                   <label htmlFor="contact-email" className="sr-only">
                     Your Email
                   </label>
@@ -197,32 +197,32 @@ export default function Contact({ selectedProjectType }) {
                     placeholder="Your Email"
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    className="w-full bg-white text-[#0F2744] placeholder-[#55657B] rounded-full px-4 py-3 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-[#FACC15] shadow-sm"
+                    className="w-full bg-white text-[#0F2744] placeholder-[#55657B] rounded-2xl lg:rounded-full px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#FACC15] shadow-sm"
                   />
-                  {errors.email && <p className="text-[#FEF08A] text-xs mt-1 pl-3">{errors.email}</p>}
+                  {errors.email && <p className="text-[#FEF08A] text-xs mt-1.5 pl-3">{errors.email}</p>}
                 </div>
 
-                <div className="sm:col-span-4">
+                <div className="md:col-span-2 lg:col-span-4 min-w-0">
                   <label htmlFor="contact-message" className="sr-only">
                     Your Message
                   </label>
-                  <input
+                  <textarea
                     id="contact-message"
-                    type="text"
+                    rows={3}
                     required
                     placeholder="Your Message / Project Details"
                     value={form.message}
                     onChange={(e) => setForm({ ...form, message: e.target.value })}
-                    className="w-full bg-white text-[#0F2744] placeholder-[#55657B] rounded-full px-4 py-3 text-xs sm:text-sm outline-none focus:ring-2 focus:ring-[#FACC15] shadow-sm"
+                    className="w-full bg-white text-[#0F2744] placeholder-[#55657B] rounded-2xl lg:rounded-full px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#FACC15] shadow-sm min-h-[88px] lg:min-h-[44px] lg:h-[44px] resize-y lg:resize-none leading-snug block"
                   />
-                  {errors.message && <p className="text-[#FEF08A] text-xs mt-1 pl-3">{errors.message}</p>}
+                  {errors.message && <p className="text-[#FEF08A] text-xs mt-1.5 pl-3">{errors.message}</p>}
                 </div>
 
-                <div className="sm:col-span-2">
+                <div className="md:col-span-2 lg:col-span-2">
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="btn-yellow w-full py-3 px-4 text-xs sm:text-sm whitespace-nowrap disabled:opacity-75"
+                    className="btn-yellow w-full md:w-auto lg:w-full min-h-[44px] py-3 px-6 lg:px-4 text-sm whitespace-nowrap disabled:opacity-75"
                   >
                     {isSubmitting ? (
                       <FiLoader size={15} className="animate-spin" />
@@ -272,22 +272,22 @@ export default function Contact({ selectedProjectType }) {
             </form>
 
             {/* Quick Contact Strip */}
-            <div className="flex flex-wrap items-center gap-3 pt-2 text-xs">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-2 text-xs">
               <a
                 href={personalInfo.whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 transition-colors font-semibold"
               >
-                <FaWhatsapp size={14} className="text-[#FACC15]" />
+                <FaWhatsapp size={14} className="text-[#FACC15] shrink-0" />
                 <span>WhatsApp</span>
               </a>
               <a
                 href={`mailto:${personalInfo.email}`}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 transition-colors font-semibold"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 transition-colors font-semibold max-w-full min-w-0"
               >
-                <FiMail size={13} className="text-[#FACC15]" />
-                <span>{personalInfo.email}</span>
+                <FiMail size={13} className="text-[#FACC15] shrink-0" />
+                <span className="truncate">{personalInfo.email}</span>
               </a>
               <a
                 href={`tel:${personalInfo.phone.replace(/\s+/g, '')}`}

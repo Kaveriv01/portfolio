@@ -199,20 +199,20 @@ export default function Skills() {
               className="rounded-3xl p-5 sm:p-7 bg-white dark:bg-[#13253E] border border-[#0F2744]/10 dark:border-white/10 shadow-cardSoft"
             >
               <div className="flex items-center justify-between gap-3 mb-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-11 h-11 rounded-2xl bg-[#2563EB] text-white flex items-center justify-center shadow-sm">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-11 h-11 rounded-2xl bg-[#2563EB] text-white flex items-center justify-center shadow-sm shrink-0">
                     <ActiveIcon size={20} />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <span className="text-[10px] font-mono uppercase tracking-widest text-[#EAB308] font-bold">
                       Active Node
                     </span>
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0F2744] dark:text-white">
+                    <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0F2744] dark:text-white truncate">
                       {activeGroup.category}
                     </h3>
                   </div>
                 </div>
-                <span className="font-mono text-xs text-[#2563EB] dark:text-[#FACC15] font-bold">
+                <span className="font-mono text-xs text-[#2563EB] dark:text-[#FACC15] font-bold shrink-0 whitespace-nowrap">
                   {activeGroup.items.length} Tools
                 </span>
               </div>

@@ -64,7 +64,7 @@ export default function Hero({ onOpenResume }) {
               MERN STACK &amp; FULL STACK DEVELOPER
             </motion.p>
 
-            <h1 className="font-display text-[2.2rem] sm:text-5xl xl:text-[3.4rem] font-bold tracking-[-0.025em] leading-[1.08] text-[#0F2744] dark:text-white mb-4">
+            <h1 className="font-display text-[2rem] sm:text-5xl xl:text-[3.4rem] font-bold tracking-[-0.025em] leading-[1.08] text-[#0F2744] dark:text-white mb-4">
               <span className="block overflow-hidden">
                 <motion.span
                   className="block"
@@ -87,7 +87,7 @@ export default function Hero({ onOpenResume }) {
               </span>
               <span className="block overflow-hidden">
                 <motion.span
-                  className="inline-block font-script text-[2.6rem] sm:text-[3.7rem] xl:text-[4.2rem] font-bold text-[#EAB308] leading-none pt-1"
+                  className="inline-block font-script text-[2.25rem] sm:text-[3.7rem] xl:text-[4.2rem] font-bold text-[#EAB308] leading-tight pt-1 pb-1"
                   initial={shouldReduceMotion ? false : { y: '105%', opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
                   transition={{ duration: 0.5, delay: 0.24 }}
@@ -203,7 +203,7 @@ export default function Hero({ onOpenResume }) {
                     transform: 'translateZ(-15px)',
                     borderRadius: '44% 56% 62% 38% / 44% 40% 60% 56%',
                   }}
-                  className="absolute w-[340px] h-[340px] bg-[#FACC15] shadow-lg"
+                  className="absolute w-[280px] h-[280px] md:w-[340px] md:h-[340px] bg-[#FACC15] shadow-lg"
                 />
 
                 {/* Center Portrait */}
@@ -212,7 +212,7 @@ export default function Hero({ onOpenResume }) {
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.65, delay: 0.18 }}
                   style={{ transform: 'translateZ(30px)' }}
-                  className="relative z-20 w-[265px] aspect-[4/5] rounded-3xl overflow-hidden border-4 border-white dark:border-[#13253E] bg-[#0F2744] shadow-cardSoft"
+                  className="relative z-20 w-[225px] md:w-[265px] aspect-[4/5] rounded-3xl overflow-hidden border-4 border-white dark:border-[#13253E] bg-[#0F2744] shadow-cardSoft"
                 >
                   <img
                     src={personalInfo.profilePhoto}
@@ -261,7 +261,7 @@ export default function Hero({ onOpenResume }) {
                       : { x: mockupOneX, y: mockupOneY, transform: 'translateZ(75px)' }
                   }
                   whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
-                  className="absolute -left-2 top-8 z-30 w-[205px] rounded-2xl overflow-hidden bg-white dark:bg-[#13253E] border border-[#0F2744]/10 dark:border-white/15 shadow-cardSoft group"
+                  className="absolute left-0 sm:-left-1 md:-left-2 top-8 z-30 w-[170px] md:w-[205px] rounded-2xl overflow-hidden bg-white dark:bg-[#13253E] border border-[#0F2744]/10 dark:border-white/15 shadow-cardSoft group"
                 >
                   <div className="bg-[#0F2744] px-3 py-1.5 flex items-center justify-between">
                     <span className="text-[10px] font-mono text-white/80 truncate max-w-[130px]">
@@ -296,7 +296,7 @@ export default function Hero({ onOpenResume }) {
                       : { x: mockupTwoX, y: mockupTwoY, transform: 'translateZ(85px)' }
                   }
                   whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
-                  className="absolute -right-2 bottom-4 z-30 w-[210px] rounded-2xl overflow-hidden bg-white dark:bg-[#13253E] border border-[#0F2744]/10 dark:border-white/15 shadow-cardSoft group"
+                  className="absolute right-0 sm:-right-1 md:-right-2 bottom-4 z-30 w-[175px] md:w-[210px] rounded-2xl overflow-hidden bg-white dark:bg-[#13253E] border border-[#0F2744]/10 dark:border-white/15 shadow-cardSoft group"
                 >
                   <div className="bg-[#0F2744] px-3 py-1.5 flex items-center justify-between">
                     <span className="text-[10px] font-mono text-white/80 truncate max-w-[130px]">

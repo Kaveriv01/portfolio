@@ -119,7 +119,7 @@ export default function CommercialWebsites() {
                       <span className="w-2 h-2 rounded-full bg-white/30" />
                       <span className="w-2 h-2 rounded-full bg-white/30" />
                     </div>
-                    <span className="text-[10px] sm:text-[11px] font-mono text-white/80 truncate max-w-[175px]">
+                    <span className="text-[10px] sm:text-[11px] font-mono text-white/80 truncate max-w-[140px] sm:max-w-[175px]">
                       {site.domain}
                     </span>
                     <FiGlobe size={12} className="text-[#FACC15]" />
@@ -317,7 +317,7 @@ export default function CommercialWebsites() {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-[#0F2744]/10 dark:border-white/10 flex items-center justify-between gap-3">
+                <div className="pt-4 border-t border-[#0F2744]/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-3">
                   <span className="text-xs font-mono text-[#55657B] dark:text-[#A9B8CC]">
                     {selectedIndex + 1} / {websites.length}
                   </span>
