@@ -4,7 +4,6 @@ import { motion } from 'framer-motion';
 import {
   FiSend,
   FiMail,
-  FiPhone,
   FiCheckCircle,
   FiAlertCircle,
   FiLoader,
@@ -288,13 +287,6 @@ export default function Contact({ selectedProjectType }) {
               >
                 <FiMail size={13} className="text-[#FACC15] shrink-0" />
                 <span className="truncate">{personalInfo.email}</span>
-              </a>
-              <a
-                href={`tel:${personalInfo.phone.replace(/\s+/g, '')}`}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 transition-colors font-semibold"
-              >
-                <FiPhone size={13} className="text-[#FACC15]" />
-                <span>{personalInfo.phone}</span>
               </a>
               <a
                 href={personalInfo.linkedin}
